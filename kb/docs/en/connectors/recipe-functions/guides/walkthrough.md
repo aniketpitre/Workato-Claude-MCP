@@ -192,7 +192,7 @@ When using this action, note that:
 | --- | --- |
 | **Recipe function** | Select from a list of Recipe functions in your workspace. |
 | **Recipe input** | The fields defined in the selected Recipe function's **Input schema**. |
-| **Connection overrides** | **Applicable only if the Runtime user connections setting is enabled in the selected Recipe function**. Specify the name or ID of the connection to use when the recipe is run. [Learn more](/features/runtime-user-connections.html). |
+| **Connection overrides** | **Applicable only if the Runtime user connections setting is enabled in the selected Recipe function**. Specify the name or ID of the connection to use when the recipe is run. [Learn more](/en/features/runtime-user-connections.html). |
 
 * * *
 
@@ -240,7 +240,7 @@ When using this action, note that:
 | --- | --- |
 | **Recipe function** | Select from a list of Recipe functions in your workspace. |
 | **Recipe input** | The fields defined in the selected Recipe function's **Input schema**. |
-| **Connection overrides** | **Applicable only if the Runtime user connections setting is enabled in the selected Recipe function**. Specify the name or ID of the connection to use when the recipe is run. [Learn more](/features/runtime-user-connections.html). |
+| **Connection overrides** | **Applicable only if the Runtime user connections setting is enabled in the selected Recipe function**. Specify the name or ID of the connection to use when the recipe is run. [Learn more](/en/features/runtime-user-connections.html). |
 
 * * *
 

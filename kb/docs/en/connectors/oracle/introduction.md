@@ -260,8 +260,8 @@ Oracle connectors have the following advanced settings:
 
 | Field | Description |
 | --- | --- |
-| **Use improved datetime handling** | Overrides the default database timezone of `UTC`. If enabled, `date` and `timestamp` data types are converted during insertion to the **Database timezone** you provide. **Note**: This setting only affects [Insert actions](/connectors/oracle/insert.html). |
-| **Database timezone** | Defines the local timezone of your database and requires \*\*Use improved datetime handling\*\* to be enabled. If not defined, Workato uses `UTC` as the timezone. Additionally, if \*\*Use improved datetime handling\*\* is not enabled, this setting is not respected. **Note**: This setting only affects [Insert actions](/connectors/oracle/insert.html). |
+| **Use improved datetime handling** | Overrides the default database timezone of `UTC`. If enabled, `date` and `timestamp` data types are converted during insertion to the **Database timezone** you provide. **Note**: This setting only affects [Insert actions](/en/connectors/oracle/insert.html). |
+| **Database timezone** | Defines the local timezone of your database and requires \*\*Use improved datetime handling\*\* to be enabled. If not defined, Workato uses `UTC` as the timezone. Additionally, if \*\*Use improved datetime handling\*\* is not enabled, this setting is not respected. **Note**: This setting only affects [Insert actions](/en/connectors/oracle/insert.html). |
 
 Let's look at some examples of how these settings affect how `datetime` data is handled in [Insert actions](/en/connectors/oracle/insert).
 

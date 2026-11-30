@@ -17,7 +17,7 @@ This action deletes documents from a [MongoDB](/en/connectors/mongodb-atlas) Col
 | Field | Description |
 | --- | --- |
 | **Collection** | The name of the target database collection to delete documents from. Note: Names are case-sensitive. |
-| **Custom filter query** | A JSON query used to filter documents. Documents that match the query's criteria will be deleted. Refer to the [Custom Filter Queries for MongoDB guide](/connectors/mongodb-atlas/guides/using-custom-filter-queries.html) for more info. |
+| **Custom filter query** | A JSON query used to filter documents. Documents that match the query's criteria will be deleted. Refer to the [Custom Filter Queries for MongoDB guide](/en/connectors/mongodb-atlas/guides/using-custom-filter-queries.html) for more info. |
 
 * * *
 

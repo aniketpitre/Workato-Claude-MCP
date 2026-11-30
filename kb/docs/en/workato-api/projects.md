@@ -108,7 +108,7 @@ POST https://YOUR_DATA_CENTER/api/projects/:id/build
 
 | Name | Type | Description |
 | --- | --- | --- |
-| **id** | **integer** _required_ | A project ID. This parameter accepts the following: A valid `project_id`. This is distinct from the project's `folder_id`. Use the [List projects endpoint](/workato-api/folders.html#list-projects) to retrieve these IDs.; A valid `folder_id`, formatted as `f{:folder_id}`. For example: `f660222`. Use the [List folders endpoint](/workato-api/folders.html#list-folders) to retrieve these IDs. |
+| **id** | **integer** _required_ | A project ID. This parameter accepts the following: A valid `project_id`. This is distinct from the project's `folder_id`. Use the [List projects endpoint](/en/workato-api/folders.html#list-projects) to retrieve these IDs.; A valid `folder_id`, formatted as `f{:folder_id}`. For example: `f660222`. Use the [List folders endpoint](/en/workato-api/folders.html#list-folders) to retrieve these IDs. |
 
 #### Payload
 
@@ -407,7 +407,7 @@ POST https://YOUR_DATA_CENTER/api/projects/:id/deploy
 
 | Name | Type | Description |
 | --- | --- | --- |
-| **id** | **integer** _required_ | A project ID. This parameter accepts the following: A valid `project_id`. This is distinct from the project's `folder_id`. Use the [List projects endpoint](/workato-api/folders.html#list-projects) to retrieve these IDs.; A valid `folder_id`, formatted as `f{:folder_id}`. For example: `f660222`. Use the [List folders endpoint](/workato-api/folders.html#list-folders) to retrieve these IDs. |
+| **id** | **integer** _required_ | A project ID. This parameter accepts the following: A valid `project_id`. This is distinct from the project's `folder_id`. Use the [List projects endpoint](/en/workato-api/folders.html#list-projects) to retrieve these IDs.; A valid `folder_id`, formatted as `f{:folder_id}`. For example: `f660222`. Use the [List folders endpoint](/en/workato-api/folders.html#list-folders) to retrieve these IDs. |
 
 #### Payload
 
@@ -661,7 +661,7 @@ GET https://YOUR_DATA_CENTER/api/deployments
 | Name | Type | Description |
 | --- | --- | --- |
 | **project\_id** | **string** _optional_ | A project ID. If provided, only deployments associated with the project will be included in the response. |
-| **folder\_id** | **string** _optional_ | A folder ID, formatted as `f{:folder_id}`. For example: `f660222`. If provided, only deployments associated with the folder will be included in the response. Use the [List folders endpoint](/workato-api/folders.html#list-folders) to retrieve these IDs. |
+| **folder\_id** | **string** _optional_ | A folder ID, formatted as `f{:folder_id}`. For example: `f660222`. If provided, only deployments associated with the folder will be included in the response. Use the [List folders endpoint](/en/workato-api/folders.html#list-folders) to retrieve these IDs. |
 | **environment\_type** | **string** _optional_ | An environment type. Only deployments associated with the specified environment are included in the response if provided. Accepted values include the following: `sandbox`, `test`, `stage`, `uat`, `preprod`, `prod` |
 | **state** | **string** _optional_ | The state of the deployments to retrieve. If provided, only deployments with the provided state will be included in the response. Must be one of: `pending`, `success`, `failed` |
 | **from** | **timestamp** _optional_ | Deployments created after this time will be included in the response. The value must be an ISO 8601 timestamp. |

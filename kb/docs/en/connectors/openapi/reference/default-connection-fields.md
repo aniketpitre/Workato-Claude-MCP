@@ -295,7 +295,7 @@ Substitution objects include the following properties:
   
   If a double-quoted string, both back-references must be preceded by an additional backslash (`\`). **Note**: Special match variables such as `$&` won't refer to the current match within the replacement.
 
-Refer to the [Customizing OpenAPI interfaces guide](/connectors/openapi/guides/customizing-openapi-interfaces.html#object-hint-substitutions) for more info and examples.
+Refer to the [Customizing OpenAPI interfaces guide](/en/connectors/openapi/guides/customizing-openapi-interfaces.html#object-hint-substitutions) for more info and examples.
 
 <table style="display:table;" width="100%; fixed"><tbody><tr><td style="vertical-align:top;background-color:#e4e8eb;" width="25%; fixed"><strong>UI name</strong></td><td>Object hint substitutions</td></tr><tr><td style="vertical-align:top;background-color:#e4e8eb;"><strong>Source code name</strong></td><td>advanced.object_hint_substitutions</td></tr><tr><td style="vertical-align:top;background-color:#e4e8eb;"><strong>Required?</strong></td><td>No</td></tr></tbody></table>
 
@@ -350,7 +350,7 @@ Substitution objects include the following properties:
   
   If a double-quoted string, both back-references must be preceded by an additional backslash (`\`). **Note**: Special match variables such as `$&` won't refer to the current match within the replacement.
 
-Refer to the [Customizing OpenAPI interfaces guide](/connectors/openapi/guides/customizing-openapi-interfaces.html#object-hint-substitutions) for more info and examples.
+Refer to the [Customizing OpenAPI interfaces guide](/en/connectors/openapi/guides/customizing-openapi-interfaces.html#object-hint-substitutions) for more info and examples.
 
 <table style="display:table;" width="100%; fixed"><tbody><tr><td style="vertical-align:top;background-color:#e4e8eb;" width="25%; fixed"><strong>UI name</strong></td><td>Object name substitutions</td></tr><tr><td style="vertical-align:top;background-color:#e4e8eb;"><strong>Source code name</strong></td><td>advanced.object_name_substitutions</td></tr><tr><td style="vertical-align:top;background-color:#e4e8eb;"><strong>Required?</strong></td><td>No</td></tr></tbody></table>
 

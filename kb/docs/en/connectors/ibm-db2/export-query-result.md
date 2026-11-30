@@ -17,7 +17,7 @@ If using a local directory to upload the CSV file, the system processes and stor
 
 <dl><dt>Column delimiter</dt><dd>Required field</dd><dd><span>Choose a delimiter character. Commonly, CSV files typically use comma.</span></dd></dl>
 
-<dl><dt>Upload URL</dt><dd>Required field</dd><dd><span>Export the CSV file to this URL. Generate this url using <a href="/connectors/on-prem-files/generate-on-prem-file-url.html">On-prem files</a>, or <a href="/connectors/s3/action-presign-url.html">Amazon S3</a>.</span></dd></dl>
+<dl><dt>Upload URL</dt><dd>Required field</dd><dd><span>Export the CSV file to this URL. Generate this url using <a href="/en/connectors/on-prem-files/generate-on-prem-file-url.html">On-prem files</a>, or <a href="/en/connectors/s3/action-presign-url.html">Amazon S3</a>.</span></dd></dl>
 
 ## Output
 

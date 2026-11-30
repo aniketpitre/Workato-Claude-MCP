@@ -49,375 +49,375 @@ You can also visit our [app integrations directory](https://www.workato.com/inte
 
 ### A
 
-- [Active Directory](/connectors/active_directory.html)
-- [Adobe Commerce Magento](/connectors/adobe-commerce-magento.html)
-- [Adobe Experience Manager](/connectors/adobe_experience_manager.html)
-- [ADP Workforce Now](/connectors/adp_workforce.html)
-- [AI by Workato](/connectors/ai-by-workato.html)
+- [Active Directory](/en/connectors/active_directory.html)
+- [Adobe Commerce Magento](/en/connectors/adobe-commerce-magento.html)
+- [Adobe Experience Manager](/en/connectors/adobe_experience_manager.html)
+- [ADP Workforce Now](/en/connectors/adp_workforce.html)
+- [AI by Workato](/en/connectors/ai-by-workato.html)
 - Airbrake
-- [Airtable](/connectors/airtable.html)
-- [Airwallex](/connectors/airwallex.html)
+- [Airtable](/en/connectors/airtable.html)
+- [Airwallex](/en/connectors/airwallex.html)
 - Amazon Cognito
-- [Amazon S3](/connectors/s3.html)
-- [Amazon SES](/connectors/amazon-ses.html)
-- [Amazon SNS](/connectors/amazon-sns.html)
-- [Amazon SQS](/connectors/sqs.html)
-- [Amazon Textract](/connectors/textract.html)
+- [Amazon S3](/en/connectors/s3.html)
+- [Amazon SES](/en/connectors/amazon-ses.html)
+- [Amazon SNS](/en/connectors/amazon-sns.html)
+- [Amazon SQS](/en/connectors/sqs.html)
+- [Amazon Textract](/en/connectors/textract.html)
 - AMcards
-- [Amplify](/connectors/amplify.html)
-- [Analytics Cloud](/connectors/analytics-cloud.html)
-- [Anaplan](/connectors/anaplan.html)
-- [Apache Kafka](/connectors/kafka.html)
+- [Amplify](/en/connectors/amplify.html)
+- [Analytics Cloud](/en/connectors/analytics-cloud.html)
+- [Anaplan](/en/connectors/anaplan.html)
+- [Apache Kafka](/en/connectors/kafka.html)
 - Apttus
 - Apttus Intelligent Cloud
-- [Asana](/connectors/asana.html)
+- [Asana](/en/connectors/asana.html)
 - AscentERP
-- [AuthHub](/connectors/authhub.html)
-- [AWS Glue](/connectors/aws-glue.html)
-- [AWS Lambda](/connectors/aws_lambda.html)
-- [Azure Blob Storage](/connectors/azure_blob_storage.html)
-- [Azure File Storage](/connectors/azure-file-storage.html)
-- [Azure Monitor](/connectors/azure_monitor.html)
-- [Azure OpenAI](/connectors/azure-openai.html)
+- [AuthHub](/en/connectors/authhub.html)
+- [AWS Glue](/en/connectors/aws-glue.html)
+- [AWS Lambda](/en/connectors/aws_lambda.html)
+- [Azure Blob Storage](/en/connectors/azure_blob_storage.html)
+- [Azure File Storage](/en/connectors/azure-file-storage.html)
+- [Azure Monitor](/en/connectors/azure_monitor.html)
+- [Azure OpenAI](/en/connectors/azure-openai.html)
 
 ### B
 
-- [BambooHR](/connectors/bamboo-hr.html)
+- [BambooHR](/en/connectors/bamboo-hr.html)
 - Basecamp 2
 - Bigtincan
-- [BILL](/connectors/bill.html)
-- [BIM 360](/connectors/bim360.html)
-- [Box](/connectors/box.html)
+- [BILL](/en/connectors/bill.html)
+- [BIM 360](/en/connectors/bim360.html)
+- [Box](/en/connectors/box.html)
 - BrickFTP
-- [Bynder](/connectors/bynder.html)
+- [Bynder](/en/connectors/bynder.html)
 
 ### C
 
-- [Calendly](/connectors/calendly.html)
+- [Calendly](/en/connectors/calendly.html)
 - Capsule CRM
-- [Celonis](/connectors/celonis.html)
+- [Celonis](/en/connectors/celonis.html)
 - Chargify
-- [Cisco Webex Teams](/connectors/cisco-webex-teams.html)
+- [Cisco Webex Teams](/en/connectors/cisco-webex-teams.html)
 - Citrix Podio
-- [Clarity](/connectors/clarity.html)
+- [Clarity](/en/connectors/clarity.html)
 - Clearbit
-- [ClickUp](/connectors/clickup.html)
+- [ClickUp](/en/connectors/clickup.html)
 - Cloud Watch
 - Codeship
-- [Confluence](/connectors/confluence.html)
-- [Confluent Cloud](/connectors/confluent-cloud.html)
-- [Conga](/connectors/conga.html)
-- [Coupa](/connectors/coupa.html)
-- [CSV tools by Workato](/connectors/csv-by-workato.html)
+- [Confluence](/en/connectors/confluence.html)
+- [Confluent Cloud](/en/connectors/confluent-cloud.html)
+- [Conga](/en/connectors/conga.html)
+- [Coupa](/en/connectors/coupa.html)
+- [CSV tools by Workato](/en/connectors/csv-by-workato.html)
 
 ### D
 
 - [Databricks](https://docs.workato.com/connectors/databricks.html)
-- [Datadog](/connectors/datadog.html)
+- [Datadog](/en/connectors/datadog.html)
 - [Deputy](https://docs.workato.com/connectors/deputy.html)
 - docparser
-- [DocuSign](/connectors/docusign.html)
-- [Dropbox](/connectors/dropbox.html)
+- [DocuSign](/en/connectors/docusign.html)
+- [Dropbox](/en/connectors/dropbox.html)
 
 ### E
 
-- [Egnyte](/connectors/egnyte.html)
-- [Eloqua](/connectors/eloqua.html)
-- [Email by Workato](/connectors/email-by-workato.html)
-- [Email (Custom)](/connectors/email-custom.html)
-- [Envoy](/connectors/envoy.html)
+- [Egnyte](/en/connectors/egnyte.html)
+- [Eloqua](/en/connectors/eloqua.html)
+- [Email by Workato](/en/connectors/email-by-workato.html)
+- [Email (Custom)](/en/connectors/email-custom.html)
+- [Envoy](/en/connectors/envoy.html)
 - eTapestry
-- [Eventbrite](/connectors/eventbrite.html)
-- [Excel](/connectors/excel.html)
+- [Eventbrite](/en/connectors/eventbrite.html)
+- [Excel](/en/connectors/excel.html)
 - Expensify
 
 ### F
 
 - Facebook
-- [Facebook Lead Ads](/connectors/facebook-ads.html)
+- [Facebook Lead Ads](/en/connectors/facebook-ads.html)
 - Fairsail
 - Feedly
-- [Filevine](/connectors/filevine.html)
+- [Filevine](/en/connectors/filevine.html)
 - FinancialForce
 - Force.com
 - Formstack Documents
-- [FreshBooks](/connectors/freshbooks.html)
-- [Freshdesk](/connectors/freshdesk.html)
-- [FTP/FTPS](/connectors/ftp.html)
+- [FreshBooks](/en/connectors/freshbooks.html)
+- [Freshdesk](/en/connectors/freshdesk.html)
+- [FTP/FTPS](/en/connectors/ftp.html)
 - FullContact
 - Funraise
 
 ### G
 
-- [GitHub](/connectors/github.html)
-- [Glean](/connectors/glean.html)
-- [Gmail](/connectors/gmail.html)
-- [Gong](/connectors/gong.html)
-- [Google Analytics](/connectors/google-analytics.html)
-- [Google BigQuery](/connectors/bigquery.html)
-- [Google Calendar](/connectors/google-calendar.html)
-- [Google Cloud Storage](/connectors/google_cloud_storage.html)
-- [Google Dialogflow](/connectors/dialogflow.html)
-- [Google Drive](/connectors/google-drive.html)
-- [Google Forms](/connectors/google-forms.html)
+- [GitHub](/en/connectors/github.html)
+- [Glean](/en/connectors/glean.html)
+- [Gmail](/en/connectors/gmail.html)
+- [Gong](/en/connectors/gong.html)
+- [Google Analytics](/en/connectors/google-analytics.html)
+- [Google BigQuery](/en/connectors/bigquery.html)
+- [Google Calendar](/en/connectors/google-calendar.html)
+- [Google Cloud Storage](/en/connectors/google_cloud_storage.html)
+- [Google Dialogflow](/en/connectors/dialogflow.html)
+- [Google Drive](/en/connectors/google-drive.html)
+- [Google Forms](/en/connectors/google-forms.html)
 - Google People
-- [Google Sheets](/connectors/google-sheets.html)
-- [Google Slides](/connectors/google-slides.html)
-- [Google Speech to Text](/connectors/google-speech-to-text.html)
-- [Google Text to Speech](/connectors/google-text-to-speech.html)
-- [Google Translate](/connectors/google-translate.html)
-- [Google Vault](/connectors/google-vault.html)
-- [Google Vision](/connectors/google-vision.html)
-- [Google Workspace](/connectors/google-workspace.html)
-- [Google Workspace (Custom)](/connectors/google-workspace-custom.html)
-- [GoTo Webinar](/connectors/go-to-webinar.html)
-- [Greenhouse](/connectors/greenhouse.html)
+- [Google Sheets](/en/connectors/google-sheets.html)
+- [Google Slides](/en/connectors/google-slides.html)
+- [Google Speech to Text](/en/connectors/google-speech-to-text.html)
+- [Google Text to Speech](/en/connectors/google-text-to-speech.html)
+- [Google Translate](/en/connectors/google-translate.html)
+- [Google Vault](/en/connectors/google-vault.html)
+- [Google Vision](/en/connectors/google-vision.html)
+- [Google Workspace](/en/connectors/google-workspace.html)
+- [Google Workspace (Custom)](/en/connectors/google-workspace-custom.html)
+- [GoTo Webinar](/en/connectors/go-to-webinar.html)
+- [Greenhouse](/en/connectors/greenhouse.html)
 
 ### H
 
-- [HiBob](/connectors/hibob.html)
+- [HiBob](/en/connectors/hibob.html)
 - HipChat
-- [Hive](/connectors/hive.html)
-- [HubSpot](/connectors/hubspot.html)
+- [Hive](/en/connectors/hive.html)
+- [HubSpot](/en/connectors/hubspot.html)
 
 ### I
 
-- [IBM Db2](/connectors/ibm-db2.html)
-- [IDP by Workato](/connectors/idp-by-workato.html)
+- [IBM Db2](/en/connectors/ibm-db2.html)
+- [IDP by Workato](/en/connectors/idp-by-workato.html)
 - Infusionsoft
-- [Insightly](/connectors/insightly.html)
-- [Intercom](/connectors/intercom.html)
-- [Ironclad](/connectors/ironclad.html)
-- [Iterable](/connectors/iterable.html)
+- [Insightly](/en/connectors/insightly.html)
+- [Intercom](/en/connectors/intercom.html)
+- [Ironclad](/en/connectors/ironclad.html)
+- [Iterable](/en/connectors/iterable.html)
 
 ### J
 
-- [Java Messaging Service](/connectors/jms.html)
-- [JavaScript](/connectors/javascript.html)
-- [JDBC](/connectors/jdbc.html)
+- [Java Messaging Service](/en/connectors/jms.html)
+- [JavaScript](/en/connectors/javascript.html)
+- [JDBC](/en/connectors/jdbc.html)
 - Jenkins
-- [Jira](/connectors/jira.html)
-- [Jira Service Desk](/connectors/jsd.html)
+- [Jira](/en/connectors/jira.html)
+- [Jira Service Desk](/en/connectors/jsd.html)
 - JobScience
 - Jobvite
-- [JSON tools by Workato](/connectors/json-by-workato.html)
+- [JSON tools by Workato](/en/connectors/json-by-workato.html)
 - [JSON Transformations](/en/features/json-transformations.html)
-- [JSON Web Token (JWT)](/connectors/jwt.html)
-- [JumpCloud](/connectors/jumpcloud.html)
+- [JSON Web Token (JWT)](/en/connectors/jwt.html)
+- [JumpCloud](/en/connectors/jumpcloud.html)
 
 ### K
 
 - Kenandy
 - Kizen
 - Knack
-- [Knowledge base by Workato](/connectors/knowledge-base-by-workato.html)
+- [Knowledge base by Workato](/en/connectors/knowledge-base-by-workato.html)
 
 ### L
 
-- [LaunchDarkly](/connectors/launchdarkly.html)
-- [LevelPath](/connectors/levelpath.html)
+- [LaunchDarkly](/en/connectors/launchdarkly.html)
+- [LevelPath](/en/connectors/levelpath.html)
 - Librato
 - Lightspeed Commerce
-- [LINE WORKS](/connectors/line-works.html)
-- [Linear](/connectors/linear.html)
-- [LinkedIn](/connectors/linkedin.html)
+- [LINE WORKS](/en/connectors/line-works.html)
+- [Linear](/en/connectors/linear.html)
+- [LinkedIn](/en/connectors/linkedin.html)
 
 ### M
 
-- [MailChimp](/connectors/mailchimp.html)
-- [Marketo](/connectors/marketo.html)
-- [Mastercard](/connectors/mastercard.html)
-- [MFTOps](/connectors/mftops.html)
-- [Microsoft Dynamics 365](/connectors/dynamics-crm.html)
-- [Microsoft Dynamics 365 Business Central](/connectors/microsoft-dynamics-business-central.html)
-- [Microsoft Entra ID](/connectors/azure-ad.html)
+- [MailChimp](/en/connectors/mailchimp.html)
+- [Marketo](/en/connectors/marketo.html)
+- [Mastercard](/en/connectors/mastercard.html)
+- [MFTOps](/en/connectors/mftops.html)
+- [Microsoft Dynamics 365](/en/connectors/dynamics-crm.html)
+- [Microsoft Dynamics 365 Business Central](/en/connectors/microsoft-dynamics-business-central.html)
+- [Microsoft Entra ID](/en/connectors/azure-ad.html)
 - Miro
 - Mixpanel
-- [monday.com](/connectors/monday.html)
-- [MongoDB Atlas](/connectors/mongodb-atlas.html)
-- [MUFG](/connectors/mufg.html)
-- [Mural](/connectors/mural.html)
-- [MySQL](/connectors/mysql.html)
+- [monday.com](/en/connectors/monday.html)
+- [MongoDB Atlas](/en/connectors/mongodb-atlas.html)
+- [MUFG](/en/connectors/mufg.html)
+- [Mural](/en/connectors/mural.html)
+- [MySQL](/en/connectors/mysql.html)
 
 ### N
 
-- [Namely](/connectors/namely.html)
+- [Namely](/en/connectors/namely.html)
 - Nasuni Management Console
 - NationBuilder
-- [NetSuite REST](/connectors/netsuite-rest.html)
-- [NetSuite SOAP](/connectors/netsuite.html)
+- [NetSuite REST](/en/connectors/netsuite-rest.html)
+- [NetSuite SOAP](/en/connectors/netsuite.html)
 - New Relic
 
 ### O
 
-- [Okta](/connectors/okta.html)
-- [On-prem command scripts](/connectors/on-prem-command-line-scripts.html)
-- [On-prem files](/connectors/on-prem-files.html)
-- [OneDrive](/connectors/onedrive.html)
-- [OpenAI](/connectors/openai.html)
-- [Oracle](/connectors/oracle.html)
-- [Oracle E-Business Suite](/connectors/oracle-ebs.html)
-- [Oracle Fusion Cloud](/connectors/oracle-fusion-cloud.html)
-- [Oracle Object Storage](/connectors/oracle-object-storage.html)
-- [Outlook](/connectors/outlook/outlook.html)
-- [Outreach](/connectors/outreach.html)
-- [OutSystems](/connectors/outsystems.html)
+- [Okta](/en/connectors/okta.html)
+- [On-prem command scripts](/en/connectors/on-prem-command-line-scripts.html)
+- [On-prem files](/en/connectors/on-prem-files.html)
+- [OneDrive](/en/connectors/onedrive.html)
+- [OpenAI](/en/connectors/openai.html)
+- [Oracle](/en/connectors/oracle.html)
+- [Oracle E-Business Suite](/en/connectors/oracle-ebs.html)
+- [Oracle Fusion Cloud](/en/connectors/oracle-fusion-cloud.html)
+- [Oracle Object Storage](/en/connectors/oracle-object-storage.html)
+- [Outlook](/en/connectors/outlook/outlook.html)
+- [Outreach](/en/connectors/outreach.html)
+- [OutSystems](/en/connectors/outsystems.html)
 
 ### P
 
-- [PagerDuty](/connectors/pagerduty.html)
+- [PagerDuty](/en/connectors/pagerduty.html)
 - ParseHub
-- [PDF tools by Workato](/connectors/pdf-tools-by-workato.html)
-- [Percolate](/connectors/percolate.html)
-- [PGP](/features/pgp-encryption.html)
-- [PGP tools by Workato](/connectors/pgp-by-workato.html)
+- [PDF tools by Workato](/en/connectors/pdf-tools-by-workato.html)
+- [Percolate](/en/connectors/percolate.html)
+- [PGP](/en/features/pgp-encryption.html)
+- [PGP tools by Workato](/en/connectors/pgp-by-workato.html)
 - Pingdom
-- [Pipedrive](/connectors/pipedrive.html)
-- [Pipedrive (Custom)](/connectors/pipedrive-custom.html)
-- [PipelineOps by Workato](/connectors/pipelineops.html)
+- [Pipedrive](/en/connectors/pipedrive.html)
+- [Pipedrive (Custom)](/en/connectors/pipedrive-custom.html)
+- [PipelineOps by Workato](/en/connectors/pipelineops.html)
 - Pivotal Tracker
-- [PlanGrid](/connectors/plangrid.html)
-- [PlusOne Solutions](/connectors/plusone-solutions.html)
-- [PostgreSQL](/connectors/postgresql.html)
-- [Power BI](/connectors/power-bi.html)
+- [PlanGrid](/en/connectors/plangrid.html)
+- [PlusOne Solutions](/en/connectors/plusone-solutions.html)
+- [PostgreSQL](/en/connectors/postgresql.html)
+- [Power BI](/en/connectors/power-bi.html)
 - Product Hunt
 - Prontoforms
 - Propel
-- [Python](/connectors/python.html)
+- [Python](/en/connectors/python.html)
 
 ### Q
 
-- [Qualtrics](/connectors/qualtrics.html)
-- [Quickbase](/connectors/quickbase.html)
-- [QuickBooks Online](/connectors/quickbooks.html)
+- [Qualtrics](/en/connectors/qualtrics.html)
+- [Quickbase](/en/connectors/quickbase.html)
+- [QuickBooks Online](/en/connectors/quickbooks.html)
 - Quip
 
 ### R
 
 - Raiser's Edge NXT
-- [Recipe function by Workato](/connectors/recipe-functions.html)
-- [RecipeOps by Workato](/connectors/recipeops.html)
-- [Reckon](/connectors/reckon.html)
-- [Redshift](/connectors/redshift.html)
+- [Recipe function by Workato](/en/connectors/recipe-functions.html)
+- [RecipeOps by Workato](/en/connectors/recipeops.html)
+- [Reckon](/en/connectors/reckon.html)
+- [Redshift](/en/connectors/redshift.html)
 - RegOnline® by Lanyon
-- [Replicon](/connectors/replicon.html)
+- [Replicon](/en/connectors/replicon.html)
 - Revel Systems
-- [RicherValues](/connectors/richervalues.html)
-- [RingCentral](/connectors/ringcentral.html)
-- [RPA by Workato](/connectors/rpa-by-workato.html)
-- [Ruby snippets by Workato](/connectors/ruby-snippets-by-workato.html)
+- [RicherValues](/en/connectors/richervalues.html)
+- [RingCentral](/en/connectors/ringcentral.html)
+- [RPA by Workato](/en/connectors/rpa-by-workato.html)
+- [Ruby snippets by Workato](/en/connectors/ruby-snippets-by-workato.html)
 
 ### S
 
-- [S3 Data lake](/connectors/s3-lake.html)
-- [Sage Intacct](/connectors/intacct.html)
-- [Sage Intacct (Custom)](/connectors/sage-intacct.html)
+- [S3 Data lake](/en/connectors/s3-lake.html)
+- [Sage Intacct](/en/connectors/intacct.html)
+- [Sage Intacct (Custom)](/en/connectors/sage-intacct.html)
 - Sage Live
-- [Salesforce](/connectors/salesforce.html)
-- [Salesforce Account Engagement (Pardot)](/connectors/pardot.html)
+- [Salesforce](/en/connectors/salesforce.html)
+- [Salesforce Account Engagement (Pardot)](/en/connectors/pardot.html)
 - Salesforce CPQ
 - Salesforce Marketing Cloud
-- [Salesloft](/connectors/salesloft.html)
-- [SAP Ariba](/connectors/sap-ariba.html)
-- [SAP Business One](/connectors/sap-business-one.html)
-- [SAP Concur](/connectors/concur.html)
-- [SAP OData](/connectors/sap-odata.html)
-- [SAP RFC](/connectors/sap.html)
-- [SAP SuccessFactors](/connectors/successfactors/successfactors.html)
-- [SendGrid](/connectors/sendgrid.html)
+- [Salesloft](/en/connectors/salesloft.html)
+- [SAP Ariba](/en/connectors/sap-ariba.html)
+- [SAP Business One](/en/connectors/sap-business-one.html)
+- [SAP Concur](/en/connectors/concur.html)
+- [SAP OData](/en/connectors/sap-odata.html)
+- [SAP RFC](/en/connectors/sap.html)
+- [SAP SuccessFactors](/en/connectors/successfactors/successfactors.html)
+- [SendGrid](/en/connectors/sendgrid.html)
 - ServiceM8
 - ServiceMax
-- [ServiceNow](/connectors/servicenow.html)
-- [SFTP](/connectors/sftp.html)
-- [SharePoint](/connectors/sharepoint.html)
-- [Shopify](/connectors/shopify.html)
-- [Shopware](/connectors/shopware.html)
+- [ServiceNow](/en/connectors/servicenow.html)
+- [SFTP](/en/connectors/sftp.html)
+- [SharePoint](/en/connectors/sharepoint.html)
+- [Shopify](/en/connectors/shopify.html)
+- [Shopware](/en/connectors/shopware.html)
 - Showpad
-- [Slack](/connectors/slack.html)
-- [SmartPM](/connectors/smartpm.html)
-- [Smartsheet](/connectors/smartsheet.html)
-- [SmartSuite](/connectors/smartsuite.html)
-- [SMB](/connectors/smb.html)
-- [SMS by Workato](/connectors/sms-by-workato.html)
-- [Snowflake](/connectors/snowflake.html)
-- [SOAP](/connectors/soap.html)
-- [Solace](/connectors/solace.html)
-- [Splunk](/connectors/splunk.html)
-- [SQL Server](/connectors/mssql/introduction.html)
-- [Stripe](/connectors/stripe.html)
-- [SurveyMonkey](/connectors/surveymonkey.html)
-- [Syncro](/connectors/syncro.html)
-- [Syslog](/connectors/syslog.html)
+- [Slack](/en/connectors/slack.html)
+- [SmartPM](/en/connectors/smartpm.html)
+- [Smartsheet](/en/connectors/smartsheet.html)
+- [SmartSuite](/en/connectors/smartsuite.html)
+- [SMB](/en/connectors/smb.html)
+- [SMS by Workato](/en/connectors/sms-by-workato.html)
+- [Snowflake](/en/connectors/snowflake.html)
+- [SOAP](/en/connectors/soap.html)
+- [Solace](/en/connectors/solace.html)
+- [Splunk](/en/connectors/splunk.html)
+- [SQL Server](/en/connectors/mssql/introduction.html)
+- [Stripe](/en/connectors/stripe.html)
+- [SurveyMonkey](/en/connectors/surveymonkey.html)
+- [Syncro](/en/connectors/syncro.html)
+- [Syslog](/en/connectors/syslog.html)
 
 ### T
 
-- [Tableau](/connectors/tableau.html)
-- [Talent Palette](/connectors/talent-palette.html)
-- [Tango Card](/connectors/tango_card.html)
+- [Tableau](/en/connectors/tableau.html)
+- [Talent Palette](/en/connectors/talent-palette.html)
+- [Tango Card](/en/connectors/tango_card.html)
 - TaskRay
-- [TikTok Shop](/connectors/tiktok-shop.html)
-- [TrackVia](/connectors/trackvia.html)
+- [TikTok Shop](/en/connectors/tiktok-shop.html)
+- [TrackVia](/en/connectors/trackvia.html)
 - Tradeshift
-- [Trello](/connectors/trello.html)
+- [Trello](/en/connectors/trello.html)
 - TSheets
-- [Twilio](/connectors/twilio.html)
+- [Twilio](/en/connectors/twilio.html)
 - Twitter Ads
-- [Typeform](/connectors/typeform.html)
+- [Typeform](/en/connectors/typeform.html)
 
 ### U
 
-- [UKG Pro](/connectors/ukg-pro-rest.html)
-- [UKG Pro (SOAP)](/connectors/ukg-pro-soap.html)
+- [UKG Pro](/en/connectors/ukg-pro-rest.html)
+- [UKG Pro (SOAP)](/en/connectors/ukg-pro-soap.html)
 - Unbounce
 
 ### V
 
 - Veeva CRM
-- [Veza](/connectors/veza.html)
+- [Veza](/en/connectors/veza.html)
 - Vlocity
 
 ### W
 
-- [Walmart Seller Center](/connectors/walmart-seller-center.html)
+- [Walmart Seller Center](/en/connectors/walmart-seller-center.html)
 - Watson Tone Analyzer
-- [Wiz](/connectors/wiz.html)
+- [Wiz](/en/connectors/wiz.html)
 - WooCommerce
-- [WordPress.com](/connectors/wordpress.html)
-- [Workato EDI](/connectors/workato-edi.html)
-- [Workato Event streams](/connectors/pubsub.html)
-- [Workato Webhooks](/connectors/workato-webhooks.html)
-- [Workbot for Microsoft Teams](/workbot-for-teams/workbot.html)
-- [Workbot for Slack](/workbot/workbot.html)
-- [Workday](/connectors/workday.html)
-- [Workday REST](/connectors/workday-rest.html)
+- [WordPress.com](/en/connectors/wordpress.html)
+- [Workato EDI](/en/connectors/workato-edi.html)
+- [Workato Event streams](/en/connectors/pubsub.html)
+- [Workato Webhooks](/en/connectors/workato-webhooks.html)
+- [Workbot for Microsoft Teams](/en/workbot-for-teams/workbot.html)
+- [Workbot for Slack](/en/workbot/workbot.html)
+- [Workday](/en/connectors/workday.html)
+- [Workday REST](/en/connectors/workday-rest.html)
 - Workday Web Services
-- [Workfront](/connectors/workfront.html)
-- [Wrike](/connectors/wrike.html)
-- [Wufoo](/connectors/wufoo.html)
+- [Workfront](/en/connectors/workfront.html)
+- [Wrike](/en/connectors/wrike.html)
+- [Wufoo](/en/connectors/wufoo.html)
 
 ### X
 
-- [X (Twitter)](/connectors/x-twitter.html)
+- [X (Twitter)](/en/connectors/x-twitter.html)
 - Xactly
-- [Xero](/connectors/xero.html)
+- [Xero](/en/connectors/xero.html)
 - Xero Practice Manager
-- [XML tools by Workato](/connectors/xml-tools-workato.html)
+- [XML tools by Workato](/en/connectors/xml-tools-workato.html)
 
 ### Y
 
-- [YAML tools by Workato](/connectors/yaml-by-workato.html)
+- [YAML tools by Workato](/en/connectors/yaml-by-workato.html)
 
 ### Z
 
-- [Zendesk](/connectors/zendesk.html)
+- [Zendesk](/en/connectors/zendesk.html)
 - Zendesk Sunshine
 - Zenefits
-- [Zoho CRM](/connectors/zoho-crm.html)
-- [Zoho Desk](/connectors/zoho-desk.html)
+- [Zoho CRM](/en/connectors/zoho-crm.html)
+- [Zoho Desk](/en/connectors/zoho-desk.html)
 - Zoho Invoice
-- [Zoom](/connectors/zoom.html)
-- [ZoomInfo](/connectors/zoom-info.html)
-- [Zuora](/connectors/zuora.html)
+- [Zoom](/en/connectors/zoom.html)
+- [ZoomInfo](/en/connectors/zoom-info.html)
+- [Zuora](/en/connectors/zuora.html)
 - Zuora for Salesforce
 
 ---

@@ -1,5 +1,29 @@
 # Workato docs knowledge base - change log
 
+## 2026-11-30T13:52:34+00:00 (incremental)
+
+- Pages: 4578 | added 0 | changed 19 | removed 0
+- Changed:
+  - https://docs.workato.com/en/connectors/ibm-db2/export-query-result.md
+  - https://docs.workato.com/en/connectors/mongodb-atlas/actions/delete-documents.md
+  - https://docs.workato.com/en/connectors/mongodb-atlas/actions/insert-documents.md
+  - https://docs.workato.com/en/connectors/mongodb-atlas/actions/search-documents.md
+  - https://docs.workato.com/en/connectors/mongodb-atlas/actions/update-documents.md
+  - https://docs.workato.com/en/connectors/mongodb-atlas/setup.md
+  - https://docs.workato.com/en/connectors/openapi/reference/default-connection-fields.md
+  - https://docs.workato.com/en/connectors/openapi/update-record-action.md
+  - https://docs.workato.com/en/connectors/oracle/introduction.md
+  - https://docs.workato.com/en/connectors/prebuilt-connectors.md
+  - https://docs.workato.com/en/connectors/recipe-functions/actions/call-recipe-function-asynchronously.md
+  - https://docs.workato.com/en/connectors/recipe-functions/actions/call-recipe-function-synchronously.md
+  - https://docs.workato.com/en/connectors/recipe-functions/guides/walkthrough.md
+  - https://docs.workato.com/en/connectors/recipeops/actions/list-connections.md
+  - https://docs.workato.com/en/developing-connectors/sdk/cli/guides/rspec/vcr.md
+  - https://docs.workato.com/en/developing-connectors/sdk/cli/reference/cli-project-directory-reference.md
+  - https://docs.workato.com/en/security/data-protection/encryption-key-management/troubleshooting.md
+  - https://docs.workato.com/en/security/security-compliance.md
+  - https://docs.workato.com/en/workato-api/projects.md
+
 ## 2026-11-26T12:45:19+00:00 (incremental)
 
 - Pages: 4578 | added 2 | changed 19 | removed 4

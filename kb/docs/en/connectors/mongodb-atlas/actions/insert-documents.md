@@ -28,7 +28,7 @@ This action inserts a batch of documents with a fixed structure into a [MongoDB]
 | Field | Description |
 | --- | --- |
 | **Collection** | The name of the target database collection where documents will be inserted. Note: Names are case-sensitive. |
-| **Document schema** | Defines the schema of the documents to be inserted. You can add fields manually or provide sample JSON using the **Schema generator**. **Note:** For `integer` and `decimal` data, there are a few [limitations](/connectors/mongodb-atlas/typing-fields-in-mongodb.html) to be aware of. |
+| **Document schema** | Defines the schema of the documents to be inserted. You can add fields manually or provide sample JSON using the **Schema generator**. **Note:** For `integer` and `decimal` data, there are a few [limitations](/en/connectors/mongodb-atlas/typing-fields-in-mongodb.html) to be aware of. |
 | **Input document** | Defines the mapping between source data and the MongoDB documents to be inserted. |
 
 * * *

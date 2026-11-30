@@ -94,7 +94,7 @@ This action deletes documents from a [MongoDB](/en/connectors/mongodb-atlas) Col
 | Field | Description |
 | --- | --- |
 | **Collection** | The name of the target database collection to delete documents from. Note: Names are case-sensitive. |
-| **Custom filter query** | A JSON query used to filter documents. Documents that match the query's criteria will be deleted. Refer to the [Custom Filter Queries for MongoDB guide](/connectors/mongodb-atlas/guides/using-custom-filter-queries.html) for more info. |
+| **Custom filter query** | A JSON query used to filter documents. Documents that match the query's criteria will be deleted. Refer to the [Custom Filter Queries for MongoDB guide](/en/connectors/mongodb-atlas/guides/using-custom-filter-queries.html) for more info. |
 
 * * *
 
@@ -148,7 +148,7 @@ This action inserts a batch of documents with a fixed structure into a [MongoDB]
 | Field | Description |
 | --- | --- |
 | **Collection** | The name of the target database collection where documents will be inserted. Note: Names are case-sensitive. |
-| **Document schema** | Defines the schema of the documents to be inserted. You can add fields manually or provide sample JSON using the **Schema generator**. **Note:** For `integer` and `decimal` data, there are a few [limitations](/connectors/mongodb-atlas/typing-fields-in-mongodb.html) to be aware of. |
+| **Document schema** | Defines the schema of the documents to be inserted. You can add fields manually or provide sample JSON using the **Schema generator**. **Note:** For `integer` and `decimal` data, there are a few [limitations](/en/connectors/mongodb-atlas/typing-fields-in-mongodb.html) to be aware of. |
 | **Input document** | Defines the mapping between source data and the MongoDB documents to be inserted. |
 
 * * *
@@ -302,8 +302,8 @@ Up to 10,000 documents can be retrieved at a time.
 | **Collection** | The name of the target database collection to retrieve documents from. Note: Names are case-sensitive. |
 | **Quota** | The maximum number of documents to retrieve from the collection. The default is 1,000; the maximum is 10,000. |
 | **Offset** | The number of documents to skip. |
-| **Custom filter query** | A JSON query used to filter documents. Documents that match the query's criteria will be selected. Refer to the [Custom Filter Queries for MongoDB guide](/connectors/mongodb-atlas/guides/using-custom-filter-queries.html) for more info. |
-| **Document schema** | Defines the expected fields of retrieved documents. You can add fields manually or provide sample JSON using the **Schema generator**. **Note:** For `integer` and `decimal` data, there are a few [limitations](/connectors/mongodb-atlas/typing-fields-in-mongodb.html) to be aware of. |
+| **Custom filter query** | A JSON query used to filter documents. Documents that match the query's criteria will be selected. Refer to the [Custom Filter Queries for MongoDB guide](/en/connectors/mongodb-atlas/guides/using-custom-filter-queries.html) for more info. |
+| **Document schema** | Defines the expected fields of retrieved documents. You can add fields manually or provide sample JSON using the **Schema generator**. **Note:** For `integer` and `decimal` data, there are a few [limitations](/en/connectors/mongodb-atlas/typing-fields-in-mongodb.html) to be aware of. |
 
 * * *
 
@@ -366,8 +366,8 @@ Updates to `array` fields have a few limitations:
 | Field | Description |
 | --- | --- |
 | **Collection** | The name of the target database collection to update documents in. Note: Names are case-sensitive. |
-| **Document schema** | Defines the schema of the documents to be updated. You can add fields manually or provide sample JSON using the **Schema generator**. **Note:** For `integer` and `decimal` data, there are a few [limitations](/connectors/mongodb-atlas/typing-fields-in-mongodb.html) to be aware of. |
-| **Custom filter query** | A JSON query used to filter documents. Documents that match the query's criteria will be updated. Refer to the [Custom Filter Queries for MongoDB guide](/connectors/mongodb-atlas/guides/using-custom-filter-queries.html) for more info. |
+| **Document schema** | Defines the schema of the documents to be updated. You can add fields manually or provide sample JSON using the **Schema generator**. **Note:** For `integer` and `decimal` data, there are a few [limitations](/en/connectors/mongodb-atlas/typing-fields-in-mongodb.html) to be aware of. |
+| **Custom filter query** | A JSON query used to filter documents. Documents that match the query's criteria will be updated. Refer to the [Custom Filter Queries for MongoDB guide](/en/connectors/mongodb-atlas/guides/using-custom-filter-queries.html) for more info. |
 
 * * *
 

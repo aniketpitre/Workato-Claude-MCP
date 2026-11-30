@@ -36,8 +36,8 @@ Updates to `array` fields have a few limitations:
 | Field | Description |
 | --- | --- |
 | **Collection** | The name of the target database collection to update documents in. Note: Names are case-sensitive. |
-| **Document schema** | Defines the schema of the documents to be updated. You can add fields manually or provide sample JSON using the **Schema generator**. **Note:** For `integer` and `decimal` data, there are a few [limitations](/connectors/mongodb-atlas/typing-fields-in-mongodb.html) to be aware of. |
-| **Custom filter query** | A JSON query used to filter documents. Documents that match the query's criteria will be updated. Refer to the [Custom Filter Queries for MongoDB guide](/connectors/mongodb-atlas/guides/using-custom-filter-queries.html) for more info. |
+| **Document schema** | Defines the schema of the documents to be updated. You can add fields manually or provide sample JSON using the **Schema generator**. **Note:** For `integer` and `decimal` data, there are a few [limitations](/en/connectors/mongodb-atlas/typing-fields-in-mongodb.html) to be aware of. |
+| **Custom filter query** | A JSON query used to filter documents. Documents that match the query's criteria will be updated. Refer to the [Custom Filter Queries for MongoDB guide](/en/connectors/mongodb-atlas/guides/using-custom-filter-queries.html) for more info. |
 
 * * *
 
