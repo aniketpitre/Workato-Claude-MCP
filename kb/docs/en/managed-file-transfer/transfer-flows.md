@@ -204,6 +204,16 @@ Processing actions are performed on files after pickup from the source and befor
 | Compression | Compress files into ZIP, TAR, or GZIP format. |
 | Decompression | Decompress ZIP, TAR, or GZIP formatted files. The archive must contain only one file. |
 
+> **MAXIMUM FILE SIZE**
+> 
+> File transfers have the following maximum file sizes:
+> 
+> - **TAR compression**: The input file being compressed has a 2 GB limit.
+> - **TAR decompression**: The extracted content after decompression has a 2 GB limit.
+> - **ZIP decompression**: The input file being decompressed has a 2 GB limit.
+> - **Other processing actions**: No limit.
+> - **Transfers without processing actions**: No limit.
+
 Complete the following steps to define processing actions after you [add a target](#add-a-target):
 
 1. Select the **File transfer** asset you plan to configure.
@@ -287,7 +297,7 @@ File transfers have the following quotas:
 
 | Description | Quota |
 | --- | --- |
-| Maximum file size for a file transfer | No limit |
+| Maximum file size | **TAR compression**: The input file being compressed has a 2 GB limit., **TAR decompression**: The extracted content after decompression has a 2 GB limit., **ZIP decompression**: The input file being decompressed has a 2 GB limit., **Other processing actions**: No limit., **Transfers without processing actions**: No limit. |
 | Maximum duration of a single transfer attempt | 8 hours |
 
 > **FEATURE AVAILABILITY**

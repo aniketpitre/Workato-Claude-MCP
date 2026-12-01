@@ -14,11 +14,11 @@ Environment roles manage high-level privileges across environments, while projec
 
 > **LEGACY ROLES**
 > 
-> The new permissions model is generally available and is the default for all workspaces. Older workspaces that still use legacy system roles (**Admin**, **Analyst**, **Operator**) can continue using them until they migrate. Legacy collaborator roles will be deprecated at the end of August 2026.
+> The new permissions model is generally available and is the default for all workspaces. Older workspaces that still use legacy system roles (**Admin**, **Analyst**, **Operator**) can continue using them until they migrate.
 > 
 > We recommend that you migrate to environment roles and project roles to take full advantage of this new access control. You can migrate manually, using the built-in wizard, or at scale using APIs, depending on the number of custom roles in your workspace.
 > 
-> Refer to the [Migrate to the new access control model](/en/user-accounts-and-teams/role-based-access/migrate-roles) guide for step-by-step instructions to upgrade before the deprecation deadline.
+> Refer to the [Migrate to the new access control model](/en/user-accounts-and-teams/role-based-access/migrate-roles) guide for step-by-step instructions.
 
 ## Prerequisites
 

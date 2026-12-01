@@ -7,23 +7,34 @@ description: >-
 
 # On-prem agent version notes
 
-The latest version of the Workato on-prem agent (OPA) is `v34.1`.
+The latest version of the Workato on-prem agent (OPA) is `v35.0`.
 
 Learn more about how to [upgrade your OPA version](/en/on-prem/agents/upgrade).
 
 * * *
-
-> **JAVA BASE64 DECODER**
-> 
-> The [Java Base64 decoder vulnerability (CVE-2026-114938)](https://adoptium.net/news/2026/11/temurin-november-2026-cspu-java4shell) affects the Java Runtime Environment (JRE) in all supported OPA versions. This could allow arbitrary code execution and memory corruption on x86-64 hosts with AVX-512 VBMI support. Communication between OPA and Workato isn't affected, since OPA authenticates the Workato gateway using [Workato's private certificate authority](/en/on-prem#overview) instead of a public CA.
-> 
-> Refer to the [Workato Trust Center](https://trust.workato.com/) for more information.
 
 > **VERSION DEPRECATION**
 > 
 > On-prem agent versions older than 2.19.0 were sunset on January 8, 2026.
 > 
 > Refer to the [On-prem agent version deprecation](/en/on-prem/agents/deprecation) guide for more information.
+
+## v35
+
+### v35.0
+
+_Released November 27, 2026_
+
+> **JAVA BASE64 DECODER**
+> 
+> The [Java Base64 decoder vulnerability (CVE-2026-114938)](https://adoptium.net/news/2026/11/temurin-november-2026-cspu-java4shell) affects the Java Runtime Environment (JRE) in OPA versions [v34.1](#v34-1) and earlier. This could allow arbitrary code execution and memory corruption on x86-64 hosts with AVX-512 VBMI support. Communication between OPA and Workato isn't affected, since OPA authenticates the Workato gateway using [Workato's private certificate authority](/en/on-prem#overview) instead of a public CA. [Upgrade your agents](/en/on-prem/agents/upgrade) to v35.0 or later to resolve the issue.
+> 
+> Refer to the [Workato Trust Center](https://trust.workato.com/) for more information.
+
+- **Security**: Updated the Java Runtime to version `21.0.13.1+2` to address the Java Base64 decoder vulnerability (CVE-2026-114938, affected OPA 34.1 and earlier).
+- **Hardening**: Improved OPA reliability under high request load.
+- **SAP**: Fixed an issue in the **Send IDoc** action when an ALE distribution model name in SAP contained an apostrophe (affected OPA 33.1, 34.0 and 34.1).
+- **Oracle**: Fixed an issue where the **Run Custom SQL** action failed for queries returning `XMLType` columns (affected OPA 34.0 and 34.1).
 
 ## v34
 

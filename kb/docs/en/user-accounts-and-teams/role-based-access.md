@@ -28,7 +28,7 @@ Workato supports two permissions models. The features and role types you see dep
 
 > **DEPRECATION NOTICE**
 > 
-> The legacy permissions model will be deprecated at the end of August 2026. Workato recommends that you migrate to the new permissions model before this date. Refer to the [Migrate to the new access control model](/en/user-accounts-and-teams/role-based-access/migrate-roles) guide for step-by-step instructions.
+> The legacy permissions model will be deprecated. Workato recommends that you migrate to the new permissions model. Refer to the [Migrate to the new access control model](/en/user-accounts-and-teams/role-based-access/migrate-roles) guide for step-by-step instructions.
 
 ## How role-based access control works
 
@@ -222,11 +222,11 @@ Environment roles manage high-level privileges across environments, while projec
 
 > **LEGACY ROLES**
 > 
-> The new permissions model is generally available and is the default for all workspaces. Older workspaces that still use legacy system roles (**Admin**, **Analyst**, **Operator**) can continue using them until they migrate. Legacy collaborator roles will be deprecated at the end of August 2026.
+> The new permissions model is generally available and is the default for all workspaces. Older workspaces that still use legacy system roles (**Admin**, **Analyst**, **Operator**) can continue using them until they migrate.
 > 
 > We recommend that you migrate to environment roles and project roles to take full advantage of this new access control. You can migrate manually, using the built-in wizard, or at scale using APIs, depending on the number of custom roles in your workspace.
 > 
-> Refer to the [Migrate to the new access control model](/en/user-accounts-and-teams/role-based-access/migrate-roles) guide for step-by-step instructions to upgrade before the deprecation deadline.
+> Refer to the [Migrate to the new access control model](/en/user-accounts-and-teams/role-based-access/migrate-roles) guide for step-by-step instructions.
 
 ## Prerequisites
 
@@ -3252,19 +3252,11 @@ Yes. The platform supports both models at the same time. Some collaborators can 
 
 ## Legacy role migration
 
-### What happens if I don't migrate before the deprecation deadline?
+### What happens if I don't migrate my collaborator roles?
 
 View answer
 
-Legacy collaborator roles continue to function normally until the deprecation date at the end of August 2026. Workato recommends that you complete your [migration](/en/user-accounts-and-teams/role-based-access/migrate-roles) before this date to ensure uninterrupted access for all collaborators.
-
-After August 31, 2026, you can no longer migrate your workspace yourself. Workato manages all remaining migrations and rolls them out by data center during the first two weeks of September 2026. Legacy roles continue to function throughout this period with no loss of permissions.
-
-Workato sends you a report of all changes made to your workspace during the managed migration. The report includes the following information:
-
-- The environment and project roles created from your existing roles
-- The collaborator groups created from users who held the same role within an environment
-- The collaborator group and project role assignments based on your previous project access
+Legacy collaborator roles continue to function normally until they're deprecated. Workato recommends that you complete your [migration](/en/user-accounts-and-teams/role-based-access/migrate-roles) to ensure uninterrupted access for all collaborators.
 
 ### Does migrating roles in a parent workspace migrate child or customer workspaces?
 
@@ -3733,7 +3725,7 @@ Workato's new access control model replaces collaborator roles with environment 
 
 > **DEPRECATION NOTICE**
 > 
-> Legacy collaborator roles will be deprecated at the end of August 2026. Workato recommends that you complete your migration before this date to ensure uninterrupted access for all collaborators.
+> Legacy collaborator roles will be deprecated. Workato recommends that you complete your migration to ensure uninterrupted access for all collaborators.
 
 Using the bulk-migration tool follows a two-step process. The tool first generates a staged report at an individual-collaborator level that lists the new environment role each user receives, the collaborator groups they join, and the project roles they hold for each project. After you review the report, you can run the full migration.
 

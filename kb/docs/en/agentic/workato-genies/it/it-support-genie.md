@@ -18,8 +18,9 @@ IT Support Genie supports employees and IT teams across the service lifecycle:
 - **Ticketing**: Creates requests in your connected ticketing application when a query can't be deflected.
 - **Access provisioning**: Provisions application access through your SSO provider after the configured approvals complete.
 - **Multi-tier approval**: Routes provisioning requests through up to three configurable approval levels with a full audit trail.
-- **Password management**: Resolves account unlocks, password resets, and MFA factor resets through your SSO provider.
+- **Password management**: Resolves account unlocks, password resets, and MFA factor resets through your SSO provider, and can notify users before their password expires.
 - **Group management**: Creates groups and adds or removes users from groups through Google Workspace.
+- **Knowledge base gap reporting**: Summarizes queries not found in the knowledge base in a monthly report.
 
 ## Connected systems
 
@@ -63,15 +64,19 @@ IT Support Genie provisions application access through your SSO provider after t
 
 ### Multi-tier approval
 
-IT Support Genie routes provisioning requests through up to three sequential approval levels that you enable independently per application. The workflow supports escalation, timeouts, and default actions, and maintains a full audit trail of every decision.
+IT Support Genie routes provisioning requests through up to three sequential approval levels that you enable independently per application. The workflow supports escalation, timeouts, and default actions, and maintains a full audit trail of every decision. You can also use the **Configure Application Approvers** skill to add or update approval configuration for Okta and Microsoft Entra ID applications.
 
 ### Password management
 
-IT Support Genie performs identity management actions through Microsoft Entra ID and Okta. Users can reset their password, unlock their account, and reset their MFA factors on their own account. Authorized IT administrators and helpdesk members can perform these actions, plus account detail retrieval, on behalf of any user.
+IT Support Genie performs identity management actions through Microsoft Entra ID and Okta. Users can reset their password, unlock their account, and reset their MFA factors on their own account. Authorized IT administrators and helpdesk members can perform identity management actions, as well as account detail retrieval, on behalf of any user. IT Support Genie can also notify users before their password expires.
 
 ### Group management
 
 IT Support Genie manages group memberships through Google Workspace. All users can search for and list groups. Only authorized IT administrators can create groups or add and remove group members.
+
+### Knowledge base gap reporting
+
+The monthly knowledge base gap report summarizes queries that weren't found in the knowledge base. These queries are added to the **Not in KB** column of the **User Conversations** data table.
 
 ## Extended features
 
@@ -112,7 +117,7 @@ When a user requests access to an application, IT Support Genie creates an entry
 
 You define the approval levels per application in **Config > Metadata > Application Approvers**. Each application supports up to three sequential approval levels, and you can enable or disable each level independently. Each level also supports multiple approvers. The 2nd approver and admin approver fields in Application Approvers accept a comma-separated list of emails, so more than one person can act at a given level. Whichever approver responds first determines the outcome for that level: their decision is final, and any decision submitted afterward by another approver at the same level is disregarded.
 
-The request goes to the first level. The workflow moves to the next enabled level only after the current level approves. When every enabled level has approved, IT Support Genie provisions access automatically or routes the request for manual provisioning, depending on the application's processing type.
+The request goes to the first level. The workflow moves to the next enabled level only after the current level approves. When every enabled level has approved, IT Support Genie provisions access automatically or routes the request for manual provisioning, depending on the application's processing type. The provisioning skill for Okta supports applications with and without groups.
 
 If any approver rejects the request, the workflow stops immediately and the user is notified. No further escalation occurs. The **Approval.TimedOutDefaultAction** project property sets the outcome when a request expires without a decision.
 
@@ -124,7 +129,11 @@ IT Support Genie uses the **Access Provisioning Approvals** data table in **Runt
 
 ## How password management works
 
-IT Support Genie validates every password reset, account unlock, MFA reset, and account details request before taking action. It checks the requester's identity against the authorized admin channel configured in the **Application Approvers** data table to determine whether they're an authorized user or an administrator. Authorized users can act only on their own account, while administrators and helpdesk members can act on behalf of any user. A request for an admin-only action from an unauthorized requester is blocked, and the requester is notified that it's unauthorized. Other requests that can't be completed are routed to ticket creation.
+IT Support Genie validates every password reset, account unlock, MFA reset, and account details request before taking action. It checks the requester's identity against the authorized admin channel configured in the **Application Approvers** data table to determine whether they're an authorized user or an administrator. Authorized users can act only on their own account, while administrators and helpdesk members can act on behalf of any user. A request for an admin-only action from an unauthorized requester is blocked, and the requester is notified that it's unauthorized. Other requests that can't be completed are routed to ticket creation. IT Support Genie can also notify users before their password expires.
+
+## Knowledge base gap reporting
+
+IT Support Genie adds queries not found in the knowledge base to the **Not in KB** column of the **User Conversations** data table. The monthly knowledge base gap report summarizes these queries so you can identify missing content.
 
 ## How group management works
 
@@ -151,7 +160,7 @@ Agentic | IT Support Genie
 │   └── Metadata
 ├── Core
 │   ├── Access Provisioning
-│   │   ├── Entra ID
+│   │   ├── Microsoft Entra ID
 │   │   └── Okta
 │   ├── Approval Workflow
 │   │   └── Functions
@@ -209,7 +218,7 @@ Complete the following before beginning setup:
 - Confirm that the Genie Installer is already installed in your workspace. Contact your Workato account team to complete this one-time setup if it isn’t already installed.
 - Connect either Okta or Microsoft Entra ID as your identity provider. Don't use both at once. Entra ID requires a P1 or P2 license. Provision your app licenses through this same SSO provider.
 - If you plan to enable manager approval, ensure each user's manager can be looked up in Okta, Microsoft Entra ID, or Workday. Configure manager lookups in only one of these systems.
-- Identify the group ID (Okta) or application role ID (Entra ID) for each license in each application before running provisioning workflows.
+- Identify the group ID for Okta group-based licenses and the application role ID for Microsoft Entra ID licenses before running provisioning workflows. Okta provisioning also supports applications without groups.
 - Collect admin email addresses for each application and license name. Separate multiple addresses with commas.
 - Choose a notification channel for user-facing messages: Slack, Microsoft Teams, or Workato GO.
 
@@ -321,6 +330,8 @@ Complete the following steps to configure the data tables IT Support Genie uses 
    | **Admin Approval Enabled** | Set to `TRUE` if admin approval is required. |
    | **Admin User / Channel** | Enter the admin's email address or notification channel. Separate multiple emails with commas. |
    
+   You can also add or update entries through IT Support Genie using the **Configure Application Approvers** skill, which has dedicated functions for Okta and Microsoft Entra ID.
+   
 2. Go to **Agentic | IT Support Genie > Config > Metadata > Data Ingestion | Scheduler**. This table defines the schedule and data source for knowledge base ingestion.
    
    | Column | Description |
@@ -332,7 +343,6 @@ Complete the following steps to configure the data tables IT Support Genie uses 
    | **Filter/Path** | Enter the scope when a data source has pages, categories, folders, domains, or spaces. For Confluence, enter the space name. |
    | **Is Active?** | Set to `TRUE` to activate ingestion for this data source. |
    | **Exclusions** | Enter a JSON object defining file types to exclude. For example, `{ "file_extensions": ["mp4","mov"] }`. |
-   | **deleteFilesOlderThan\_inDays** | Enter the number of days after which files are deleted. Not implemented for all data sources. |
    
 
 ## Configure project and environment properties
@@ -346,7 +356,6 @@ Complete the following steps to configure project and environment properties:
    | **Approval.ReminderFrequency.Days** | Set the number of days between reminder notifications sent to approvers. |
    | **Approval.TimedOutDefaultAction** | Set the action taken when all configured approvals time out, or when an application has no row in **Application Approvers**. Accepts `APPROVED` or `REJECTED`. The recommended value is `REJECTED`, because `APPROVED` grants access to unconfigured applications without any approval. |
    | **Approval.TimeOut.Days** | Set the number of days before an approval request times out. |
-   | **Enable Logging** | Set to `true` to run the audit log recipe after every skill execution, capturing the action, the user, and the outcome. |
    | **Genie.Admin** | Enter the email addresses of the genie admins for reporting. Separate multiple addresses with commas. |
    | **ProblemMgmt.Threshold** | Set the number of similar incidents that triggers escalation to a problem. |
    | **ProblemMgmt.WindowMinutes** | Set how many minutes back the scheduler looks to detect problems. |
@@ -378,14 +387,13 @@ Complete the following steps to configure IT Support Genie:
    | Recipe | Location |
    | --- | --- |
    | **FUNC | User notification & Genie Trigger** | Extensions > App Events |
-   | **Provision Application Access** | Core > Access Provisioning |
+   | **FUNC | Assign a Task to Agent** | Extensions |
    
 4. Confirm that the following required skills are started. For any that aren't, click the skill name, then click **Start recipe**:
    
    | Skill | Location |
    | --- | --- |
    | **Get Users' Basic Details** | Core |
-   | **Save Details in Audit Log** | Core |
    | **App Access Request** | Core > Access Provisioning |
    | **Get Available Licenses** | Core > Access Provisioning |
    | **REC | Provision Application Access** | Core > Access Provisioning |
@@ -517,7 +525,7 @@ Request access to an application, and IT Support Genie starts the configured app
 
 ### Password and account management
 
-Resolve identity issues through your SSO provider. You can act on your own account, and administrators can act on behalf of any user.
+Resolve identity issues through your SSO provider. You can act on your own account, and administrators can act on behalf of any user. IT Support Genie can also notify you before your password expires.
 
 - "Reset my password."
 - "Unlock my account."

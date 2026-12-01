@@ -17,7 +17,7 @@ Complete the following before beginning setup:
 - Confirm that the Genie Installer is already installed in your workspace. Contact your Workato account team to complete this one-time setup if it isn’t already installed.
 - Connect either Okta or Microsoft Entra ID as your identity provider. Don't use both at once. Entra ID requires a P1 or P2 license. Provision your app licenses through this same SSO provider.
 - If you plan to enable manager approval, ensure each user's manager can be looked up in Okta, Microsoft Entra ID, or Workday. Configure manager lookups in only one of these systems.
-- Identify the group ID (Okta) or application role ID (Entra ID) for each license in each application before running provisioning workflows.
+- Identify the group ID for Okta group-based licenses and the application role ID for Microsoft Entra ID licenses before running provisioning workflows. Okta provisioning also supports applications without groups.
 - Collect admin email addresses for each application and license name. Separate multiple addresses with commas.
 - Choose a notification channel for user-facing messages: Slack, Microsoft Teams, or Workato GO.
 
@@ -129,6 +129,8 @@ Complete the following steps to configure the data tables IT Support Genie uses 
    | **Admin Approval Enabled** | Set to `TRUE` if admin approval is required. |
    | **Admin User / Channel** | Enter the admin's email address or notification channel. Separate multiple emails with commas. |
    
+   You can also add or update entries through IT Support Genie using the **Configure Application Approvers** skill, which has dedicated functions for Okta and Microsoft Entra ID.
+   
 2. Go to **Agentic | IT Support Genie > Config > Metadata > Data Ingestion | Scheduler**. This table defines the schedule and data source for knowledge base ingestion.
    
    | Column | Description |
@@ -140,7 +142,6 @@ Complete the following steps to configure the data tables IT Support Genie uses 
    | **Filter/Path** | Enter the scope when a data source has pages, categories, folders, domains, or spaces. For Confluence, enter the space name. |
    | **Is Active?** | Set to `TRUE` to activate ingestion for this data source. |
    | **Exclusions** | Enter a JSON object defining file types to exclude. For example, `{ "file_extensions": ["mp4","mov"] }`. |
-   | **deleteFilesOlderThan\_inDays** | Enter the number of days after which files are deleted. Not implemented for all data sources. |
    
 
 ## Configure project and environment properties
@@ -154,7 +155,6 @@ Complete the following steps to configure project and environment properties:
    | **Approval.ReminderFrequency.Days** | Set the number of days between reminder notifications sent to approvers. |
    | **Approval.TimedOutDefaultAction** | Set the action taken when all configured approvals time out, or when an application has no row in **Application Approvers**. Accepts `APPROVED` or `REJECTED`. The recommended value is `REJECTED`, because `APPROVED` grants access to unconfigured applications without any approval. |
    | **Approval.TimeOut.Days** | Set the number of days before an approval request times out. |
-   | **Enable Logging** | Set to `true` to run the audit log recipe after every skill execution, capturing the action, the user, and the outcome. |
    | **Genie.Admin** | Enter the email addresses of the genie admins for reporting. Separate multiple addresses with commas. |
    | **ProblemMgmt.Threshold** | Set the number of similar incidents that triggers escalation to a problem. |
    | **ProblemMgmt.WindowMinutes** | Set how many minutes back the scheduler looks to detect problems. |
@@ -186,14 +186,13 @@ Complete the following steps to configure IT Support Genie:
    | Recipe | Location |
    | --- | --- |
    | **FUNC | User notification & Genie Trigger** | Extensions > App Events |
-   | **Provision Application Access** | Core > Access Provisioning |
+   | **FUNC | Assign a Task to Agent** | Extensions |
    
 4. Confirm that the following required skills are started. For any that aren't, click the skill name, then click **Start recipe**:
    
    | Skill | Location |
    | --- | --- |
    | **Get Users' Basic Details** | Core |
-   | **Save Details in Audit Log** | Core |
    | **App Access Request** | Core > Access Provisioning |
    | **Get Available Licenses** | Core > Access Provisioning |
    | **REC | Provision Application Access** | Core > Access Provisioning |

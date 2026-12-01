@@ -75,6 +75,16 @@ Agent Studio resources have the following rate limits:
 
 Agent Studio genies support the following endpoints and configurations:
 
+### Code Interpreter setting
+
+The `code_interpreter_enabled` field turns [Code Interpreter](/en/agentic/agent-studio/code-interpreter) on or off for a genie. `code_interpreter_enabled` is available for [List genies](#list-genies), [Get a genie by ID](#get-a-genie-by-id), [Create a genie](#create-a-genie), and [Update a genie](#update-a-genie). No additional privileges are required.
+
+| Name | Type | Description |
+| --- | --- | --- |
+| code\_interpreter\_enabled | **boolean** | When `true`, the genie can run code for file and data analysis. A genie without a stored value returns `false`. |
+
+Reading the `code_interpreter_enabled` field isn't gated. List and get requests return the stored value, even when Code Interpreter isn't enabled for the customer workspace. The value takes effect only when the feature is enabled for the customer workspace.
+
 ### List genies
 
 Returns a list of genies. Each genie includes a `triggers[]` array. Refer to [Genie triggers](#genie-triggers) for more information.
@@ -118,6 +128,8 @@ curl  -X GET https://YOUR_DATA_CENTER/api/managed_users/:managed_user_id/agentic
 
 Channel configuration fields are returned using the default values when an explicit configuration isn't set.
 
+Each genie includes `code_interpreter_enabled`. Refer to [Code Interpreter setting](#code-interpreter-setting) for more information.
+
 The response includes a `Deprecation: true` header. The top-level `connection_id`, `custom_oauth_key_id`, and channel fields are deprecated. Use `triggers[]` instead.
 
 ```json
@@ -154,6 +166,7 @@ The response includes a `Deprecation: true` header. The top-level `connection_id
       "user_groups_count": 0,
       "active_recipes_count": 0,
       "inactive_skills_count": 5,
+      "code_interpreter_enabled": false,
       "logo_url": "https://example.com/logo.png",
       "created_at": "2025-07-15T11:07:34.060-07:00",
       "updated_at": "2026-02-24T08:38:29.099-08:00"
@@ -190,6 +203,7 @@ The response includes a `Deprecation: true` header. The top-level `connection_id
       "user_groups_count": 0,
       "active_recipes_count": 0,
       "inactive_skills_count": 5,
+      "code_interpreter_enabled": false,
       "logo_url": "https://example.com/logo.png",
       "created_at": "2026-02-24T08:54:34.585-08:00",
       "updated_at": "2026-02-25T09:34:14.013-08:00"
@@ -227,6 +241,7 @@ POST https://YOUR_DATA_CENTER/api/managed_users/:managed_user_id/agentic/genies
 | ai\_provider | **string** _optional_ | The internal provider engine that powers your genie. Accepted values are `open_ai`, `anthropic`, or `byollm`. Use with `ai_model`. |
 | ai\_provider\_type | **string** _optional_ | The type of AI provider that powers your genie. Use with `ai_provider_id`. |
 | ai\_provider\_id | **string** _optional_ | The ID of the AI provider that powers your genie. Use with `ai_provider_type`. |
+| code\_interpreter\_enabled | **boolean** _optional_ | Turns Code Interpreter on or off for the genie. Refer to [Code Interpreter setting](#code-interpreter-setting) for more information. |
 | shared\_account\_id | **integer** _required_ | The Connection ID of your genie. Deprecated in favor of `triggers[]`. Ignored when you send `triggers[]`. |
 | custom\_oauth\_key\_id | **integer** _required_ | Custom OAuth key ID. Deprecated in favor of `triggers[]`. Ignored when you send `triggers[]`. |
 | matrix | **boolean** _required_ | Determines whether Workato GO is enabled as your chat interface or not. Accepted values are `true` or `false`. |
@@ -235,6 +250,14 @@ POST https://YOUR_DATA_CENTER/api/managed_users/:managed_user_id/agentic/genies
 | response\_mode | **string** _optional_ | Controls how the genie is triggered in a channel. Accepted values are `on_mention` or `helpdesk`. Defaults to `on_mention`. Deprecated in favor of `triggers[]`. Ignored when you send `triggers[]`. |
 | channel\_whitelist | **string\[\]** _optional_ | An array of Slack channel IDs the genie is permitted to respond in. Only applies when `channel_scope` is `specific`. Defaults to `[]`. Deprecated in favor of `triggers[]`. Ignored when you send `triggers[]`. |
 | triggers | **array of object** _optional_ | The chat triggers of the genie. The server generates an `id` for each entry. Refer to [Genie triggers](#genie-triggers) for the schema, validation rules, and legacy field behavior. |
+
+##### Code Interpreter behavior
+
+| Situation | Result |
+| --- | --- |
+| Code Interpreter is enabled for the customer workspace and you omit the parameter | `true` |
+| Code Interpreter is enabled for the customer workspace and you send `true` or `false` | The value you send |
+| Code Interpreter isn't enabled for the customer workspace and you send or omit a value | `false`. The parameter is ignored without an error. |
 
 ##### Sample request
 
@@ -295,6 +318,25 @@ curl -X POST https://YOUR_DATA_CENTER/api/managed_users/:managed_user_id/agentic
 
 </api-code>
 
+Create a genie with Code Interpreter turned off:
+
+<api-code>
+
+```shell
+curl -X POST https://YOUR_DATA_CENTER/api/managed_users/:managed_user_id/agentic/genies \
+     -H 'Authorization: Bearer <api_token>' \
+     -H 'Content-Type: application/json' \
+     -d '{
+           "name": ":genie_name",
+           "description": ":description",
+           "folder_id": ":folder_id",
+           "instructions": ":instructions",
+           "code_interpreter_enabled": false
+         }'
+```
+
+</api-code>
+
 ##### Sample response
 
 ```json
@@ -329,6 +371,7 @@ PUT https://YOUR_DATA_CENTER/api/managed_users/:managed_user_id/agentic/genies/:
 | ai\_model | **string** _optional_ | The model the genie uses. For example: `gpt-4o`. Use with `ai_provider`. Returns `null` for custom providers. |
 | ai\_provider\_type | **string** _optional_ | The type of AI provider that powers your genie. Use with `ai_provider_id`. |
 | ai\_provider\_id | **string** _optional_ | The ID of the AI provider that powers your genie. Use with `ai_provider_type`. |
+| code\_interpreter\_enabled | **boolean** _optional_ | Turns Code Interpreter on or off for the genie. Refer to [Code Interpreter setting](#code-interpreter-setting) for more information. |
 | shared\_account\_id | **integer** _optional_ | The Connection ID of your genie. Deprecated in favor of `triggers[]`. Ignored when you send `triggers[]`. |
 | custom\_oauth\_key\_id | **integer** _optional_ | Custom OAuth key ID. Deprecated in favor of `triggers[]`. Ignored when you send `triggers[]`. |
 | matrix | **boolean** _optional_ | Determines whether Workato GO is enabled as your chat interface or not. Accepted values are `true` or `false`. |
@@ -337,6 +380,14 @@ PUT https://YOUR_DATA_CENTER/api/managed_users/:managed_user_id/agentic/genies/:
 | response\_mode | **string** _optional_ | Controls how the genie is triggered in a channel. Accepted values are `on_mention` or `helpdesk`. Deprecated in favor of `triggers[]`. Ignored when you send `triggers[]`. |
 | channel\_whitelist | **string\[\]** _optional_ | An array of Slack channel IDs the genie is permitted to respond in. Only applies when `channel_scope` is `specific`. Pass an empty array to clear the list. Deprecated in favor of `triggers[]`. Ignored when you send `triggers[]`. |
 | triggers | **array of object** _optional_ | The complete list of chat triggers for the genie. This replaces all existing triggers atomically. Refer to [Genie triggers](#genie-triggers) for the replacement semantics, validation rules, and legacy field behavior. |
+
+##### Code Interpreter behavior
+
+| Situation | Result |
+| --- | --- |
+| Code Interpreter is enabled for the customer workspace and you send `true` or `false` | The value is saved. |
+| You omit the parameter | The current value is kept. |
+| Code Interpreter isn't enabled for the customer workspace | The parameter is ignored. The response is still `200` and the value doesn't change. |
 
 ##### Sample request
 
@@ -388,6 +439,19 @@ curl -X PUT https://YOUR_DATA_CENTER/api/managed_users/:managed_user_id/agentic/
 
 </api-code>
 
+Turn on Code Interpreter:
+
+<api-code>
+
+```shell
+curl -X PUT https://YOUR_DATA_CENTER/api/managed_users/:managed_user_id/agentic/genies/:id \
+     -H 'Authorization: Bearer <api_token>' \
+     -H 'Content-Type: application/json' \
+     -d '{ "code_interpreter_enabled": true }'
+```
+
+</api-code>
+
 ##### Sample response
 
 ```json
@@ -413,7 +477,7 @@ curl -X PUT https://YOUR_DATA_CENTER/api/managed_users/:managed_user_id/agentic/
 
 ### Get a genie by ID
 
-Returns the genie associated with the ID you specify. The genie includes a `triggers[]` array and the LLM configuration, `ai_provider_type` and `ai_provider_id`. Refer to [Genie triggers](#genie-triggers) for more information.
+Returns the genie associated with the ID you specify. The genie includes a `triggers[]` array, the LLM configuration (`ai_provider_type` and `ai_provider_id`), and the `code_interpreter_enabled` setting. Refer to [Genie triggers](#genie-triggers) and [Code Interpreter setting](#code-interpreter-setting) for more information.
 
 <api-code no-copy-method>
 
@@ -464,6 +528,7 @@ The response includes a `Deprecation: true` header. The top-level `connection_id
     "user_groups_count": 0,
     "active_recipes_count": 0,
     "inactive_skills_count": 5,
+    "code_interpreter_enabled": true,
     "custom_oauth_key_id": 5678,
     "connection_id": null,
     "folders": [

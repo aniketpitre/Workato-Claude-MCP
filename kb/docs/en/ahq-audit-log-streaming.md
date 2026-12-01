@@ -48,7 +48,6 @@ Complete the following steps to enable audit log streaming:
       - **Job status only**: Logs whether a job succeeded or failed.
       - **Full job details**: Logs job details, including status and data for each line action.
       - **User activity**: Logs all user activity in the workspace.
-      - **API platform logs**: Logs all API requests handled by the API platform.
       - **Workato Log events**: Logs all messages sent to the Workato logging service.
       - **Genie conversations**: Logs the full details of genie conversations, including data for every response.
       
@@ -86,7 +85,6 @@ Complete the following steps to enable audit log streaming:
       - **Job status only**: Logs whether a job succeeded or failed.
       - **Full job details**: Logs job details, including status and data for each line action.
       - **User activity**: Logs all user activity in the workspace.
-      - **API platform logs**: Logs all API requests handled by the API platform.
       - **Workato Log events**: Logs all messages sent to the Workato logging service.
       - **Genie conversations**: Logs the full details of genie conversations, including data for every response.
       
@@ -116,7 +114,6 @@ Complete the following steps to enable audit log streaming:
       - **Job status only**: Logs whether a job succeeded or failed.
       - **Full job details**: Logs job details, including status and data for each line action.
       - **User activity**: Logs all user activity in the workspace.
-      - **API platform logs**: Logs all API requests handled by the API platform.
       - **Workato Log events**: Logs all messages sent to the Workato logging service.
       - **Genie conversations**: Logs the full details of genie conversations, including data for every response.
       
@@ -142,7 +139,6 @@ Complete the following steps to enable audit log streaming:
       - **Job status only**: Logs whether a job succeeded or failed.
       - **Full job details**: Logs job details, including status and data for each line action.
       - **User activity**: Logs all user activity in the workspace.
-      - **API platform logs**: Logs all API requests handled by the API platform.
       - **Workato Log events**: Logs all messages sent to the Workato logging service.
       - **Genie conversations**: Logs the full details of genie conversations, including data for every response.
       

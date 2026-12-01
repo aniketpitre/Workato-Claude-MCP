@@ -12,7 +12,7 @@ Workato's new access control model replaces collaborator roles with environment 
 
 > **DEPRECATION NOTICE**
 > 
-> Legacy collaborator roles will be deprecated at the end of August 2026. Workato recommends that you complete your migration before this date to ensure uninterrupted access for all collaborators.
+> Legacy collaborator roles will be deprecated. Workato recommends that you complete your migration to ensure uninterrupted access for all collaborators.
 
 Using the bulk-migration tool follows a two-step process. The tool first generates a staged report at an individual-collaborator level that lists the new environment role each user receives, the collaborator groups they join, and the project roles they hold for each project. After you review the report, you can run the full migration.
 

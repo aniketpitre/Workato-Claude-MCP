@@ -28,15 +28,19 @@ IT Support Genie provisions application access through your SSO provider after t
 
 ### Multi-tier approval
 
-IT Support Genie routes provisioning requests through up to three sequential approval levels that you enable independently per application. The workflow supports escalation, timeouts, and default actions, and maintains a full audit trail of every decision.
+IT Support Genie routes provisioning requests through up to three sequential approval levels that you enable independently per application. The workflow supports escalation, timeouts, and default actions, and maintains a full audit trail of every decision. You can also use the **Configure Application Approvers** skill to add or update approval configuration for Okta and Microsoft Entra ID applications.
 
 ### Password management
 
-IT Support Genie performs identity management actions through Microsoft Entra ID and Okta. Users can reset their password, unlock their account, and reset their MFA factors on their own account. Authorized IT administrators and helpdesk members can perform these actions, plus account detail retrieval, on behalf of any user.
+IT Support Genie performs identity management actions through Microsoft Entra ID and Okta. Users can reset their password, unlock their account, and reset their MFA factors on their own account. Authorized IT administrators and helpdesk members can perform identity management actions, as well as account detail retrieval, on behalf of any user. IT Support Genie can also notify users before their password expires.
 
 ### Group management
 
 IT Support Genie manages group memberships through Google Workspace. All users can search for and list groups. Only authorized IT administrators can create groups or add and remove group members.
+
+### Knowledge base gap reporting
+
+The monthly knowledge base gap report summarizes queries that weren't found in the knowledge base. These queries are added to the **Not in KB** column of the **User Conversations** data table.
 
 ## Extended features
 

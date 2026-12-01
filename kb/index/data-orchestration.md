@@ -1,6 +1,6 @@
 # Data orchestration
 
-117 pages. Paths are relative to the repository root.
+118 pages. Paths are relative to the repository root.
 
 
 ## Data orchestration
@@ -43,6 +43,7 @@
 - **Configure Google Search Console as a data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-google-search-console.md` - Set up Google Search Console as a data pipeline source to extract Search Analytics performance reports and site and sitemap data from the Google Search Console API and sync it to your destination.
 - **Configure Google Sheets as your data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-google-sheets.md` - Set up Google Sheets as a data pipeline source to extract spreadsheet data and sync it to your destination.
 - **Configure Greenhouse as a data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-greenhouse.md` - Set up Greenhouse as a data pipeline source to extract recruiting data, such as applications, candidates, jobs, offers, and scorecards, from the Greenhouse Harvest API and sync it to your destination.
+- **Configure Gusto as a data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-gusto.md` - Set up Gusto as a data pipeline source to extract and sync company, employee, contractor, payroll, benefits, and time off data to your destination.
 - **Configure HiBob as your data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-hibob.md` - Configure HiBob as a data pipeline source to extract employee data, historical people records, time off, compensation, and custom table objects into your destination.
 - **Configure HubSpot as your data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-hubspot.md` - Set up HubSpot as a data pipeline source to extract and sync CRM objects through the HubSpot REST API into your destination.
 - **Configure Intercom as a data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-intercom.md` - Set up Intercom as a data pipeline source to extract and sync conversation, contact, and help center records into your destination.

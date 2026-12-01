@@ -38,7 +38,7 @@ Request access to an application, and IT Support Genie starts the configured app
 
 ### Password and account management
 
-Resolve identity issues through your SSO provider. You can act on your own account, and administrators can act on behalf of any user.
+Resolve identity issues through your SSO provider. You can act on your own account, and administrators can act on behalf of any user. IT Support Genie can also notify you before your password expires.
 
 - "Reset my password."
 - "Unlock my account."

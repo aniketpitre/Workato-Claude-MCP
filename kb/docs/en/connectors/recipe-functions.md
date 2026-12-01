@@ -12,7 +12,7 @@ Set up a Recipe Function in 5min
 
 [Video](https://www.youtube.com/embed/rBFu_BIslCA)
 
-The connector allows you to build recipes that can be called from other recipes.
+The Recipe function by Workato connector allows you to build recipes that can be called from other recipes.
 
 Called a **Recipe Function**, this recipe type is triggered by a [call from another recipe](/en/connectors/recipe-functions/actions/call-recipe-function-asynchronously). Use this connector to separate repeatable sets of actions into recipes that you can re-use in other recipes.
 
@@ -22,7 +22,7 @@ Called a **Recipe Function**, this recipe type is triggered by a [call from anot
 
 ## Usage Inspiration
 
-Need some inspiration? Using , you could:
+Need some inspiration? Using Recipe function by Workato, you could:
 
 - **Reduce testing efforts**. Grouping sets of actions into dedicated recipes instead of repeating them makes your workflows easier to test and modify.
 - **Increase recipe readability.** Breaking steps into smaller recipes that you can call where needed means recipes are easier to read.
@@ -87,7 +87,7 @@ To learn how to use recipe functions in other recipes, check out the [walkthroug
 
 ## Triggers
 
-The connector supports the following recipe triggers:
+The Recipe function by Workato connector supports the following recipe triggers:
 
 - [New function call](/en/connectors/recipe-functions/triggers/new-function-call)
 
@@ -95,7 +95,7 @@ The connector supports the following recipe triggers:
 
 ## Actions
 
-The connector supports the following recipe actions:
+The Recipe function by Workato connector supports the following recipe actions:
 
 - [Call recipe function asynchronously](/en/connectors/recipe-functions/actions/call-recipe-function-asynchronously)
 - [Call recipe function synchronously](/en/connectors/recipe-functions/actions/call-recipe-function-synchronously)

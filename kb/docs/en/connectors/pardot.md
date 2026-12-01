@@ -36,10 +36,13 @@ Complete the following steps to install the Salesforce Account Engagement (Pardo
 
 The Salesforce Account Engagement (Pardot) connector supports the following authentication types:
 
-- [OAuth 2.0 (Password)](#oauth-password)
 - [OAuth 2.0 (Authorization Code)](#oauth-auth-code)
 - [OAuth 2.0 (Authorization Code with PKCE)](#oauth-auth-code-pkce)
 - [OAuth 2.0 (Client Credentials)](#oauth-client-credentials)
+
+> **OAUTH 2.0 DEPRECATED**
+> 
+> OAuth 2.0 (Password) authentication is deprecated. Salesforce will deprecate OAuth 2.0 (Password) in February 20, 2027. Salesforce Account Engagement (Pardot) connections that use OAuth 2.0 (Password) authentication remain active until February 20, 2027. Workato recommends updating any Salesforce Account Engagement (Pardot) connections that use OAuth 2.0 (Password) authentication to use another authentication method. Refer to the [Salesforce documentation](https://help.salesforce.com/s/articleView?id=release-notes.rn_security_oauth_unpw.htm&release=264&type=5) for more information.
 
 All authentication types require the following:
 
@@ -73,61 +76,7 @@ The Salesforce Account Engagement (Pardot) connector requires the following scop
 | Scope | Description | Required for |
 | --- | --- | --- |
 | **Access Pardot Services** (`pardot_api`) | Allows the app to access Account Engagement APIs. | All authentication types. |
-| **Perform requests on your behalf at any time** (`refresh_token`, `offline_access`) | Allows the app to obtain a refresh token so the connection stays valid after the access token expires. | OAuth 2.0 (Password), OAuth 2.0 (Authorization Code), and OAuth 2.0 (Authorization Code with PKCE). |
-
-### OAuth 2.0 (Password) authentication
-
-Use OAuth 2.0 (Password) authentication to connect with the username and password of a Salesforce user account linked to an Account Engagement user.
-
-#### Salesforce setup
-
-Complete the following steps to set up Salesforce for OAuth 2.0 (Password) authentication:
-
-1. Go to **Home > App Manager > New Connected App** to create a connected app.
-   
-2. Enter basic details such as application name, API name, and contact email.
-   
-3. Select **Enable OAuth settings**.
-   
-4. Enter `https://www.workato.com/oauth/callback` in the **Callback URL** field.
-   
-5. Add the OAuth scopes. Refer to [Minimum and default scopes](#minimum-scopes) for more information.
-   
-6. Save the connected app.
-   
-7. Copy the **Consumer Key** and **Consumer Secret** for use in Workato. Refer to the Salesforce [Authentication](https://developer.salesforce.com/docs/marketing/pardot/guide/authentication.html) documentation for more information.
-   
-
-#### Connect to Salesforce Account Engagement (Pardot) using OAuth 2.0 (Password)
-
-Complete the following steps to set up an OAuth 2.0 (Password) connection to Salesforce Account Engagement (Pardot) in Workato:
-
-1. Click **Create > Connection**.
-   
-2. Search for `Salesforce Account Engagement (Pardot)` and select it as your app.
-   
-3. Provide a unique name for the connection in the **Connection name** field.
-   
-   ![Salesforce Account Engagement (Pardot) OAuth 2.0 (Password) connection](/assets/pardot-oauth2-password-connection.B0BS6IIq.png)_Salesforce Account Engagement (Pardot) OAuth 2.0 (Password) connection_
-   
-4. Use the **Location** drop-down menu to select the project where you plan to store the connection.
-   
-5. Use the **Authentication** drop-down menu to select **OAuth 2.0 (Password)**.
-   
-6. Use the **API version** drop-down menu to select the Account Engagement API version.
-   
-7. Use the **Environment** drop-down menu to select **Production**, **Developer Org**, or **Sandbox**. You must select an environment to connect.
-   
-8. Enter the **Consumer key** and **Consumer secret** from your Salesforce connected app. Refer to [Salesforce setup](#oauth-password-setup) for more information.
-   
-9. Enter the **Email** and **Password** of your Salesforce user account linked to an Account Engagement user.
-   
-10. Use the **Salesforce domain** drop-down menu to select **Production Account or Pardot Developer** or **Sandbox**.
-    
-11. Enter the **Business unit ID** that you copied from your Account Engagement account. Refer to [Retrieve your business unit ID](#business-unit-id) for more information.
-    
-12. Click **Connect**.
-    
+| **Perform requests on your behalf at any time** (`refresh_token`, `offline_access`) | Allows the app to obtain a refresh token so the connection stays valid after the access token expires. | OAuth 2.0 (Authorization Code) and OAuth 2.0 (Authorization Code with PKCE). |
 
 ### OAuth 2.0 (Authorization Code) authentication
 

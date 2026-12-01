@@ -76,6 +76,7 @@ HR and recruiting sources contain employee records, job and compensation history
 - [BambooHR](/en/data-orchestration/data-pipeline-recipe/configure-bamboo-hr)
 - [Cornerstone OnDemand](/en/data-orchestration/data-pipeline-recipe/configure-cornerstone-ondemand)
 - [Greenhouse](/en/data-orchestration/data-pipeline-recipe/configure-greenhouse)
+- [Gusto](/en/data-orchestration/data-pipeline-recipe/configure-gusto)
 - [HiBob](/en/data-orchestration/data-pipeline-recipe/configure-hibob)
 - [Workday RaaS](/en/data-orchestration/data-pipeline-recipe/configure-workday-raas)
 

@@ -21,7 +21,7 @@ When a user requests access to an application, IT Support Genie creates an entry
 
 You define the approval levels per application in **Config > Metadata > Application Approvers**. Each application supports up to three sequential approval levels, and you can enable or disable each level independently. Each level also supports multiple approvers. The 2nd approver and admin approver fields in Application Approvers accept a comma-separated list of emails, so more than one person can act at a given level. Whichever approver responds first determines the outcome for that level: their decision is final, and any decision submitted afterward by another approver at the same level is disregarded.
 
-The request goes to the first level. The workflow moves to the next enabled level only after the current level approves. When every enabled level has approved, IT Support Genie provisions access automatically or routes the request for manual provisioning, depending on the application's processing type.
+The request goes to the first level. The workflow moves to the next enabled level only after the current level approves. When every enabled level has approved, IT Support Genie provisions access automatically or routes the request for manual provisioning, depending on the application's processing type. The provisioning skill for Okta supports applications with and without groups.
 
 If any approver rejects the request, the workflow stops immediately and the user is notified. No further escalation occurs. The **Approval.TimedOutDefaultAction** project property sets the outcome when a request expires without a decision.
 
@@ -33,7 +33,11 @@ IT Support Genie uses the **Access Provisioning Approvals** data table in **Runt
 
 ## How password management works
 
-IT Support Genie validates every password reset, account unlock, MFA reset, and account details request before taking action. It checks the requester's identity against the authorized admin channel configured in the **Application Approvers** data table to determine whether they're an authorized user or an administrator. Authorized users can act only on their own account, while administrators and helpdesk members can act on behalf of any user. A request for an admin-only action from an unauthorized requester is blocked, and the requester is notified that it's unauthorized. Other requests that can't be completed are routed to ticket creation.
+IT Support Genie validates every password reset, account unlock, MFA reset, and account details request before taking action. It checks the requester's identity against the authorized admin channel configured in the **Application Approvers** data table to determine whether they're an authorized user or an administrator. Authorized users can act only on their own account, while administrators and helpdesk members can act on behalf of any user. A request for an admin-only action from an unauthorized requester is blocked, and the requester is notified that it's unauthorized. Other requests that can't be completed are routed to ticket creation. IT Support Genie can also notify users before their password expires.
+
+## Knowledge base gap reporting
+
+IT Support Genie adds queries not found in the knowledge base to the **Not in KB** column of the **User Conversations** data table. The monthly knowledge base gap report summarizes these queries so you can identify missing content.
 
 ## How group management works
 
@@ -60,7 +64,7 @@ Agentic | IT Support Genie
 │   └── Metadata
 ├── Core
 │   ├── Access Provisioning
-│   │   ├── Entra ID
+│   │   ├── Microsoft Entra ID
 │   │   └── Okta
 │   ├── Approval Workflow
 │   │   └── Functions

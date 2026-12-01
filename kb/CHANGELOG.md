@@ -1,5 +1,30 @@
 # Workato docs knowledge base - change log
 
+## 2026-12-01T21:21:18+00:00 (incremental)
+
+- Pages: 4579 | added 1 | changed 18 | removed 0
+- Added:
+  - https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-gusto.md
+- Changed:
+  - https://docs.workato.com/en/agentic/workato-genies/it/it-support-genie.md
+  - https://docs.workato.com/en/agentic/workato-genies/it/it-support-genie/features.md
+  - https://docs.workato.com/en/agentic/workato-genies/it/it-support-genie/how-it-works.md
+  - https://docs.workato.com/en/agentic/workato-genies/it/it-support-genie/setup.md
+  - https://docs.workato.com/en/agentic/workato-genies/it/it-support-genie/usage.md
+  - https://docs.workato.com/en/ahq-audit-log-streaming.md
+  - https://docs.workato.com/en/ahq-settings.md
+  - https://docs.workato.com/en/connectors/pardot.md
+  - https://docs.workato.com/en/connectors/recipe-functions.md
+  - https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-pipeline-sources.md
+  - https://docs.workato.com/en/features/json-transformation-action.md
+  - https://docs.workato.com/en/managed-file-transfer/transfer-flows.md
+  - https://docs.workato.com/en/oem/oem-api/agent-studio.md
+  - https://docs.workato.com/en/on-prem/agents/versions.md
+  - https://docs.workato.com/en/user-accounts-and-teams/role-based-access.md
+  - https://docs.workato.com/en/user-accounts-and-teams/role-based-access/access-control-v2.md
+  - https://docs.workato.com/en/user-accounts-and-teams/role-based-access/migrate-roles.md
+  - https://docs.workato.com/en/user-accounts-and-teams/role-based-access/permission-model-faqs.md
+
 ## 2026-11-30T13:52:34+00:00 (incremental)
 
 - Pages: 4578 | added 0 | changed 19 | removed 0
