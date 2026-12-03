@@ -10,6 +10,23 @@ description: >-
 
 Workato Managed File Transfer (MFT) is a standards-based, enterprise-grade solution for secure, automated, and scalable file transfers. MFT includes built-in encryption, scheduling, monitoring, and embedded SFTP and FTP(s) servers.
 
+> **FEATURE AVAILABILITY**
+> 
+> Workato MFT is available to customers on specific pricing plans and is off by default. Refer to your pricing plan and contract to learn more about MFT availability, or refer to [Enable MFT in your workspace](/en/managed-file-transfer#enable-mft-in-your-workspace) to set up MFT in a workspace where it's available.
+
+## Enable MFT in your workspace
+
+Complete the following steps to enable MFT in your workspace:
+
+1. Go to **Workspace admin > Settings > Beta features**.
+   
+2. Click **Enable MFT**.
+   
+3. Click **Enable MFT** again to confirm the change.
+   
+   ![MFT enabled in workspace settings.](/assets/mft-enabled.R5xiqnGj.png)_MFT enabled in **Workspace admin > Settings > Beta features**._
+   
+
 ## Transfer orchestration
 
 File transfers automate file exchanges with built-in processing, scheduling, and error handling. Refer to the following documentation for more information:
@@ -30,6 +47,8 @@ File transfers automate file exchanges with built-in processing, scheduling, and
 
 [Triggers](/en/managed-file-transfer/alerts-and-monitoring#notifications): React to file transfer events, such as failed or successful transfer runs, using MFTOps recipe triggers.
 
+[Actions](/en/connectors/mftops#actions): Start, stop, search, and rerun file transfers from a recipe using MFTOps recipe actions.
+
 ## File servers
 
 File servers provide managed SFTP and FTP(s) endpoints for secure file exchange with partners and systems. Refer to the following documentation for more information:
@@ -39,9 +58,5 @@ File servers provide managed SFTP and FTP(s) endpoints for secure file exchange 
 [Workato FTP(s) server](/en/managed-file-transfer/file-servers#ftps-server): Connect to systems that require FTP-based file transfer.
 
 [Monitor server activity](/en/managed-file-transfer/file-servers#server-logs): Track connection attempts, authentication events, file operations, and user activity.
-
-> **FEATURE AVAILABILITY**
-> 
-> Contact your Customer Success Manager for information about access to Workato MFT.
 
 ---

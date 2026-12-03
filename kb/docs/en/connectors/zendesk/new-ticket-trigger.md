@@ -9,6 +9,10 @@ description: >-
 
 This trigger picks up tickets that are created or updated. Each ticket is processed as a separate job. It checks once every poll interval.
 
+> **DELETED RECORDS**
+> 
+> This trigger no longer picks up deleted tickets. Use the [Deleted ticket trigger](/en/connectors/zendesk/deleted-ticket-trigger) to run a recipe when a ticket is deleted.
+
 > **Role privileges**
 > 
 > You need a Zendesk account with the Administrator role to use this trigger in your recipe.

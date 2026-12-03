@@ -1,5 +1,56 @@
 # Workato docs knowledge base - change log
 
+## 2026-12-03T02:31:27+00:00 (incremental)
+
+- Pages: 4592 | added 13 | changed 32 | removed 0
+- Added:
+  - https://docs.workato.com/en/connectors/mftops/actions/rerun-specified-runs.md
+  - https://docs.workato.com/en/connectors/mftops/actions/search-run-history.md
+  - https://docs.workato.com/en/connectors/mftops/actions/search-transfers.md
+  - https://docs.workato.com/en/connectors/mftops/actions/start-transfer.md
+  - https://docs.workato.com/en/connectors/mftops/actions/stop-transfer.md
+  - https://docs.workato.com/en/connectors/zendesk/deleted-organization-trigger.md
+  - https://docs.workato.com/en/connectors/zendesk/deleted-ticket-trigger.md
+  - https://docs.workato.com/en/connectors/zendesk/deleted-user-trigger.md
+  - https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-ukg-pro.md
+  - https://docs.workato.com/en/mcp/prebuilt-mcps/sendgrid-mcp-server.md
+  - https://docs.workato.com/en/oem/oem-api/insights.md
+  - https://docs.workato.com/en/workato-api/insights-catalog.md
+  - https://docs.workato.com/en/workato-api/insights.md
+- Changed:
+  - https://docs.workato.com/en/agentic/agent-studio/data.md
+  - https://docs.workato.com/en/connectors/limits.md
+  - https://docs.workato.com/en/connectors/mftops.md
+  - https://docs.workato.com/en/connectors/mftops/triggers/failed-transfer-run.md
+  - https://docs.workato.com/en/connectors/mftops/triggers/no-file-detected.md
+  - https://docs.workato.com/en/connectors/mftops/triggers/successful-transfer-run.md
+  - https://docs.workato.com/en/connectors/pdf-tools-by-workato.md
+  - https://docs.workato.com/en/connectors/pdf-tools-by-workato/actions/extract-text-from-pdf.md
+  - https://docs.workato.com/en/connectors/pdf-tools-by-workato/actions/merge-pdf.md
+  - https://docs.workato.com/en/connectors/pdf-tools-by-workato/actions/split-pdf.md
+  - https://docs.workato.com/en/connectors/sendgrid.md
+  - https://docs.workato.com/en/connectors/zendesk.md
+  - https://docs.workato.com/en/connectors/zendesk/new-ticket-trigger.md
+  - https://docs.workato.com/en/connectors/zendesk/updated-organization-trigger.md
+  - https://docs.workato.com/en/connectors/zendesk/updated-record-trigger.md
+  - https://docs.workato.com/en/connectors/zendesk/updated-user-trigger.md
+  - https://docs.workato.com/en/control-plane/authentication.md
+  - https://docs.workato.com/en/control-plane/jit-provisioning.md
+  - https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-pipeline-sources.md
+  - https://docs.workato.com/en/features/json-transformation-action.md
+  - https://docs.workato.com/en/features/parse-xml-document.md
+  - https://docs.workato.com/en/limits.md
+  - https://docs.workato.com/en/managed-file-transfer.md
+  - https://docs.workato.com/en/managed-file-transfer/alerts-and-monitoring.md
+  - https://docs.workato.com/en/managed-file-transfer/error-handling-and-retries.md
+  - https://docs.workato.com/en/managed-file-transfer/file-servers.md
+  - https://docs.workato.com/en/managed-file-transfer/transfer-flows.md
+  - https://docs.workato.com/en/mcp/prebuilt-mcps/mcp-servers.md
+  - https://docs.workato.com/en/oem/oem-api/limits.md
+  - https://docs.workato.com/en/oem/oem-api/resources.md
+  - https://docs.workato.com/en/workato-api/limits.md
+  - https://docs.workato.com/en/workato-api/resources.md
+
 ## 2026-12-01T21:21:18+00:00 (incremental)
 
 - Pages: 4579 | added 1 | changed 18 | removed 0

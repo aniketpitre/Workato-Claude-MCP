@@ -134,10 +134,16 @@ View PDF tools by Workato quotas
 | Description | Quota |
 | --- | --- |
 | PDF tools daily operations | 10,000 operations per day per workspace |
-| PDF tools large file processing (files larger than 50 MB) | 10 operations per hour per workspace |
-| PDF tools maximum file size per source file for all actions | 100 MB |
-| Merge PDF action maximum input | 50 files, 100 MB combined |
-| Split PDF action maximum output | 50 output files |
+| PDF tools operations on files of 50 MB or larger | 10 operations per hour per workspace |
+| Maximum size of each source file for all PDF tools actions | 100 MB |
+| Maximum input for the **Merge PDF** action | 50 files, 100 MB combined |
+| Maximum combined pages for the **Merge PDF** action | 500,000 pages |
+| Maximum output for the **Split PDF** action | 50 output files |
+| Maximum pages per output file for the **Split PDF** action | 1,000 pages |
+| Maximum pages for the **Extract text from PDF** action | 1,000 pages |
+| Maximum extracted text per page for the **Extract text from PDF** action | 5 MB |
+| Maximum extracted text in total for the **Extract text from PDF** action | 100 MB |
+| Maximum output file name length for all PDF tools actions | 128 characters |
 
 ### EDI tools by Workato quotas
 

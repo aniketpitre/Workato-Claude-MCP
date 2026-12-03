@@ -6,21 +6,21 @@ Search: `python3 kb/search.py "<query>"`. Read a page: open its path below.
 
 | Section | Pages | Index |
 | --- | ---: | --- |
-| Connectors | 3003 | [index/connectors.md](index/connectors.md) |
+| Connectors | 3006 | [index/connectors.md](index/connectors.md) |
 | Recipe design | 195 | [index/recipe-design.md](index/recipe-design.md) |
 | Other | 122 | [index/other.md](index/other.md) |
-| Data orchestration | 118 | [index/data-orchestration.md](index/data-orchestration.md) |
+| Data orchestration | 119 | [index/data-orchestration.md](index/data-orchestration.md) |
 | Connector SDK | 93 | [index/connector-sdk.md](index/connector-sdk.md) |
-| Prebuilt MCP servers | 92 | [index/prebuilt-mcp-servers.md](index/prebuilt-mcp-servers.md) |
+| Prebuilt MCP servers | 93 | [index/prebuilt-mcp-servers.md](index/prebuilt-mcp-servers.md) |
 | Agent Studio | 78 | [index/agent-studio.md](index/agent-studio.md) |
 | Workflow apps | 76 | [index/workflow-apps.md](index/workflow-apps.md) |
 | API platform | 68 | [index/api-platform.md](index/api-platform.md) |
 | Organization & workspaces | 54 | [index/organization-workspaces.md](index/organization-workspaces.md) |
 | Workbot | 43 | [index/workbot.md](index/workbot.md) |
+| Embedded API | 42 | [index/embedded-api.md](index/embedded-api.md) |
 | On-prem | 42 | [index/on-prem.md](index/on-prem.md) |
+| Developer API | 42 | [index/developer-api.md](index/developer-api.md) |
 | Security and governance | 41 | [index/security-and-governance.md](index/security-and-governance.md) |
-| Developer API | 41 | [index/developer-api.md](index/developer-api.md) |
-| Embedded API | 40 | [index/embedded-api.md](index/embedded-api.md) |
 | Accelerators | 38 | [index/accelerators.md](index/accelerators.md) |
 | AgentX Support | 36 | [index/agentx-support.md](index/agentx-support.md) |
 | Use cases | 34 | [index/use-cases.md](index/use-cases.md) |
@@ -35,10 +35,10 @@ Search: `python3 kb/search.py "<query>"`. Read a page: open its path below.
 | Workato GO | 19 | [index/workato-go.md](index/workato-go.md) |
 | Billing and usage | 19 | [index/billing-and-usage.md](index/billing-and-usage.md) |
 | Event streams | 18 | [index/event-streams.md](index/event-streams.md) |
+| MFT | 15 | [index/mft.md](index/mft.md) |
 | User / Agent Identity | 15 | [index/user-agent-identity.md](index/user-agent-identity.md) |
 | Control plane | 13 | [index/control-plane.md](index/control-plane.md) |
 | Model Gateway | 11 | [index/model-gateway.md](index/model-gateway.md) |
-| MFT | 10 | [index/mft.md](index/mft.md) |
 | Copilots | 9 | [index/copilots.md](index/copilots.md) |
 | EDI | 9 | [index/edi.md](index/edi.md) |
 | Getting started | 8 | [index/getting-started.md](index/getting-started.md) |

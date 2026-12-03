@@ -15,6 +15,10 @@ File servers differ from SFTP and FTP connectors. Connectors let Workato act as 
 > 
 > [Workato FileStorage](/en/features/filestorage/filestorage-connector) works with MFT file servers to manage the full file lifecycle. FileStorage automatically stores files for processing, archival, or distribution when they arrive at your SFTP or FTP(s) servers.
 
+> **FEATURE AVAILABILITY**
+> 
+> Workato MFT is available to customers on specific pricing plans and is off by default. Refer to your pricing plan and contract to learn more about MFT availability, or refer to [Enable MFT in your workspace](/en/managed-file-transfer#enable-mft-in-your-workspace) to set up MFT in a workspace where it's available.
+
 ## SFTP server
 
 Workato's SFTP (SSH File Transfer Protocol) server supports secure, encrypted file transfer using the SSH protocol on port 22. SFTP encrypts all data in transit to protect both files and credentials from interception. This option is recommended for all external partner integrations and internet-facing file transfers.
@@ -145,10 +149,5 @@ Use the following filters to locate specific logs:
 - **Log type**: Select `File Servers` to view logs related to MFT file server activity.
   
 - **Log level**: Select `INFO` to view successful events or `ERROR` to investigate failures.
-  
-
-> **FEATURE AVAILABILITY**
-> 
-> Contact your Customer Success Manager for information about access to Workato MFT.
 
 ---

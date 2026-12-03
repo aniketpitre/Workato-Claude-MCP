@@ -5,7 +5,7 @@
 
 ## Agent Studio data and security
 
-- **Agent Studio data** - `kb/docs/en/agentic/agent-studio/data.md` - Learn how Agent Studio genies use data tables, knowledge bases, and skills, plus data residency, security, and conversation retention considerations.
+- **Agent Studio data** - `kb/docs/en/agentic/agent-studio/data.md` - Learn how Agent Studio genies use data tables, knowledge bases, and skills, and review data residency, security, and conversation retention considerations.
 - **Agent Studio - Genie governance** - `kb/docs/en/agentic/agent-studio/genie-governance/genie-governance.md` - Learn how genie governance addresses identity, behavioral manipulation, and PII exposure across the layers of an enterprise Agent Studio deployment.
 - **Agent Studio security** - `kb/docs/en/agentic/agent-studio/security.md` - Learn how Agent Studio secures genies and knowledge bases with role-based access control, collaborator and end-user roles, and authentication.
 

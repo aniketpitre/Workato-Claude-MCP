@@ -78,6 +78,7 @@ HR and recruiting sources contain employee records, job and compensation history
 - [Greenhouse](/en/data-orchestration/data-pipeline-recipe/configure-greenhouse)
 - [Gusto](/en/data-orchestration/data-pipeline-recipe/configure-gusto)
 - [HiBob](/en/data-orchestration/data-pipeline-recipe/configure-hibob)
+- [UKG Pro](/en/data-orchestration/data-pipeline-recipe/configure-ukg-pro)
 - [Workday RaaS](/en/data-orchestration/data-pipeline-recipe/configure-workday-raas)
 
 ## Marketing & advertising

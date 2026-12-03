@@ -1,6 +1,6 @@
 # Prebuilt MCP servers
 
-92 pages. Paths are relative to the repository root.
+93 pages. Paths are relative to the repository root.
 
 
 ## Prebuilt MCP servers
@@ -68,6 +68,7 @@
 - **MCP servers - QuickBooks Online AP and Expenses** - `kb/docs/en/mcp/prebuilt-mcps/quickbooks-online-ap-and-expenses-mcp-server.md` - Use the QuickBooks Online AP and Expenses MCP server to connect your LLM to QuickBooks Online with tools to list, review, and record expenses, and look up vendors and accounts through natural language
 - **MCP servers - QuickBooks Online Billing and AR** - `kb/docs/en/mcp/prebuilt-mcps/quickbooks-online-billing-and-ar-mcp-server.md` - Use the QuickBooks Online Billing and AR MCP server to connect your LLM to QuickBooks Online with tools to list, review, create, and send invoices, and look up customers and items through natural lang
 - **MCP servers - Salesforce Sales Explorer** - `kb/docs/en/mcp/prebuilt-mcps/salesforce-sales-explorer-mcp-server.md` - Use the Salesforce Sales Explorer MCP server to connect your LLM to Salesforce with a curated set of tools to search for records, retrieve details, create new entries, and update existing information.
+- **MCP servers - SendGrid** - `kb/docs/en/mcp/prebuilt-mcps/sendgrid-mcp-server.md` - Use the SendGrid MCP server to connect your LLM to SendGrid with governed email sending, contact synchronization, and consent management.
 - **MCP servers - ServiceNow ITSM** - `kb/docs/en/mcp/prebuilt-mcps/servicenow-itsm-mcp-server.md` - Use the ServiceNow ITSM MCP server to connect your LLM to ServiceNow with incident logging, triage, resolution, and knowledge search through natural conversation.
 - **MCP servers - Shopify Orders and Fulfillment** - `kb/docs/en/mcp/prebuilt-mcps/shopify-orders-and-fulfillment-mcp-server.md` - Use the Shopify Orders and Fulfillment MCP server to connect your LLM to Shopify with a curated set of tools to retrieve order information, search orders, manage fulfillment status, and handle order c
 - **MCP servers - Slack** - `kb/docs/en/mcp/prebuilt-mcps/slack-mcp-server.md` - Use the Slack MCP server to connect your LLM to Slack with tools to search messages and channels, retrieve channel history and thread context, post and schedule messages, explore communication spaces,

@@ -11,7 +11,7 @@ description: >-
 
 ## API version
 
-SendGrid's connector uses the Web API v3 for integration with Workato. For more information, see [SendGrid's API documentation](https://sendgrid.com/docs/API_Reference/index.html).
+SendGrid's connector uses the Web API v3 for integration with Workato. Refer to the SendGrid [API documentation](https://sendgrid.com/docs/API_Reference/index.html) for more information.
 
 ## Prerequisites
 
@@ -21,7 +21,7 @@ Ensure that your API key has the correct permissions before you connect to SendG
    
 2. Click **Create API Key**.
    
-3. Select **Restricted Access** under **API Key Permissions** and set `Mail Send` to **Full Access**.
+3. Select **Restricted Access** under **API Key Permissions** and set **Mail Send** to **Full Access**.
    
    > **VERIFY ACCESS**
    > 
@@ -40,10 +40,8 @@ Complete the following steps to set up a SendGrid connection in Workato:
    
    ![SendGrid connection setup](/assets/sendgrid-connection-setup.DMwgZLjL.png)_Name your connection_
    
-2. Enter the **API Key** you configured in the [Prerequisites](#prerequisites) section.
+2. Enter your **API Key**. Refer to the [Prerequisites](#prerequisites) section to create an API key.
    
-3. Review all information you entered to ensure it is correct, including the connection name and API key.
-   
-4. Click **Connect** to establish a connection between Workato and your SendGrid account. This action redirects you to SendGrid for login and confirmation.
+3. Click **Connect** to complete the setup.
 
 ---

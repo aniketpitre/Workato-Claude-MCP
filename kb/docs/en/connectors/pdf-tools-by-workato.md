@@ -32,20 +32,26 @@ The PDF tools by Workato connector has the following quotas:
 | Description | Quota |
 | --- | --- |
 | PDF tools daily operations | 10,000 operations per day per workspace |
-| PDF tools large file processing (files larger than 50 MB) | 10 operations per hour per workspace |
+| PDF tools operations on files of 50 MB or larger | 10 operations per hour per workspace |
 
 ### File size quotas
 
 | Description | Quota |
 | --- | --- |
-| PDF tools maximum file size per source file for all actions | 100 MB |
+| Maximum size of each source file for all PDF tools actions | 100 MB |
 
 ### Action-specific quotas
 
-| Description | Quota |
-| --- | --- |
-| Merge PDF action maximum input | 50 files, 100 MB combined |
-| Split PDF action maximum output | 50 output files |
+| Description | Quota | Notes |
+| --- | --- | --- |
+| Maximum input for the **Merge PDF** action | 50 files, 100 MB combined | NA |
+| Maximum combined pages for the **Merge PDF** action | 500,000 pages | NA |
+| Maximum output for the **Split PDF** action | 50 output files | NA |
+| Maximum pages per output file for the **Split PDF** action | 1,000 pages | NA |
+| Maximum pages for the **Extract text from PDF** action | 1,000 pages | NA |
+| Maximum extracted text per page for the **Extract text from PDF** action | 5 MB | NA |
+| Maximum extracted text in total for the **Extract text from PDF** action | 100 MB | NA |
+| Maximum output file name length for all PDF tools actions | 128 characters | Control characters, such as tabs and line breaks, aren't allowed. |
 
 ---
 
@@ -90,6 +96,8 @@ The **Extract text from PDF** action extracts raw, unstructured text from digita
 
 This action is commonly used to ingest PDF content into knowledge bases for AI agents or to prepare text for AI summarization.
 
+The action extracts text from up to 1,000 pages, with up to 5 MB of text per page and 100 MB of text in total.
+
 > **Scanned PDFs and structured extraction aren't supported**
 > 
 > This action returns raw text only. It doesn't support scanned or image-based PDFs and doesn't extract data into a defined schema. To extract structured data, or to process scanned documents, use [IDP by Workato](/en/connectors/idp-by-workato) instead.
@@ -121,7 +129,7 @@ description: The Merge PDF action combines multiple PDF documents into a single 
 
 # PDF tools by Workato - Merge PDF action
 
-The **Merge PDF** action combines multiple PDF files into a single PDF document, in the order provided. You must provide a minimum of 2 files and a maximum of 50. The total size of all input files must be under 100 MB.
+The **Merge PDF** action combines multiple PDF files into a single PDF document, in the order provided. You must provide a minimum of 2 files and a maximum of 50. The total size of all input files must be under 100 MB, and the total page count across all input files can't exceed 500,000 pages.
 
 ## Input
 
@@ -150,7 +158,7 @@ description: The Split PDF action splits a PDF document into multiple PDF files.
 
 # PDF tools by Workato - Split PDF action
 
-The **Split PDF** action splits a PDF document into multiple smaller files. You can split by specifying exact page ranges or by setting a fixed interval. The maximum number of output files is 50.
+The **Split PDF** action splits a PDF document into multiple smaller files. You can split by specifying exact page ranges or by setting a fixed interval. The maximum number of output files is 50, and each output file can contain up to 1,000 pages.
 
 ## Input
 

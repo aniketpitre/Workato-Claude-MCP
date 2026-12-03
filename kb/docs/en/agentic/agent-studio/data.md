@@ -2,7 +2,8 @@
 url: 'https://docs.workato.com/en/agentic/agent-studio/data.md'
 description: >-
   Learn how Agent Studio genies use data tables, knowledge bases, and skills,
-  plus data residency, security, and conversation retention considerations.
+  and review data residency, security, and conversation retention
+  considerations.
 ---
 
 # Agent Studio data
@@ -21,7 +22,7 @@ This means that selecting the appropriate Workato data center for your workspace
 
 ## Data security
 
-Development and staging environments exist to test genie behavior before deploying to production. Testing requires conversations, Skill invocations, and Knowledge Base queries. Don't use real production data, including customer records, employee personal information, financial data, or patient records. Workato recommends that you use synthetic data for testing.
+Development and staging environments exist to test genie behavior before deploying to production. Testing requires conversations, skill invocations, and Knowledge base queries. Don't use real production data, including customer records, employee personal information, financial data, or patient records. Workato recommends that you use synthetic data for testing.
 
 The risks of using production data in lower environments include the following:
 
@@ -36,41 +37,74 @@ The risks of using production data in lower environments include the following:
 
 ## Conversation data retention
 
-Workato will soon enforce a fixed 90-day retention policy for Agent Studio genie conversation data. The retention period won't be configurable and applies to new and existing conversations.
+Agent Studio genie conversation data has a fixed 90-day retention period. This retention period isn't configurable.
 
-After 90 days from a conversation's last message, Workato purges its content, including prompts and responses. Operational metadata used for billing and audit is retained.
+Workato purges conversation content 90 days after a conversation's last message, including prompts and responses. Operational metadata used for billing and auditing is retained.
 
-Refer to [Data retention policies](/en/security/data-protection/data-retention/) for how the platform retains other data, such as job history.
+Refer to [Data retention policies](/en/security/data-protection/data-retention/) for information on platform data retention for other data, such as job history.
 
 ### How retention works
 
-Each conversation has its own 90-day retention period, measured from its last message.
+Each conversation has a 90-day retention period starting from the last message sent.
 
-- Sending a new message starts a new 90-day retention period from the time of that message.
-- Opening or viewing a conversation does not reset the retention period.
-- In a channel with multiple users, such as a Slack help desk channel, each thread is a separate conversation with its own retention period.
-- Conversations already inactive for more than 90 days when the policy takes effect are purged immediately, not given a new 90-day period.
+- Sending a new message starts a new 90-day retention period.
+- Opening or viewing a conversation doesn't reset the retention period.
+- Each thread in a channel with multiple users, such as a Slack help desk channel, is a separate conversation with an individual retention period.
+- Conversations already inactive for more than 90 days are purged immediately, not given a new 90-day period.
+
+```mermaid
+flowchart TB
+    a("<strong><u>Conversation</u></strong> <br/> Message sent or received. <br/> Threads in channels with multiple <br/> users are separate conversations.")
+    b("90-day retention period starts from the last message")
+    c{{&nbsp;&nbsp;New message <br/> sent within <br/> 90 days?&nbsp;&nbsp;&nbsp;&nbsp;}}
+    d(("Day 90 <br/> reached"))
+    e("<strong><u>Content purged</u></strong> <br/> Messages, uploaded files, <br/> prompts and responses")
+    f("<strong><u>Metadata retained</u></strong> <br/> Conversation ID, timestamps, status, <br/> token counts, credits, feedback, <code>user_id</code>")
+    g("<strong><u>Deletion audit event</u></strong> <br/> Generated for each purge <br/> Doesn't contain conversation content")
+    i("<strong><u>Optional: Retain records</u></strong> <br/> in your own system <br/> with Developer API or <br/> audit log streaming")
+
+    a --> b
+    b --> c
+    c --<strong>Yes</strong><br/> Retention <br/> period resets--> b
+    c --<strong>No</strong>--> d
+    d --> e
+    d --> f
+    d --> g
+    b -. Before the <br/> data purge .-> i
+
+classDef default fill:#fff,stroke:#5159f6,stroke-width:4px,color:#000;
+classDef WorkatoBlue fill:#5159f6,stroke:#5159f6,stroke-width:2px,color:#fff;
+classDef WorkatoTeal fill:#67eadd,stroke:#67eadd,stroke-width:2px,color:#000;
+classDef WorkatoPurple fill:#d5d0fe,stroke:#d5d0fe,stroke-width:2px,color:#000;
+classDef WorkatoPink fill:#fff,stroke:#f66,stroke-width:4px,color:#000;
+
+class a WorkatoPink
+class c WorkatoBlue
+class d WorkatoTeal
+class i WorkatoPurple
+class b,e,f,g default
+```
 
 ### What Workato purges and retains
 
-Workato purges a conversation's content from customer-facing stores and retains the operational metadata used for billing and audit. The following shows what's purged and what's retained:
+Workato purges conversation content from customer-facing stores and retains the operational metadata used for billing and auditing. For example:
 
-- **Purged (conversation content)**: Messages, uploaded files, and other content you or your end users submit or receive during the conversation.
-- **Retained (operational metadata)**: Conversation ID, timestamps, conversation length, status, error codes, token counts, credits, user feedback (thumbs up/down and comments), and `user_id`.
+- **Purged data**: Messages, uploaded files, and other content you or your end users submit or receive during the conversation.
+- **Retained data**: Conversation ID, timestamps, conversation length, status, error codes, token counts, credits, user feedback, and `user_id`.
 
-Purged content can't be recovered. Refer to [Keep records beyond 90 days](#keeping-records) to export anything you need to retain before the conversation reaches the end of its retention period.
+Purged content can't be recovered. Refer to [Keep records beyond 90 days](#keeping-records) to export data you need to retain before the conversation retention period expires.
 
 ### Purged conversations
 
-How a purged conversation appears depends on the surface:
+A purged conversation appears differently depending on where you access it:
 
 **Conversations list**
 
-On the genie's **Conversations** tab, a purged conversation shows **Content removed** in place of its topic, with a tooltip explaining the automatic 90-day removal:
+A purged conversation displays **Content removed** instead of the topic in the genie's **Conversations** tab. A tooltip explains the automatic 90-day removal:
 
-- The **Participants** column shows a dash, since that metadata becomes unrecoverable along with the conversation content.
-- The **Source** column keeps its app icon but drops the channel name, since the app type is stored separately from the unrecoverable metadata.
-- **Started at**, **Last message at**, and **Conversation ID** stay populated.
+- The **Participants** column shows a dash because that metadata becomes unrecoverable, in addition to the conversation content.
+- The **Source** column keeps the app icon but drops the channel name because the app type is stored separately from the unrecoverable metadata.
+- **Started at**, **Last message at**, and **Conversation ID** remain populated.
 
 ![The Conversations tab showing purged conversations labeled Content removed, with a tooltip explaining the 90-day removal.](/assets/conversations-tab-content-removed.C5B0TLXV.png)_A purged conversation shows Content removed on the Conversations tab_
 
@@ -90,7 +124,7 @@ The following example shows a thread before and after purge:
 
 ![A Slack thread where the genie posts a notice that earlier messages passed the 90-day retention window and were removed](/assets/slack-thread-purged.DCce8GCH.png)_After purge: the genie notes that the earlier messages were removed_
 
-Through the Developer API, a purged conversation returns its retained metadata with a `retention_status` of `content_purged` and no content.
+The Developer API returns a purged conversation's retained metadata with `content_purged` as the `retention_status`. No content is returned.
 
 ### Deletion audit event
 
@@ -98,18 +132,16 @@ Each purge generates an audit event that records information about the deletion,
 
 You can send these events to an external destination through [audit log streaming](/en/features/activity-audit-log-streaming) to maintain a record that the retention policy was applied.
 
-### Keep records beyond 90 days
+### Retain records for longer than 90 days
 
-If your organization needs to retain conversation records for longer than 90 days, retrieve and store them in your own system before they're purged.
+You can retrieve and store conversation records in your own system before they're purged if your organization needs to retain conversation records for longer than 90 days.
 
 Ask your Business Technology team to configure either of the following to collect conversation data:
 
 - **Use the Agent Studio Developer API** to query [conversation data programmatically](/en/workato-api/agent-studio#conversations).
-  
-- **Use audit log streaming** to send conversation data to an external destination, such as Amazon S3, Splunk, or Datadog. To include conversation messages and responses, [set up audit log streaming](/en/features/activity-audit-log-streaming#setting-up-audit-log-streaming) and enable **Genie conversation events**.
-  
-  Audit log streaming captures events only after you enable it. Configure streaming before you need to retain records.
-  
+- **Use audit log streaming** to send conversation data to an external destination, such as Amazon S3, Splunk, or Datadog. [Set up audit log streaming](/en/features/activity-audit-log-streaming#setting-up-audit-log-streaming) and enable **Genie conversation events** to include conversation messages and responses.
+
+Audit log streaming captures events only after you enable it. Configure streaming before you need to retain records.
 
 **Genie conversation events** are separate from the deletion audit event described in [Deletion audit event](#deletion-audit-event).
 

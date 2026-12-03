@@ -9,6 +9,10 @@ description: >-
 
 This trigger picks up organizations that are created or updated. Each organization is processed as a separate job. It checks for new jobs once every poll interval.
 
+> **DELETED RECORDS**
+> 
+> This trigger no longer picks up deleted organizations. Use the [Deleted organization trigger](/en/connectors/zendesk/deleted-organization-trigger) to run a recipe when an organization is deleted.
+
 > **Role privileges**
 > 
 > You need a Zendesk account with the Administrator role to use this trigger in your recipe.

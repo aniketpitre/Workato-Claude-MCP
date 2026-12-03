@@ -327,6 +327,10 @@ List invoices, retrieve invoice details, and create and send invoices.
 
 Search for records, retrieve details, create new entries, and update existing information.
 
+### [SendGrid](https://docs.workato.com/en/mcp/prebuilt-mcps/sendgrid-mcp-server.html)
+
+Send governed email, synchronize contacts, manage consent and suppression, investigate delivery activity, and report email performance.
+
 ### [ServiceNow ITSM](https://docs.workato.com/en/mcp/prebuilt-mcps/servicenow-itsm-mcp-server.html)
 
 Log, search, triage, update, and resolve ServiceNow incidents with knowledge articles that help deflect or resolve incidents.

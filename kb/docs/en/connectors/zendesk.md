@@ -9,6 +9,17 @@ description: >-
 
 [Zendesk](https://www.zendesk.com/) is a cloud-based ticketing solution that empowers customer engagement and support management.
 
+> **TRIGGER CHANGE: DELETED RECORDS**
+> 
+> Starting December 2, 2026, Zendesk is changing how third-party developers access its data. As a result, the following Workato triggers will no longer create jobs for deleted records:
+> 
+> - [New/updated user](/en/connectors/zendesk/updated-user-trigger)
+> - [New/updated organization](/en/connectors/zendesk/updated-organization-trigger)
+> - [New/updated ticket](/en/connectors/zendesk/new-ticket-trigger)
+> - New/updated ticket (deprecated)
+> 
+> To continue tracking deletions, use the [Deleted user](/en/connectors/zendesk/deleted-user-trigger), [Deleted organization](/en/connectors/zendesk/deleted-organization-trigger), or [Deleted ticket](/en/connectors/zendesk/deleted-ticket-trigger) trigger in a new recipe. You don't need to change existing recipes unless they act on deleted records.
+
 ## API version
 
 The Zendesk connector uses [Zendesk REST API v2](https://developer.zendesk.com/rest_api/docs/zendesk-apis/resources).

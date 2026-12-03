@@ -6,7 +6,7 @@ description: The Merge PDF action combines multiple PDF documents into a single 
 
 # PDF tools by Workato - Merge PDF action
 
-The **Merge PDF** action combines multiple PDF files into a single PDF document, in the order provided. You must provide a minimum of 2 files and a maximum of 50. The total size of all input files must be under 100 MB.
+The **Merge PDF** action combines multiple PDF files into a single PDF document, in the order provided. You must provide a minimum of 2 files and a maximum of 50. The total size of all input files must be under 100 MB, and the total page count across all input files can't exceed 500,000 pages.
 
 ## Input
 

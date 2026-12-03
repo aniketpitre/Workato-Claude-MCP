@@ -1,6 +1,6 @@
 # Data orchestration
 
-118 pages. Paths are relative to the repository root.
+119 pages. Paths are relative to the repository root.
 
 
 ## Data orchestration
@@ -89,6 +89,7 @@
 - **Configure SurveyMonkey as a data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-surveymonkey.md` - Configure SurveyMonkey as a data pipeline source to extract and sync surveys, survey structure, responses, answers, and collectors to your destination.
 - **Configure Trello as a data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-trello.md` - Set up Trello as a data pipeline source to extract and sync boards, cards, and related project data through the Trello REST API into your destination.
 - **Configure Typeform as a data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-typeform.md` - Set up Typeform as a data pipeline source to sync forms, responses, workspaces, themes, webhooks, and images to your destination.
+- **Configure UKG Pro as a data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-ukg-pro.md` - Set up UKG Pro as a data pipeline source to extract and sync employee, payroll, benefits, and company configuration data to your destination.
 - **Configure Workday RaaS as your data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-workday-raas.md` - Configure Workday RaaS as a data pipeline source to extract custom report data from your tenant and sync it to your destination.
 - **Configure Workday as your data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-workday.md` - Configure Workday as a data pipeline source to extract business object records from your tenant and sync them to your destination.
 - **Configure X as a data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-x.md` - Set up X as a data pipeline source to extract and sync ad account, campaign, and analytics data from the X Ads API to your destination.

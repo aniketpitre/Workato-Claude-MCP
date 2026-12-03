@@ -3,9 +3,9 @@ url: 'https://docs.workato.com/en/connectors/mftops/triggers/no-file-detected.md
 description: Monitor a file transfer in real-time for poll events that find no files.
 ---
 
-# MFTOps - No file detected trigger (real-time)
+# MFTOps - No file detected in transfer trigger (real-time)
 
-The **No file detected (real-time)** trigger monitors a file transfer in real-time for poll events that find no files.
+The **No file detected in transfer (real-time)** trigger monitors a file transfer in real-time for poll events that find no files.
 
 ## Input
 

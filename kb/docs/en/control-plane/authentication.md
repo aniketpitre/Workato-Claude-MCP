@@ -2,12 +2,12 @@
 url: 'https://docs.workato.com/en/control-plane/authentication.md'
 description: >-
   Configure how collaborators sign in to Control plane, including SAML-based SSO
-  through your identity provider.
+  authentication through your identity provider.
 ---
 
 # Authentication
 
-Collaborators sign in to Control plane separately from your workspaces, with their email address and password by default. You can enable SAML-based SSO to require collaborators to authenticate through your identity provider (IdP) for all domains or selected domains.
+Collaborators sign in to Control plane separately from your workspaces, with their email address and password by default. You can enable SAML-based SSO to require collaborators to authenticate through your identity provider (IdP) for all domains or selected domains. You can combine SAML-based SSO with [JIT provisioning](/en/control-plane/jit-provisioning) to automatically create user accounts for collaborators the first time they sign in to Control plane.
 
 ## Set up a SAML-SSO provider
 
@@ -76,5 +76,42 @@ Complete the following steps to set up a SAML-SSO provider:
        - **OneLogin**: Go to the **SSO** section and click **More Actions**. Right-click **SAML Metadata** and select **Copy link address**.
     
 12. Click **Setup**.
+    
+
+## Configure IdP user access
+
+You must configure your IdP to send the required user attributes in SAML assertions after you complete the SAML-based SSO configuration. Control plane uses these attributes to populate user profiles and manage group memberships.
+
+> **DIRECT SIGN-IN FROM IDP UNSUPPORTED**
+> 
+> You can't sign in to Workato directly from your IdP. Authentication is only supported when initiated through a conversation in your connected LLM.
+
+Add the following attributes to your IdP's SAML attribute statements:
+
+| Name | Value | Description |
+| --- | --- | --- |
+| `workato_end_user_name` | `user.displayName` | Maps the user's display name from your IdP to their Control plane profile. |
+| `workato_end_user_groups` | `appuser.workato_ end_user_groups` | Maps the user's group memberships from your IdP to Control plane. Required only if you plan to enable [user group syncing](/en/workato-identity/user-group-syncing#enable-user-group-syncing). |
+
+Refer to the following IdP guides for a step-by-step guide on how to configure SAML and SAML attribute statements:
+
+- [Google Workspace](/en/workato-identity/google-workspace-saml-configuration)
+- [Microsoft Entra ID](/en/workato-identity/microsoft-entra-id-saml-configuration)
+- [Okta SAML configuration](/en/workato-identity/identity-provider-user-access)
+- [OneLogin](/en/workato-identity/onelogin-saml-configuration)
+
+### Group role mapping
+
+Map the following group names in your IdP to Control plane roles:
+
+| Group name | Control plane role | Description |
+| --- | --- | --- |
+| `admin` | Workato Control Plane **Admin** | Grants administrative access to Control plane. |
+| `policy admin` | Workato Control Plane **Policy admin** | Grants access to manage policies in Control plane. |
+| `auditor` | Workato Control Plane **Auditor** | Grants read-only access to audit information in Control plane. |
+
+## More resources
+
+- [Troubleshoot Microsoft Entra ID errors](/en/workato-identity/saml-sso#group-claims.md)
 
 ---

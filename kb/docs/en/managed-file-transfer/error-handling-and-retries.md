@@ -12,6 +12,10 @@ File transfers include built-in error handling to ensure reliable file delivery.
 
 ![Attempt history](/assets/attempt-history.DQ1pt4MK.png)_Attempt history_
 
+> **FEATURE AVAILABILITY**
+> 
+> Workato MFT is available to customers on specific pricing plans and is off by default. Refer to your pricing plan and contract to learn more about MFT availability, or refer to [Enable MFT in your workspace](/en/managed-file-transfer#enable-mft-in-your-workspace) to set up MFT in a workspace where it's available.
+
 ## Automatic retry
 
 File transfers automatically retry failed runs. Workato doesn't classify failures by error type or distinguish transient from permanent issues. The same retry settings apply to every failure.
@@ -55,6 +59,10 @@ Complete the following steps to manually retry a transfer run. Manual retries do
    ![Manual retry](/assets/retry-transfer.DK255WDS.png)_Manual retry_
    
 
+## Retry runs from a recipe
+
+The MFTOps [Rerun specified runs](/en/connectors/mftops/actions/rerun-specified-runs) action retries runs programmatically from a recipe. These retries don't count toward the transfer's [consecutive run error threshold](#transfer-auto-stop).
+
 ## Transfer auto-stop
 
 Workato tracks how many consecutive runs have exhausted their automatic retry attempts and automatically stops the transfer when this count reaches the **Consecutive run error threshold**.
@@ -90,8 +98,3 @@ Complete the following steps to configure auto-stop settings:
    Refer to [Transfer auto-stop](#transfer-auto-stop) for more information.
    
 4. Click **Save**.
-   
-
-> **FEATURE AVAILABILITY**
-> 
-> Contact your Customer Success Manager for information about access to Workato MFT.

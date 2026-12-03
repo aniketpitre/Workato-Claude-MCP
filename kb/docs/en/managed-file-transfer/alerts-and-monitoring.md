@@ -9,6 +9,10 @@ description: >-
 
 Workato provides detailed logs, run and attempt history, and configurable notifications to enhance visibility into file transfer operations.
 
+> **FEATURE AVAILABILITY**
+> 
+> Workato MFT is available to customers on specific pricing plans and is off by default. Refer to your pricing plan and contract to learn more about MFT availability, or refer to [Enable MFT in your workspace](/en/managed-file-transfer#enable-mft-in-your-workspace) to set up MFT in a workspace where it's available.
+
 ## Run history and analytics
 
 The **Runs** tab of a file transfer asset provides a historical view of transfers.
@@ -209,13 +213,9 @@ File transfers record automatic retries in the `attempts` array alongside the or
 
 Use **MFTOps** to build recipes that react to file transfer events, such as sending notifications, alerting external systems, or automating remediation steps. MFTOps supports the following triggers:
 
-- [No file detected](/en/connectors/mftops/triggers/no-file-detected)
-- [Failed transfer run](/en/connectors/mftops/triggers/failed-transfer-run)
-- [Successful transfer run](/en/connectors/mftops/triggers/successful-transfer-run)
+- [No file detected in transfer](/en/connectors/mftops/triggers/no-file-detected)
+- [Transfer run failed](/en/connectors/mftops/triggers/failed-transfer-run)
+- [Transfer run succeeded](/en/connectors/mftops/triggers/successful-transfer-run)
 - [Transfer stopped](/en/connectors/mftops/triggers/transfer-stopped)
-
-> **FEATURE AVAILABILITY**
-> 
-> Contact your Customer Success Manager for information about access to Workato MFT.
 
 ---

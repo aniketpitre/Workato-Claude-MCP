@@ -1,6 +1,6 @@
 # Connectors
 
-3003 pages. Paths are relative to the repository root.
+3006 pages. Paths are relative to the repository root.
 
 
 ## Connectors
@@ -1751,6 +1751,9 @@
 - **Workato connectors - Zendesk custom objects** - `kb/docs/en/connectors/zendesk/custom-objects.md` - Learn how Zendesk custom objects work in Workato, letting you create, read, update, and delete objects not native to Zendesk.
 - **Workato connectors - Zendesk delete custom object record action** - `kb/docs/en/connectors/zendesk/delete-custom-object-record-action.md` - The Delete custom object record action in the Zendesk connector selects a record by its Zendesk ID and deletes it from your instance.
 - **Workato connectors - Zendesk delete ticket action** - `kb/docs/en/connectors/zendesk/delete-ticket-action.md` - The Delete ticket action in the Zendesk connector selects a ticket by its Zendesk ID and deletes it from your instance.
+- **Workato connectors - Zendesk deleted organization trigger** - `kb/docs/en/connectors/zendesk/deleted-organization-trigger.md` - The Deleted organization trigger picks up organization deletions in Zendesk in real time.
+- **Workato connectors - Zendesk deleted ticket trigger** - `kb/docs/en/connectors/zendesk/deleted-ticket-trigger.md` - The Deleted ticket trigger picks up ticket deletions in Zendesk in real time.
+- **Workato connectors - Zendesk deleted user trigger** - `kb/docs/en/connectors/zendesk/deleted-user-trigger.md` - The Deleted user trigger picks up user deletions in Zendesk in real time.
 - **Workato connectors - Zendesk comments for ticket action (batch)** - `kb/docs/en/connectors/zendesk/get-comments-for-ticket-action.md` - The Get comments for ticket action in the Zendesk connector lets you retrieve the comments on a specific ticket found by ticket ID.
 - **Workato connectors - Zendesk get custom object record by ID action** - `kb/docs/en/connectors/zendesk/get-custom-object-record-by-id-action.md` - The Get custom object record by ID action in the Zendesk connector lets you retrieve details about a specific record found by Zendesk ID.
 - **Workato connectors - Zendesk get group by name action** - `kb/docs/en/connectors/zendesk/get-group-by-name-action.md` - The Get group by name action in the Zendesk connector lets you retrieve details about a specific group found by name.

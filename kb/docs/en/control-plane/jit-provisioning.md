@@ -2,13 +2,15 @@
 url: 'https://docs.workato.com/en/control-plane/jit-provisioning.md'
 description: >-
   Configure Just-in-Time (JIT) provisioning in Control plane to automatically
-  create and manage user accounts when users first authenticate through
+  create and manage user accounts when collaborators first authenticate through
   SAML-based SSO.
 ---
 
 # JIT provisioning
 
-Just-in-Time (JIT) provisioning automatically creates user accounts when users first authenticate through SAML-based single sign-on. This eliminates the need for administrators to manually pre-create accounts and ensures user information stays current with your identity provider.
+Just-in-Time (JIT) provisioning automatically creates user accounts when collaborators first authenticate through SAML-based single sign-on. This eliminates the need for administrators to manually pre-create accounts and ensures user information stays current with your identity provider.
+
+New groups in your IdP are added to Control plane on the next login attempt. Collaborators that haven't been mapped to a group receive a `user has no roles` error message and can't sign in.
 
 ## Prerequisites
 

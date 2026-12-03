@@ -15,9 +15,9 @@
 
 ## Configure Control plane settings
 
-- **Control plane - Authentication** - `kb/docs/en/control-plane/authentication.md` - Configure how collaborators sign in to Control plane, including SAML-based SSO through your identity provider.
+- **Control plane - Authentication** - `kb/docs/en/control-plane/authentication.md` - Configure how collaborators sign in to Control plane, including SAML-based SSO authentication through your identity provider.
 - **Control plane - Configure subdomain** - `kb/docs/en/control-plane/configure-subdomain.md` - Configure the subdomain where end users access Control plane.
-- **Control plane - JIT provisioning** - `kb/docs/en/control-plane/jit-provisioning.md` - Configure Just-in-Time (JIT) provisioning in Control plane to automatically create and manage user accounts when users first authenticate through SAML-based SSO.
+- **Control plane - JIT provisioning** - `kb/docs/en/control-plane/jit-provisioning.md` - Configure Just-in-Time (JIT) provisioning in Control plane to automatically create and manage user accounts when collaborators first authenticate through SAML-based SSO.
 - **Control plane - Manual provisioning** - `kb/docs/en/control-plane/manual-provisioning.md` - Add users to Control plane manually.
 - **Control plane - SCIM provisioning** - `kb/docs/en/control-plane/scim-provisioning.md` - Configure SCIM provisioning in Control plane to automatically sync users and groups from your IdP.
 

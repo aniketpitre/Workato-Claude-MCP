@@ -3,9 +3,9 @@ url: 'https://docs.workato.com/en/connectors/mftops/triggers/failed-transfer-run
 description: Monitor a transfer run for failures in real-time.
 ---
 
-# MFTOps - Failed transfer run trigger (real-time)
+# MFTOps - Transfer run failed trigger (real-time)
 
-The **Failed transfer run (real-time)** trigger monitors a transfer run for failures in real-time.
+The **Transfer run failed (real-time)** trigger monitors a transfer run for failures in real-time.
 
 ## Input
 
@@ -26,6 +26,7 @@ The **Failed transfer run (real-time)** trigger monitors a transfer run for fail
 | Transfer name | The name of the file transfer. |
 | Failed at | The time the run failed. |
 | Started at | The time the run started. |
+| Duration (ms) | The number of milliseconds the run took to complete. |
 | File | Details about the file being transferred when the run failed. Contains the following fields: **Original file name**: The name of the source file.; **Original file path**: The full path of the source file.; **Original size (bytes)**: The size of the source file, in bytes. |
 | Source | Details about the source endpoint. Contains the following fields: **Source ID**: The identifier of the source endpoint.; **Source path**: The directory path the source polls for files.; **Source name**: The name of the source endpoint.; **Source type**: The type of the source endpoint, such as `sftp`. |
 | Target | Details about the target endpoint. Contains the following fields: **Target ID**: The identifier of the target endpoint.; **Target path**: The directory path files are delivered to.; **Target name**: The name of the target endpoint.; **Target type**: The type of the target endpoint, such as `workato_files`. |
@@ -39,9 +40,9 @@ url: >-
 description: Monitor a transfer run in real-time for successful transfers.
 ---
 
-# MFTOps - Successful transfer run trigger (real-time)
+# MFTOps - Transfer run succeeded trigger (real-time)
 
-The **Successful transfer run (real-time)** trigger monitors a transfer run in real-time for successful transfers.
+The **Transfer run succeeded (real-time)** trigger monitors a transfer run in real-time for successful transfers.
 
 > **BACKUP USE CASE**
 > 
@@ -66,6 +67,7 @@ The **Successful transfer run (real-time)** trigger monitors a transfer run in r
 | Transfer name | The name of the file transfer. |
 | Completed at | The time the run completed. |
 | Started at | The time the run started. |
+| Duration (ms) | The number of milliseconds the run took to complete. |
 | File | Details about the transferred file. Contains the following fields: **Original file name**: The name of the source file.; **Original file path**: The full path of the source file.; **Original size (bytes)**: The size of the source file, in bytes. |
 | Source | Details about the source endpoint. Contains the following fields: **Source ID**: The identifier of the source endpoint.; **Source path**: The directory path the source polls for files.; **Source name**: The name of the source endpoint.; **Source type**: The type of the source endpoint, such as `sftp`. |
 | Target | Details about the target endpoint. Contains the following fields: **Target ID**: The identifier of the target endpoint.; **Target path**: The directory path files are delivered to.; **Target name**: The name of the target endpoint.; **Target type**: The type of the target endpoint, such as `workato_files`. |

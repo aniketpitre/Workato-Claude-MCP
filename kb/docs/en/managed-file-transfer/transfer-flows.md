@@ -16,6 +16,10 @@ File transfers automate the movement of files between systems. Each transfer man
 - **Target:** File transfers upload files to a target location after processing.
   
 
+> **FEATURE AVAILABILITY**
+> 
+> Workato MFT is available to customers on specific pricing plans and is off by default. Refer to your pricing plan and contract to learn more about MFT availability, or refer to [Enable MFT in your workspace](/en/managed-file-transfer#enable-mft-in-your-workspace) to set up MFT in a workspace where it's available.
+
 ## Supported endpoint types
 
 File transfers support the following connections as a source or target:
@@ -300,10 +304,6 @@ File transfers have the following quotas:
 | Maximum file size | **TAR compression**: The input file being compressed has a 2 GB limit., **TAR decompression**: The extracted content after decompression has a 2 GB limit., **ZIP decompression**: The input file being decompressed has a 2 GB limit., **Other processing actions**: No limit., **Transfers without processing actions**: No limit. |
 | Maximum duration of a single transfer attempt | 8 hours |
 
-> **FEATURE AVAILABILITY**
-> 
-> Contact your Customer Success Manager for information about access to Workato MFT.
-
 ---
 
 ---
@@ -319,6 +319,10 @@ description: >-
 File transfers include built-in error handling to ensure reliable file delivery. Select a run in the transfer's **Runs** tab to see its [attempt history](/en/managed-file-transfer/alerts-and-monitoring#attempt-history), including the status of each retry and error details.
 
 ![Attempt history](/assets/attempt-history.DQ1pt4MK.png)_Attempt history_
+
+> **FEATURE AVAILABILITY**
+> 
+> Workato MFT is available to customers on specific pricing plans and is off by default. Refer to your pricing plan and contract to learn more about MFT availability, or refer to [Enable MFT in your workspace](/en/managed-file-transfer#enable-mft-in-your-workspace) to set up MFT in a workspace where it's available.
 
 ## Automatic retry
 
@@ -363,6 +367,10 @@ Complete the following steps to manually retry a transfer run. Manual retries do
    ![Manual retry](/assets/retry-transfer.DK255WDS.png)_Manual retry_
    
 
+## Retry runs from a recipe
+
+The MFTOps [Rerun specified runs](/en/connectors/mftops/actions/rerun-specified-runs) action retries runs programmatically from a recipe. These retries don't count toward the transfer's [consecutive run error threshold](#transfer-auto-stop).
+
 ## Transfer auto-stop
 
 Workato tracks how many consecutive runs have exhausted their automatic retry attempts and automatically stops the transfer when this count reaches the **Consecutive run error threshold**.
@@ -398,10 +406,5 @@ Complete the following steps to configure auto-stop settings:
    Refer to [Transfer auto-stop](#transfer-auto-stop) for more information.
    
 4. Click **Save**.
-   
-
-> **FEATURE AVAILABILITY**
-> 
-> Contact your Customer Success Manager for information about access to Workato MFT.
 
 ---

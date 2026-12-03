@@ -6,7 +6,7 @@ description: The Split PDF action splits a PDF document into multiple PDF files.
 
 # PDF tools by Workato - Split PDF action
 
-The **Split PDF** action splits a PDF document into multiple smaller files. You can split by specifying exact page ranges or by setting a fixed interval. The maximum number of output files is 50.
+The **Split PDF** action splits a PDF document into multiple smaller files. You can split by specifying exact page ranges or by setting a fixed interval. The maximum number of output files is 50, and each output file can contain up to 1,000 pages.
 
 ## Input
 

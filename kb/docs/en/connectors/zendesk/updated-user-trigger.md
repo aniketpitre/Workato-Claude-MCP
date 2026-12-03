@@ -9,6 +9,10 @@ description: >-
 
 This trigger picks up users that are created or updated. Each user is processed as a separate job. It checks for new jobs once every poll interval.
 
+> **DELETED RECORDS**
+> 
+> This trigger no longer picks up deleted users. Use the [Deleted user trigger](/en/connectors/zendesk/deleted-user-trigger) to run a recipe when a user is deleted.
+
 > **Role privileges**
 > 
 > You need a Zendesk account with the Administrator role to use this trigger in your recipe.

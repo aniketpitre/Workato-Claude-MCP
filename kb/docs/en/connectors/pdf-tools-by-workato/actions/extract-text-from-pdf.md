@@ -12,6 +12,8 @@ The **Extract text from PDF** action extracts raw, unstructured text from digita
 
 This action is commonly used to ingest PDF content into knowledge bases for AI agents or to prepare text for AI summarization.
 
+The action extracts text from up to 1,000 pages, with up to 5 MB of text per page and 100 MB of text in total.
+
 > **Scanned PDFs and structured extraction aren't supported**
 > 
 > This action returns raw text only. It doesn't support scanned or image-based PDFs and doesn't extract data into a defined schema. To extract structured data, or to process scanned documents, use [IDP by Workato](/en/connectors/idp-by-workato) instead.
