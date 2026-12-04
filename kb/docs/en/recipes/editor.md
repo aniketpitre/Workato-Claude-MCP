@@ -9,7 +9,7 @@ description: >-
 
 The recipe editor is where you build and test a recipe. It combines a visual recipe canvas that shows the recipe's trigger and actions, a toolbar to add steps, a panel to configure the selected step, and controls to save, test, and refresh the recipe. You open the editor when you [create a recipe](/en/recipes#create-a-new-recipe) or edit an existing one. When you create a recipe, you first choose a [starting point](/en/recipes#recipe-starting-points) to set its trigger.
 
-![The recipe editor with the AIRO panel open](/assets/recipe-editor.C3abITco.png)_The recipe editor_
+![The recipe editor with the AIRO panel open](/assets/recipe-editor.BSceh2R-.png)_The recipe editor_
 
 The editor also shows which teammates are currently editing the same recipe. Refer to [Collaboration safeguards](/en/recipes/collaboration-safeguards) for more information.
 
@@ -26,13 +26,13 @@ The recipe canvas displays your recipe as an ordered sequence of steps. Every re
 
 Add step (**+**) buttons appear on the recipe canvas, and between steps when you hover. Click **\+ Add step** to open a menu of common step types you can insert. Select a step on the canvas to open its [configuration panel](#configure-a-step).
 
-![A recipe on the canvas with a Salesforce New Lead trigger and a Slack Post message action](/assets/recipe-canvas.YO52DpqU.png)_The recipe canvas_
+![A recipe on the canvas with a Salesforce New Lead trigger and a Slack Post message action](/assets/recipe-canvas.Cnvb91w_.png)_The recipe canvas_
 
 ## Toolbar
 
 The toolbar at the bottom of the recipe canvas groups the building blocks you can add to a recipe by category. Each button opens a menu of options. Add a step from the **Logic**, **Apps**, **AI**, or **More** menus by dragging an item from the menu onto the canvas. Dragging is required to add a step. Clicking an item without dragging closes the menu without adding it.
 
-![The recipe editor toolbar with Logic, Apps, AI, More, and Ask AIRO buttons](/assets/toolbar.C5o17KRH.png)_The toolbar_
+![The recipe editor toolbar with Logic, Apps, AI, and More buttons](/assets/toolbar.DrnxUXuR.png)_The toolbar_
 
 **Logic**
 
@@ -45,13 +45,13 @@ The toolbar at the bottom of the recipe canvas groups the building blocks you ca
 - **Handle errors**: Catch and respond to errors with a [Handle errors](/en/recipes/steps#handle-errors-step) step.
 - **Stop job**: End the job with a [Stop job](/en/recipes/steps#stop-step) step.
 
-![The Logic menu open in the toolbar](/assets/toolbar-logic.BSRDyDYh.png)_The Logic menu_
+![The Logic menu open in the toolbar](/assets/toolbar-logic.DyPU7G7n.png)_The Logic menu_
 
 **Apps**
 
 **Apps** opens a searchable list of your connected apps so you can add an app trigger or action. Search for an app, then select a trigger or action to add it to the recipe. Refer to [Connectors](/en/connectors) for more information.
 
-![The Apps menu open in the toolbar](/assets/toolbar-apps.FNnvmz3w.png)_The Apps menu_
+![The Apps menu open in the toolbar](/assets/toolbar-apps.CrXTcFNm.png)_The Apps menu_
 
 **AI**
 
@@ -64,7 +64,7 @@ The toolbar at the bottom of the recipe canvas groups the building blocks you ca
 - **Azure OpenAI**: Use the [Azure OpenAI](/en/connectors/azure-openai) connector.
 - **IDP by Workato**: Extract data from documents with [IDP by Workato](/en/connectors/idp-by-workato).
 
-![The AI menu open in the toolbar](/assets/toolbar-ai.C4LUr0JV.png)_The AI menu_
+![The AI menu open in the toolbar](/assets/toolbar-ai.Bp2jPkzL.png)_The AI menu_
 
 **More**
 
@@ -75,13 +75,13 @@ The toolbar at the bottom of the recipe canvas groups the building blocks you ca
 - **Data table**: Read from or write to a [data table](/en/data-tables).
 - **Recipe function**: Call a [recipe function](/en/connectors/recipe-functions).
 
-![The More menu open in the toolbar](/assets/toolbar-more.DHK2206f.png)_The More menu_
+![The More menu open in the toolbar](/assets/toolbar-more.Dcz6sAPa.png)_The More menu_
 
-**Ask AIRO**
+## Chat with AIRO
 
-**Ask AIRO** opens the [AIRO](/en/airo) panel, where you can describe what you're trying to create in natural language and get help finding apps, building steps, and answering questions as you work. Use the A+I keyboard shortcut to toggle the AIRO panel in and out of view. Refer to [Build recipes with AIRO](/en/airo/build/recipes) for more information.
+Click **Ask AIRO** on the bottom bar or press A+I to toggle the AIRO side panel next to the canvas. Describe what you're building in natural language, and AIRO helps you find apps, build steps, and answer questions. Refer to [Chat with AIRO](/en/airo/chat) and [Build recipes with AIRO](/en/airo/build/recipes) for more information.
 
-![The AIRO panel open on the side of the recipe editor with a chat input](/assets/toolbar-ask-airo.C9mIm4mF.png)_The Ask AIRO panel_
+![The AIRO panel open next to the recipe canvas, with the bottom bar below](/assets/toolbar-ask-airo.CjuyJqE-.png)_The AIRO side panel_
 
 ## Add a recipe step
 
@@ -98,7 +98,7 @@ Configure the new step in the [step configuration panel](#configure-a-step), the
 
 Select a step to open its configuration panel, where you set up what the step does. Configuring an app step involves selecting the app, the trigger or action, and the [connection](/en/connections), then filling in the step's input fields.
 
-![The step configuration panel for a Slack action, showing the setup breadcrumb, Help, and input fields](/assets/configure-recipe-step.39tjoBZF.png)_The step configuration panel_
+![The step configuration panel for a Slack action, showing the setup breadcrumb, Help, and input fields](/assets/configure-recipe-step.I0a0xbZt.png)_The step configuration panel_
 
 Input fields accept plain values in text mode by default. You can switch a field to [formula mode](/en/formulas/formula-mode) to transform data with formulas. Optional settings, such as a trigger condition, are available through toggles in the panel. An inline help section explains the step, and controls let you search within the configuration or clear it.
 

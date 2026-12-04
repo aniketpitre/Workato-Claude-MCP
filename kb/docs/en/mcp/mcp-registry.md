@@ -20,7 +20,7 @@ Teams can browse, search, and add MCP servers across the enterprise from a singl
 > 
 > An MCP registry is available only within the environment where you created it. MCP registries aren't shared across workspaces, AHQ managed workspaces, or Embedded customer accounts.
 
-![MCP Registry](/assets/mcp-registry.DYkUjtXK.png)_MCP Registry_
+![MCP Registry](/assets/mcp-registry.CKp8HQQ4.png)_MCP Registry_
 
 ## Centralized visibility
 

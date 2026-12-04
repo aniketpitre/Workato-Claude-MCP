@@ -8,10 +8,10 @@ Search: `python3 kb/search.py "<query>"`. Read a page: open its path below.
 | --- | ---: | --- |
 | Connectors | 3006 | [index/connectors.md](index/connectors.md) |
 | Recipe design | 195 | [index/recipe-design.md](index/recipe-design.md) |
-| Other | 122 | [index/other.md](index/other.md) |
+| Other | 123 | [index/other.md](index/other.md) |
 | Data orchestration | 119 | [index/data-orchestration.md](index/data-orchestration.md) |
+| Prebuilt MCP servers | 94 | [index/prebuilt-mcp-servers.md](index/prebuilt-mcp-servers.md) |
 | Connector SDK | 93 | [index/connector-sdk.md](index/connector-sdk.md) |
-| Prebuilt MCP servers | 93 | [index/prebuilt-mcp-servers.md](index/prebuilt-mcp-servers.md) |
 | Agent Studio | 78 | [index/agent-studio.md](index/agent-studio.md) |
 | Workflow apps | 76 | [index/workflow-apps.md](index/workflow-apps.md) |
 | API platform | 68 | [index/api-platform.md](index/api-platform.md) |

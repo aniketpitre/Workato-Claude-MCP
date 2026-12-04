@@ -1,11 +1,12 @@
 # Prebuilt MCP servers
 
-93 pages. Paths are relative to the repository root.
+94 pages. Paths are relative to the repository root.
 
 
 ## Prebuilt MCP servers
 
 - **MCP servers - AI model configurations** - `kb/docs/en/mcp/prebuilt-mcps/ai-model-configuration.md` - Configure your prebuilt MCP server with AI models including ChatGPT, Claude, Cursor, and Microsoft Copilot using your remote MCP URL.
+- **MCP server packs** - `kb/docs/en/mcp/prebuilt-mcps/mcp-server-packs.md` - Workato groups prebuilt MCP servers into packs. The packs included with your plan determine which prebuilt MCP servers are available in your workspace.
 - **Prebuilt MCP servers** - `kb/docs/en/mcp/prebuilt-mcps/mcp-servers.md` - Browse Workato prebuilt MCP servers that let AI models interact with business apps using ready-to-use, customizable tool templates.
 
 ## App-specific MCP servers

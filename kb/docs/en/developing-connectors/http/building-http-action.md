@@ -23,8 +23,8 @@ You must create an [HTTP connection](/en/developing-connectors/http/connection-s
 | Request | Contains information related to the request, including the Method, Request URL, Request payload, and headers. Refer to the [Build your action with the Workato HTTP wizard](#workato-http-wizard) section to configure this field automatically or the [Work with multipart payloads](#work-with-multipart-payloads) section to configure this field for multi-part payloads. |
 | Response | Contains information related to the response, including the Response type, encoding, and headers. Refer to the [Build your action with the Workato HTTP wizard](#workato-http-wizard) section to configure this field automatically or the [Receive multipart responses](#receive-multipart-responses) section to configure this field for multi-part payloads. |
 | Mark non-2xx response codes as success (Response) | Select whether to mark non-2xx responses as successful. The HTTP connector treats non-2xx response codes as errors by default. This causes the job to stop unless there is a [Handle errors step](/en/recipes/best-practices-error-handling#monitor-errors-with-the-handle-errors-step). |
-| Wait for response | Select whether to designate this HTTP action as a [long action](/en/recipes/long-actions). This field is in public beta. Refer to the [Configure HTTP action as a long action](#configure-http-action-as-a-long-action) section for more information. |
-| Response timeout (seconds) | Set the maximum time, in seconds, that Workato waits for a response. Jobs fail if no response arrives within this time window. Must be an integer between 11 and 3600 seconds. Defaults to 3600 seconds (1 hour). This field is in public beta and is only available when **Wait for response** is set to **Yes**. |
+| Wait for response | Select whether to designate this HTTP action as a [long action](/en/recipes/long-actions). Refer to the [Configure HTTP action as a long action](#configure-http-action-as-a-long-action) section for more information. |
+| Response timeout (seconds) | Set the maximum time, in seconds, that Workato waits for a response. Jobs fail if no response arrives within this time window. Must be an integer between 11 and 3600 seconds. Defaults to 3600 seconds (1 hour). This field is only available when **Wait for response** is set to **Yes**. |
 | Disable retries | Select whether to disable automatic retries for failed requests. Use this option to prevent duplicate requests for operations that shouldn't retry. |
 | Enable streaming | Select whether to stream the HTTP response to the next action in your recipe. Workato streams responses up to 2 GB. The streamed response can be passed to any subsequent action, including actions that don't support file streaming. This field is only available when **Wait for response** is set to **Yes**. |
 
@@ -55,12 +55,6 @@ However, you may want to fully customize the message formatting. In this case, y
 ### Configure HTTP action as a long action
 
 You can set the **Wait for response** field to **Yes** to designate this HTTP action as a [long action](/en/recipes/long-actions) if you expect frequent timeouts or expect the request to last longer than 120 seconds. Use the **Response timeout (seconds)** field to configure how long Workato waits for a response.
-
-> **PUBLIC BETA**
-> 
-> The **Wait for response** field in the **Send request via HTTP** action is a beta feature available to all users of Workato's HTTP connector.
-
-![Wait for response](/assets/http-long-action.CfEMYgOO.png)_Wait for response_
 
 The following table explains the key differences when the **Wait for response** field is enabled:
 

@@ -59,7 +59,7 @@ Use AIRO's conversational interface to get help, build automations, and manage w
 - Refer to [Chat](/en/airo/chat) to learn how to start conversations and maintain context across pages.
 - Refer to [Manage chats with AIRO](/en/airo/chat/manage) to organize multiple conversations and keep your AI interactions organized across different projects.
 
-![Chat with AIRO](/assets/chat-with-airo.iekj-KoA.png)_Chat with AIRO_
+![Chat with AIRO](/assets/chat-with-airo.DHY7WuHZ.png)_Chat with AIRO_
 
 ## What AIRO knows
 

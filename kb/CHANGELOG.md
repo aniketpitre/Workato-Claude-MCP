@@ -1,5 +1,26 @@
 # Workato docs knowledge base - change log
 
+## 2026-12-04T04:27:40+00:00 (incremental)
+
+- Pages: 4594 | added 2 | changed 13 | removed 0
+- Added:
+  - https://docs.workato.com/en/mcp/mcp-server-log-masking.md
+  - https://docs.workato.com/en/mcp/prebuilt-mcps/mcp-server-packs.md
+- Changed:
+  - https://docs.workato.com/en/airo.md
+  - https://docs.workato.com/en/airo/chat.md
+  - https://docs.workato.com/en/airo/chat/manage.md
+  - https://docs.workato.com/en/developing-connectors/http/building-http-action.md
+  - https://docs.workato.com/en/mcp/mcp-registry.md
+  - https://docs.workato.com/en/mcp/mcp-servers.md
+  - https://docs.workato.com/en/mcp/prebuilt-mcps.md
+  - https://docs.workato.com/en/mcp/prebuilt-mcps/mcp-servers.md
+  - https://docs.workato.com/en/oem/oem-api/connections-parameters.md
+  - https://docs.workato.com/en/pricing/overview.md
+  - https://docs.workato.com/en/recipes/editor.md
+  - https://docs.workato.com/en/security/ip-allowlists.md
+  - https://docs.workato.com/en/workato-api/connections-parameters-dev.md
+
 ## 2026-12-03T02:31:27+00:00 (incremental)
 
 - Pages: 4592 | added 13 | changed 32 | removed 0

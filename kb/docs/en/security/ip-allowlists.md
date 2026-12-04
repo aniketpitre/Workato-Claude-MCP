@@ -35,6 +35,14 @@ Traffic from Workato uses a unique set of IP addresses for each [data center](/e
 
 You can add these IP addresses to your application or firewall allowlist. Add all three IP addresses to ensure continuous access.
 
+> **SAME-REGION S3 TRAFFIC**
+> 
+> S3 requests from Workato may use a private network path instead of the public internet when your S3 bucket is in the same AWS region as your Workato data center. The request's source IP doesn't match the preceding public addresses. Bucket policies that allow only those IPs return a `403 Forbidden` error.
+> 
+> Use [IAM role-based authentication](/en/security/data-protection/secrets-management/iam-role-based-authentication-for-aws) to authorize Workato without relying on IP addresses.
+> 
+> IP-based network rules don't match Workato's traffic to Snowflake's internal stages if your Snowflake account is in the same AWS region as your Workato data center and you've enabled `ENFORCE_NETWORK_RULES_FOR_INTERNAL_STAGES` in Snowflake. Contact Workato Support for guidance.
+
 ### Example allowlist configuration
 
 If you have a recipe that accesses a MySQL server that runs on an Amazon EC2 machine, with a special **integrationuser** user, you can run the following SQL command on your database to add Workato IP addresses to the allowlist:

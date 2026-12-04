@@ -19,6 +19,10 @@ Prebuilt MCP servers are organized into the following categories:
 > 
 > Get started with Workato MCP servers in [AI Hub > Enterprise MCP > Custom servers](https://app.workato.com/mcp/custom). Refer to the [Start with a prebuilt MCP server](/en/mcp/prebuilt-mcps) guide or a specific server's documentation for installation and configuration steps.
 
+> **FEATURE AVAILABILITY**
+> 
+> The [MCP server packs](/en/mcp/prebuilt-mcps/mcp-server-packs) included with your plan determine which prebuilt MCP servers are available in your workspace. Refer to your plan and contract to learn more.
+
 ## Process MCP servers
 
 Process MCP servers complete a specific business process. These servers often connect multiple apps and use multi-step workflows.

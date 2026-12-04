@@ -37,6 +37,6 @@ Refer to [Understand usage](/en/pricing/usage-metrics) for the full list of metr
 
 ## Add-ons
 
-Some capabilities, such as additional concurrency or OPAs (on-premise agents), can be purchased separately, depending on your contract and plan. Add-ons are billed separately from your credit usage.
+Some capabilities, such as additional concurrency, [MCP server packs](/en/mcp/prebuilt-mcps/mcp-server-packs), or OPAs (on-premise agents), can be purchased separately, depending on your contract and plan. Add-ons are billed separately from your credit usage.
 
 ---

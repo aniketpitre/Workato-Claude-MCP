@@ -7,21 +7,51 @@ description: >-
 
 # Chat with AIRO
 
-You can get help, build automations, and manage workflows by chatting with AIRO in the Workato platform.
+You can get help, build automations, and manage workflows by chatting with AIRO in Workato. Use the bottom bar to open AIRO or check the status of your chats.
 
-## Start a new chat
+![AIRO's persistent bottom bar](/assets/button.Clap1Xx7.png)_AIRO's persistent bottom bar_
 
-In the sidebar, click **AIRO** to see your recent chats, or click **\+ New chat** to start a new conversation. You can also press A+I to start a new chat from anywhere in the platform. Type your message in the input bar and click **Send** or press Enter to begin.
+## Open AIRO
 
-Press Shift+Enter to insert a line break without sending, so you can write a multi-line prompt.
+You can open AIRO in the following views:
 
-![AIRO in the sidebar](/assets/button.507rxgrO.png)_AIRO in the sidebar_
+| View | How to open it |
+| --- | --- |
+| Chat panel | Select **Ask AIRO** or press A+I. The panel opens next to the canvas in the recipe editor. |
+| Peek panel | Select the status text or a chat count to see your most recent chats. Refer to [Track chats in the bottom bar](#chat-notifications). |
+| Fullscreen view | Select an empty area of the bottom bar, or select the expand icon in the chat panel. |
+
+![The AIRO chat panel opened from Ask AIRO](/assets/chat-panel-ask-airo.CO76VUzP.png)_The AIRO chat panel_
+
+Press Shift+Enter to insert a line break without sending your message.
+
+Select **New chat** to start a separate conversation.
+
+Refer to [Manage chats with AIRO](/en/airo/chat/manage) to find and manage previous conversations.
 
 ## Resize the chat panel
 
 Drag the top or left edge of the AIRO chat panel to resize it.
 
 ![Resized AIRO chat panel](/assets/resize-chat.CyogTdjd.gif)_Resized AIRO chat panel_
+
+## Track chats in the bottom bar
+
+The bottom bar shows the status of your chats:
+
+- **needs input**: Chats waiting for a response from you.
+- **completed**: Chats with a new response to review.
+- **working...**: Chats AIRO is still processing.
+
+![The bottom bar showing chats that need input, completed chats, and working chats](/assets/bottom-bar-status.DkT6d4f1.png)_Chat status in the bottom bar_
+
+Select the status text or a chat count in the bottom bar to open the peek panel, which lists your most recent chats.
+
+![The peek panel listing recent chats](/assets/peek-panel.zB7y4PgW.png)_The peek panel_
+
+You can reply to a chat from the peek panel. Replying to a completed chat changes the status to **working...**.
+
+AIRO displays an alert when a response arrives in a chat you're not viewing. Select **Jump in** to open the chat or **X** to dismiss the alert.
 
 ## What context does AIRO have?
 
@@ -39,7 +69,7 @@ You can continue your conversation as you navigate between pages. For example, y
 
 AIRO creates timestamped section separators when you navigate to a new page and send a message, so you can track what you discussed and where.
 
-![Chat persists across the platform](/assets/chat-persistence.Ch-aa_6v.png)_Chat persists across the platform_
+![Chat persists across the platform](/assets/chat-persistence.pNYd44T1.png)_Chat persists across the platform_
 
 ## When to start a separate chat
 
@@ -60,21 +90,11 @@ While AIRO works on a request, it displays an "AIRO is working..." message. You 
 
 ![AIRO chat panel showing an "AIRO is working..." message with the stop button in place of the send button](/assets/airo-is-thinking.CYA9jEOb.png)_AIRO working on a request, with the stop button available to halt the response_
 
-## Chat notifications
-
-AIRO lets you know when a response arrives in a chat you're not currently viewing.
-
-- A gray dot next to a chat in your chat history means you've read the latest response. A blue dot means you haven't.
-- AIRO notifies you with an alert, even if you've closed the chat panel. Click **Jump in** to open that conversation, or click the **X** to dismiss it.
-- The **AIRO** icon in the sidebar shows the number of unread chats you have.
-
-![Chat notifications](/assets/chat-notifications.DCVN384N.png)_Chat notifications_
-
 ## Rate and copy responses
 
 You can rate each AIRO response and copy it to your clipboard. Rating responses helps Workato improve AIRO's accuracy over time.
 
-![AIRO response with thumbs up, thumbs down, and copy controls visible below the response](/assets/airo-response-feedback.mShUO4St.gif)_Rate or copy an AIRO response_
+![AIRO response with thumbs up, thumbs down, and copy controls visible below the response](/assets/airo-response-feedback.lDbyHn1S.gif)_Rate or copy an AIRO response_
 
 Click **Good response** to mark a response as helpful, or **Bad response** to open a dialog where you can select a reason and add optional notes. You can change or clear your rating at any time. Click **Copy** to copy the response text to your clipboard.
 

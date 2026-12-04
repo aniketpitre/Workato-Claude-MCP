@@ -11,25 +11,19 @@ AIRO saves your chats so you can return to them later. You can rename or delete 
 
 ## View previous chats
 
-You can view recent chats from the AIRO chat panel or the sidebar.
+Select **Chat history** in the header of the AIRO chat panel to see a list of your recent chats.
 
-**Chat panel**
+![The chat history list with status indicators](/assets/chat-history-list.BPyfgn9N.png)_The chat history list with status indicators_
 
-Select **Chat history** in the header of the AIRO chat panel.
+Select a chat to open it. An orange status indicator means the chat needs your input, a blue indicator means the latest response is unread, and a gray indicator means you've read the latest response.
 
-![Chat history in the AIRO chat panel](/assets/chat-history-button.CGhbMOyX.png)_Chat history in the AIRO chat panel_
+Select **View all chats** to open **All chats**, which groups chats by date.
 
-**Sidebar**
-
-Select **AIRO** in the sidebar.
-
-![AIRO in the sidebar](/assets/view-previous-chats.Bske1Zod.png)_AIRO in the sidebar_
-
-Select a chat in either list to open it.
-
-Select **View all chats** below either list to open **All chats**. You can also open **All chats** by expanding AIRO to full screen. **All chats** groups chats by date.
+![All chats in the fullscreen view](/assets/all-chats.BrHgD3Q2.png)_All chats in the fullscreen view_
 
 Select the **...** menu next to a chat in **All chats** or in the header of an open chat to manage it.
+
+Refer to [Track chats in the bottom bar](/en/airo/chat#chat-notifications) to check which chats are working, need input, or have a new response.
 
 ## Rename a chat
 

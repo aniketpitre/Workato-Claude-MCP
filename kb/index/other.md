@@ -1,6 +1,6 @@
 # Other
 
-122 pages. Paths are relative to the repository root.
+123 pages. Paths are relative to the repository root.
 
 
 ## Other
@@ -93,6 +93,7 @@
 - **Insights - Dashboards** - `kb/docs/en/insights/dashboards.md` - Learn about Insights dashboards, including the workspace overview and project overview templates that give visibility into your workspace.
 - **Lookup Table 100k Record Quota Enforcement Begins June 3, 2025** - `kb/docs/en/lut-row-limit-faq.md` - Find answers about the 100,000-row quota per Workato lookup table enforced from June 3, 2025 across all entry points, and how to stay under it.
 - **MCP servers - Publish MCP servers to AI model organizations** - `kb/docs/en/mcp/ai-model-publication.md` - Publish a Workato MCP server to your AI model organization so team members can discover and connect to it from ChatGPT and other clients.
+- **PII masking for MCP server logs** - `kb/docs/en/mcp/mcp-server-log-masking.md` - PII masking replaces tool-call inputs, outputs, and caller identity details in MCP server logs with [MASKED], keeping health-monitoring metadata.
 - **MCP servers** - `kb/docs/en/mcp/mcp-servers.md` - MCP servers expose your API recipe and AI gateway collections to AI agents as tools through authenticated, cloud-based Model Context Protocol URLs.
 - **OAuth 2.0 format enforcement** - `kb/docs/en/oauth2-format-faq.md` - Find answers about Workato OAuth 2.0 token request format enforcement, which malformed requests are rejected, and who is affected by the change.
 - **Embedded Settings - Audit log streaming** - `kb/docs/en/oem/admin-console/settings.md` - Set up audit log streaming in the Embedded Admin console to replicate and store log data from managed customer workspaces in a destination you specify.

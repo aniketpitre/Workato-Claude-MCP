@@ -118,9 +118,9 @@ Use an external MCP server as your tool source in the following scenarios:
 - **A third-party MCP server already exists**: You plan to use vendor-provided tools.
 - **You need agents to connect through Workato**: Agents use one Workato MCP URL instead of connecting directly to the external server.
 
-> **REFRESH EXTERNAL MCP SERVER TOOLS**
+> **TOOL REFRESH SETTINGS**
 > 
-> Workato detects changes to external MCP server tools but requires a builder to refresh the tools list to make the updated tools available to MCP clients.
+> Workato detects changes to external MCP server tools automatically. You can use the **Tool refresh settings** to choose how new and updated tools are handled in Workato when the external MCP server refreshes. Refer to [Tool refresh settings](/en/mcp/mcp-servers#refresh-external-mcp-server-tools) for more information.
 
 Complete the following steps to create a proxy MCP server:
 
@@ -253,22 +253,48 @@ Complete the following steps to create a proxy MCP server:
    ![MCP proxy server Details tab](/assets/mcp-proxy-details-tab.BzOZDcSJ.png)_MCP proxy server **Details** tab admin view_
    
 
-#### Refresh external MCP server tools
+#### Tool refresh settings
 
-Complete the following steps to refresh external MCP server tools:
+Workato detects changes to external MCP server tools automatically. You can use the **Tool refresh settings** to choose how new and updated tools are handled in Workato when the external MCP server refreshes.
 
-> **REFRESH EXTERNAL MCP SERVER TOOLS**
-> 
-> Workato detects changes to external MCP server tools but requires a builder to refresh the tools list to make the updated tools available to MCP clients.
+##### New tools
+
+Complete the following steps to configure how Workato handles new tools when the external MCP server refreshes:
 
 1. Go to **AI Hub > Enterprise MCP > Custom servers**.
    
-2. Select the external proxy MCP server where you plan to refresh tools.
+2. Select the external proxy MCP server where you plan to configure how to handle new tools.
    
-3. Go to the **Details** tab.
+3. Go to **Settings > Tool refresh settings**.
    
-4. Go to the **Tools from external MCP server** section and click **Refresh tools**.
+4. Go to the **When new tools are added** section and use the **Any tool added in a future refresh** drop-down menu to select the tool refresh behavior. Options are:
    
-   ![Click Refresh tools](/assets/mcp-proxy-refresh-tools.D5kTvEF9.png)_Click **Refresh tools**_
+   - **Require review**: New tools aren't visible to users until you review and enable them.
+   - **Review once**: New tools aren't visible to users until you review and enable each tool. Tool updates are enabled automatically after the first review.
+   - **Enable automatically**: New tools are enabled automatically and visible to users without review.
+   
+   ![When new tools are added section](/assets/new-tools-added.BNsbzftN.png)_**When new tools are added** section_
+   
+5. Click **Save**.
+   
+
+##### Existing tools
+
+Complete the following steps to configure how Workato handles existing tools when the external MCP server refreshes:
+
+1. Go to **AI Hub > Enterprise MCP > Custom servers**.
+   
+2. Select the external proxy MCP server where you plan to configure how existing tools are handled.
+   
+3. Go to **Settings > Tool refresh settings**.
+   
+4. Go to the **When existing tools are updated** section and use the **Set all tools** drop-down menu to select refresh behavior for all tools or use the individual tool drop-down menus to select refresh behavior. Options are:
+   
+   - **Require review**: Updated tools aren't visible to users until you review and enable them.
+   - **Enable automatically**: Updated tools are enabled automatically and visible to users without review.
+   
+   ![When existing tools are updated section](/assets/existing-tools-are-updated.CDTrGCeA.png)_**When existing tools are updated** section_
+   
+5. Click **Save**.
 
 ---

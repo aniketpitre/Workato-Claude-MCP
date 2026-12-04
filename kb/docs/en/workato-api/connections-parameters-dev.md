@@ -233,6 +233,193 @@ View connection parameters JSON
 
 * * *
 
+### A2A agent
+
+**Provider value:**
+
+```json
+"provider": "a2a"
+```
+
+View connection parameters JSON
+
+```json
+{
+    "oauth": true,
+    "personalization": true,
+    "oauth_token_pair": {
+        "label": "OAuth Token Pair",
+        "optional": true,
+        "type": "object",
+        "hint": "Allows you to create authorization code grant connections. You can create a shell connection in cases where you don't have an access token and refresh token.",
+        "properties": [
+            {
+                "label": "Access Token",
+                "name": "access_token",
+                "type": "string",
+                "optional": false
+            },
+            {
+                "label": "Refresh Token",
+                "name": "refresh_token",
+                "type": "string",
+                "optional": false
+            }
+        ]
+    },
+    "input": [
+        {
+            "label": "Adapter",
+            "name": "adapter",
+            "optional": false,
+            "hint": "Defines how Workato communicates with your external agent. A2A uses the Agent-to-Agent protocol (https://www.a2aprotocol.org/). Defaults to a2a.",
+            "type": "string",
+            "pick_list": [
+                [
+                    "A2A",
+                    "a2a"
+                ]
+            ]
+        },
+        {
+            "label": "Agent Card URL",
+            "name": "agent_card_url",
+            "optional": false,
+            "hint": "Public HTTPS URL of the agent's Agent Card JSON document, not its message endpoint.",
+            "type": "string"
+        },
+        {
+            "label": "Authentication type",
+            "name": "auth_type",
+            "optional": false,
+            "hint": "Select how to authenticate with the external agent. Defaults to api_key.",
+            "type": "string",
+            "pick_list": [
+                [
+                    "API key",
+                    "api_key"
+                ],
+                [
+                    "Bearer token",
+                    "bearer"
+                ],
+                [
+                    "OAuth 2.0 Authorization Code",
+                    "oauth2"
+                ],
+                [
+                    "OAuth 2.0 Client Credentials",
+                    "oauth2_client_credentials"
+                ]
+            ]
+        },
+        {
+            "label": "API key",
+            "name": "api_key",
+            "optional": false,
+            "hint": "API key for authentication. This only applies when Authentication type is 'api_key'.",
+            "type": "string"
+        },
+        {
+            "label": "API key header",
+            "name": "custom_header_name",
+            "optional": true,
+            "hint": "HTTP header used to send the API key. Defaults to X-API-Key. This only applies when Authentication type is 'api_key'.",
+            "type": "string"
+        },
+        {
+            "label": "Bearer token",
+            "name": "bearer_token",
+            "optional": false,
+            "hint": "Enter the token without the 'Bearer ' prefix. Workato adds it automatically. This only applies when Authentication type is 'bearer'.",
+            "type": "string"
+        },
+        {
+            "label": "OAuth Client ID",
+            "name": "oauth_client_id",
+            "optional": false,
+            "hint": "OAuth 2.0 client ID for the Authorization Code grant. This only applies when Authentication type is 'oauth2'.",
+            "type": "string"
+        },
+        {
+            "label": "OAuth Client Secret",
+            "name": "oauth_client_secret",
+            "optional": true,
+            "hint": "OAuth 2.0 client secret. Optional for public clients using PKCE. This only applies when Authentication type is 'oauth2'.",
+            "type": "string"
+        },
+        {
+            "label": "OAuth Scopes",
+            "name": "oauth_scope",
+            "optional": true,
+            "hint": "Space-separated OAuth scopes requested during authorization. This only applies when Authentication type is 'oauth2'.",
+            "type": "string"
+        },
+        {
+            "label": "OAuth Authorization Endpoint",
+            "name": "oauth_auth_endpoint",
+            "optional": false,
+            "hint": "HTTPS authorization endpoint for the Authorization Code grant. This only applies when Authentication type is 'oauth2'.",
+            "type": "string"
+        },
+        {
+            "label": "OAuth Token Endpoint",
+            "name": "oauth_token_endpoint",
+            "optional": false,
+            "hint": "HTTPS token endpoint used to exchange the authorization code and refresh tokens. This only applies when Authentication type is 'oauth2'.",
+            "type": "string"
+        },
+        {
+            "label": "Client authentication",
+            "name": "oauth_client_authentication",
+            "optional": false,
+            "hint": "Choose how the token endpoint expects the client ID and secret. This only applies when Authentication type is 'oauth2_client_credentials'.",
+            "type": "string",
+            "pick_list": [
+                [
+                    "HTTP Basic",
+                    "basic"
+                ],
+                [
+                    "Request body",
+                    "body"
+                ]
+            ]
+        },
+        {
+            "label": "Client ID",
+            "name": "oauth_client_id",
+            "optional": false,
+            "hint": "OAuth 2.0 client ID for the Client Credentials grant. This only applies when Authentication type is 'oauth2_client_credentials'.",
+            "type": "string"
+        },
+        {
+            "label": "Client secret",
+            "name": "oauth_client_secret",
+            "optional": false,
+            "hint": "OAuth 2.0 client secret sent to the token endpoint, with no browser sign-in. This only applies when Authentication type is 'oauth2_client_credentials'.",
+            "type": "string"
+        },
+        {
+            "label": "OAuth scopes",
+            "name": "oauth_scope",
+            "optional": true,
+            "hint": "Space-separated scopes requested from the token endpoint. This only applies when Authentication type is 'oauth2_client_credentials'.",
+            "type": "string"
+        },
+        {
+            "label": "Token URL",
+            "name": "oauth_token_endpoint",
+            "optional": false,
+            "hint": "HTTPS token endpoint for the Client Credentials grant. This only applies when Authentication type is 'oauth2_client_credentials'.",
+            "type": "string"
+        }
+    ]
+}
+```
+
+* * *
+
 ### Active Directory
 
 **Provider value:**
@@ -413,6 +600,23 @@ View connection parameters JSON
             "optional": true,
             "hint": "Defaults to `false`.",
             "type": "boolean"
+        },
+        {
+            "label": "Data center",
+            "name": "data_center",
+            "optional": true,
+            "hint": "Select the data center your ADP Workforce Now account belongs to. This only applies when Sandbox isn't 'true'. Defaults to 'us'.",
+            "type": "string",
+            "pick_list": [
+                [
+                    "US",
+                    "us"
+                ],
+                [
+                    "EU",
+                    "eu"
+                ]
+            ]
         },
         {
             "label": "Client ID",
@@ -672,8 +876,59 @@ View connection parameters JSON
             "label": "API key",
             "name": "api_key",
             "optional": false,
-            "hint": "You can find the API Key on the account page: https://airtable.com/create/tokens. This only applies when Authentication type is not 'OAuth 2.0' and not 'Personal access token'.",
+            "hint": "You can find the API Key on the account page: https://airtable.com/create/tokens. This only applies when Authentication type isn't 'OAuth 2.0' or 'Personal access token'.",
             "type": "string"
+        }
+    ]
+}
+```
+
+* * *
+
+### Algolia
+
+**Provider value:**
+
+```json
+"provider": "algolia"
+```
+
+View connection parameters JSON
+
+```json
+{
+    "personalization": true,
+    "input": [
+        {
+            "label": "Application ID",
+            "name": "application_id",
+            "optional": false,
+            "hint": "Find this in Algolia under Settings > General.",
+            "type": "string"
+        },
+        {
+            "label": "API key",
+            "name": "api_key",
+            "optional": false,
+            "hint": "Use an Admin API key or a restricted key with browse, settings, listIndexes, logs, and analytics ACLs. A Search-only key cannot be used.",
+            "type": "string"
+        },
+        {
+            "label": "Analytics region",
+            "name": "analytics_region",
+            "optional": false,
+            "hint": "Select the region that hosts your Algolia Analytics data. Defaults to us.",
+            "type": "string",
+            "pick_list": [
+                [
+                    "US",
+                    "us"
+                ],
+                [
+                    "Europe",
+                    "eu"
+                ]
+            ]
         }
     ]
 }
@@ -1121,14 +1376,14 @@ View connection parameters JSON
             "label": "Access Key ID",
             "name": "access_key_id",
             "optional": false,
-            "hint": "Click on your AWS account name > Security Credentials > Users. Get API key from existing user or create user. This only applies when Authentication type is not 'IAM Role auth'.",
+            "hint": "Click on your AWS account name > Security Credentials > Users. Get API key from existing user or create user. This only applies when Authentication type isn't 'IAM Role auth'.",
             "type": "string"
         },
         {
             "label": "Secret Access Key",
             "name": "secret_access_key",
             "optional": false,
-            "hint": "Click on your AWS account name > Security Credentials > Users. Get secret key from existing user or create user. This only applies when Authentication type is not 'IAM Role auth'.",
+            "hint": "Click on your AWS account name > Security Credentials > Users. Get secret key from existing user or create user. This only applies when Authentication type isn't 'IAM Role auth'.",
             "type": "string"
         },
         {
@@ -1913,14 +2168,14 @@ View connection parameters JSON
             "label": "Access Key ID",
             "name": "access_key_id",
             "optional": false,
-            "hint": "Click on your AWS account name > Security Credentials > Users. Get API key from existing user or create user. This only applies when Authentication type is not 'IAM Role auth'.",
+            "hint": "Click on your AWS account name > Security Credentials > Users. Get API key from existing user or create user. This only applies when Authentication type isn't 'IAM Role auth'.",
             "type": "string"
         },
         {
             "label": "Secret Access Key",
             "name": "secret_access_key",
             "optional": false,
-            "hint": "Click on your AWS account name > Security Credentials > Users. Get secret key from existing user or create user. This only applies when Authentication type is not 'IAM Role auth'.",
+            "hint": "Click on your AWS account name > Security Credentials > Users. Get secret key from existing user or create user. This only applies when Authentication type isn't 'IAM Role auth'.",
             "type": "string"
         },
         {
@@ -2020,7 +2275,7 @@ View connection parameters JSON
             "label": "Tenant ID/Domain",
             "name": "tenant_id",
             "optional": false,
-            "hint": "Provide the tenant ID of the Azure Active Directory (Azure AD) tenant (a GUID), or its tenant domain. This only applies when `Connection account type` is 'Tenant specific'.",
+            "hint": "Provide the tenant ID of the Microsoft Entra ID tenant (a GUID), or its tenant domain. This only applies when `Connection account type` is 'Tenant specific'.",
             "type": "string"
         },
         {
@@ -2034,7 +2289,7 @@ View connection parameters JSON
                     "label": "OAuth 2.0 authorization code scopes",
                     "name": "auth_code_scopes",
                     "optional": true,
-                    "hint": "Select additional OAuth 2.0 authorization code grant scopes to request for this connection. The `Management` scope is required to set up dynamic webhook triggers under Azure Blob Storage. The selected scopes are added to the minimal scopes required to establish a connection with Azure Blob Storage. If left blank, the default scopes are set. This only applies when `Authentication type` is not 'Client credentials'.",
+                    "hint": "Select additional OAuth 2.0 authorization code grant scopes to request for this connection. The `Management` scope is required to set up dynamic webhook triggers under Azure Blob Storage. The selected scopes are added to the minimal scopes required to establish a connection with Azure Blob Storage. If left blank, the default scopes are set. This only applies when `Authentication type` isn't 'Client credentials'.",
                     "type": "string",
                     "delimiter": " "
                 },
@@ -2893,6 +3148,40 @@ View connection parameters JSON
             "name": "account_id",
             "hint": "Your account ID is the numeric portion of the browser URL shown when you're logged in. For example, '2551808' is the account ID in the following URL: 'https://basecamp.com/2551808/'.",
             "type": "integer"
+        }
+    ]
+}
+```
+
+* * *
+
+### BigCommerce
+
+**Provider value:**
+
+```json
+"provider": "bigcommerce"
+```
+
+View connection parameters JSON
+
+```json
+{
+    "personalization": true,
+    "input": [
+        {
+            "label": "Store hash",
+            "name": "store_hash",
+            "optional": false,
+            "hint": "The unique identifier for your store. Find it in your store control panel URL. For example, `https://store-<store_hash>.mybigcommerce.com`.",
+            "type": "string"
+        },
+        {
+            "label": "Access token",
+            "name": "access_token",
+            "optional": false,
+            "hint": "Create a store-level API account under Settings > API > Store-level API accounts in your BigCommerce control panel, then paste the generated access token here.",
+            "type": "string"
         }
     ]
 }
@@ -3760,6 +4049,53 @@ View connection parameters JSON
             "name": "access_token",
             "optional": false,
             "hint": "Enter a Bot access token. Refer to the following URL to create a bot in the developer portal and obtain an access token: 'https://developer.webex.com/docs/bots'. This only applies when authentication type is 'bot_token'.",
+            "type": "string"
+        }
+    ]
+}
+```
+
+* * *
+
+### Claude Managed Agents
+
+**Provider value:**
+
+```json
+"provider": "claude_managed_agents"
+```
+
+View connection parameters JSON
+
+```json
+{
+    "personalization": true,
+    "input": [
+        {
+            "label": "Adapter",
+            "name": "adapter",
+            "optional": false,
+            "hint": "Defines how Workato communicates with your external agent. Defaults to claude_managed_agents.",
+            "type": "string",
+            "pick_list": [
+                [
+                    "Claude Managed Agents",
+                    "claude_managed_agents"
+                ]
+            ]
+        },
+        {
+            "label": "Claude API key",
+            "name": "api_key",
+            "optional": false,
+            "hint": "Enter the API key for the Claude workspace that contains the agent and environment.",
+            "type": "string"
+        },
+        {
+            "label": "Claude workspace ID",
+            "name": "workspace_id",
+            "optional": true,
+            "hint": "Enter the workspace ID if the API key can access more than one Claude workspace.",
             "type": "string"
         }
     ]
@@ -5003,6 +5339,40 @@ View connection parameters JSON
 
 * * *
 
+### Copper
+
+**Provider value:**
+
+```json
+"provider": "copper"
+```
+
+View connection parameters JSON
+
+```json
+{
+    "personalization": true,
+    "input": [
+        {
+            "label": "Email",
+            "name": "email",
+            "optional": false,
+            "hint": "Enter the email address of the Copper user who owns the API key.",
+            "type": "string"
+        },
+        {
+            "label": "API key",
+            "name": "api_key",
+            "optional": false,
+            "hint": "Enter a Copper API key. Open Copper, then go to Settings > Integrations > API Keys to retrieve this value.",
+            "type": "string"
+        }
+    ]
+}
+```
+
+* * *
+
 ### Cornerstone OnDemand
 
 **Provider value:**
@@ -6135,6 +6505,10 @@ View connection parameters JSON
                     "anthropic"
                 ],
                 [
+                    "OpenAI",
+                    "open_ai"
+                ],
+                [
                     "OpenAI Compatible",
                     "openai"
                 ],
@@ -6145,6 +6519,18 @@ View connection parameters JSON
                 [
                     "AWS Bedrock",
                     "bedrock"
+                ],
+                [
+                    "AWS Bedrock Mantle",
+                    "bedrock_mantle"
+                ],
+                [
+                    "Gemini",
+                    "gemini"
+                ],
+                [
+                    "Fireworks",
+                    "fireworks"
                 ]
             ]
         },
@@ -6152,35 +6538,21 @@ View connection parameters JSON
             "label": "API Key",
             "name": "api_key",
             "optional": false,
-            "hint": "Enter an API key for your LLM provider. Refer to one of the following pages to retrieve this value: https://platform.openai.com/api-keys for OpenAI Compatible, https://console.anthropic.com/settings/keys for Anthropic, or https://portal.azure.com/#view/Microsoft_Azure_ProjectOxford/CognitiveServicesHub/~/CognitiveServices for Azure OpenAI. This only applies when the LLM provider is 'openai', 'anthropic', or 'azure'.",
+            "hint": "Enter an API key. Refer to the following page to retrieve this value: 'https://console.anthropic.com/settings/keys'. This only applies when LLM provider is 'anthropic'.",
             "type": "string"
         },
         {
             "label": "API URL",
             "name": "api_url",
             "optional": true,
-            "hint": "Enter an API base URL. Leave this field blank to use the provider's default: https://api.openai.com/v1 for OpenAI Compatible, or https://api.anthropic.com/v1 for Anthropic. Enter a value manually to use a custom OpenAI-compatible API. If an on-prem group is selected, the URL must be reachable from the on-prem agent's network; private DNS names and IP addresses are allowed. This only applies when the LLM Provider is 'openai' or 'anthropic'.",
-            "type": "string"
-        },
-        {
-            "label": "Organization ID",
-            "name": "organization_id",
-            "optional": true,
-            "hint": "Optional. Enter an organization ID for OpenAI accounts with multiple organizations. This only applies when the LLM provider is 'openai'.",
-            "type": "string"
-        },
-        {
-            "label": "Project ID",
-            "name": "project_id",
-            "optional": true,
-            "hint": "Optional. Enter a project ID for OpenAI accounts with multiple projects. This only applies when the LLM provider is 'openai'.",
+            "hint": "Enter an API base URL. Defaults to 'https://api.anthropic.com/v1'. If an on-prem group is selected, the URL must be reachable from the on-prem agent's network. Private DNS names and IP addresses are allowed. This only applies when LLM provider is 'anthropic'.",
             "type": "string"
         },
         {
             "label": "Model",
-            "name": "model",
+            "name": "anthropic_model",
             "optional": false,
-            "hint": "Select from the list or enter a custom model name. Available options depend on the selected LLM Provider. This only applies when the LLM Provider is 'openai', 'anthropic', or 'azure'.",
+            "hint": "Select from the list or enter a custom model name. This only applies when LLM provider is 'anthropic'.",
             "type": "string",
             "pick_list": [
                 [
@@ -6202,9 +6574,218 @@ View connection parameters JSON
                 [
                     "Claude Sonnet 4 (legacy)",
                     "claude-sonnet-4-20250514"
+                ]
+            ]
+        },
+        {
+            "label": "Authentication type",
+            "name": "auth_type",
+            "optional": false,
+            "hint": "Choose whether Model Gateway uses a static API key or obtains short-lived tokens with OAuth 2.0 client credentials. This only applies when LLM provider is 'openai' and OAuth 2.0 authentication is available for your workspace.",
+            "type": "string",
+            "pick_list": [
+                [
+                    "API key",
+                    "api_key"
                 ],
                 [
-                    "GPT-5.1",
+                    "OAuth 2 (client credentials grant)",
+                    "oauth2_client_credentials"
+                ],
+                [
+                    "Azure OAuth 2 (client credentials grant)",
+                    "azure_oauth2_client_credentials"
+                ]
+            ]
+        },
+        {
+            "label": "Azure Tenant ID",
+            "name": "azure_tenant_id",
+            "optional": false,
+            "hint": "Enter the directory (tenant) ID or verified domain of your Microsoft Entra ID tenant. Model Gateway requests tokens from 'https://login.microsoftonline.com/TENANT_ID/oauth2/v2.0/token'. This only applies when LLM provider is 'openai' and Authentication type is 'azure_oauth2_client_credentials'.",
+            "type": "string"
+        },
+        {
+            "label": "OAuth2 token URL",
+            "name": "oauth2_token_url",
+            "optional": false,
+            "hint": "This only applies when LLM provider is 'openai' and Authentication type is 'oauth2_client_credentials'.",
+            "type": "string"
+        },
+        {
+            "label": "OAuth2 client ID",
+            "name": "oauth2_client_id",
+            "optional": false,
+            "hint": "This only applies when LLM provider is 'openai' and Authentication type is 'oauth2_client_credentials' or 'azure_oauth2_client_credentials'.",
+            "type": "string"
+        },
+        {
+            "label": "How does the API require credentials to be sent to request a token?",
+            "name": "param_type",
+            "optional": false,
+            "hint": "Select whether to send the client secret as basic auth, send the client secret in the token request body, or sign a JWT client assertion with a private key. This only applies when LLM provider is 'openai' and Authentication type is 'oauth2_client_credentials' or 'azure_oauth2_client_credentials'.",
+            "type": "string",
+            "pick_list": [
+                [
+                    "Client secret in header",
+                    "header"
+                ],
+                [
+                    "Client secret in body",
+                    "body"
+                ],
+                [
+                    "Certificate (private key JWT)",
+                    "private_key_jwt"
+                ]
+            ]
+        },
+        {
+            "label": "API Key",
+            "name": "api_key",
+            "optional": false,
+            "hint": "Enter an API key for your OpenAI connection. Refer to the following page to retrieve this value: 'https://platform.openai.com/api-keys'. This only applies when LLM provider is 'open_ai', or when LLM provider is 'openai' and either Authentication type is 'api_key' or OAuth 2.0 authentication isn't available for your workspace.",
+            "type": "string"
+        },
+        {
+            "label": "OAuth2 client secret",
+            "name": "oauth2_client_secret",
+            "optional": false,
+            "hint": "This only applies when LLM provider is 'openai' and you choose to send the client secret in the header or the body.",
+            "type": "string"
+        },
+        {
+            "label": "OAuth2 private key",
+            "name": "oauth2_private_key",
+            "optional": false,
+            "hint": "Enter a PEM-encoded RSA private key used to sign the client assertion. This only applies when LLM provider is 'openai' and you choose to authenticate with a certificate (private key JWT).",
+            "type": "string"
+        },
+        {
+            "label": "OAuth2 certificate",
+            "name": "oauth2_certificate",
+            "optional": true,
+            "hint": "Enter a PEM-encoded certificate for the private key. Enter it if your identity provider identifies the key by its thumbprint. For Azure OAuth 2, enter the PEM-encoded certificate uploaded to the app registration in Microsoft Entra ID. This only applies when LLM provider is 'openai' and you choose to authenticate with a certificate (private key JWT).",
+            "type": "string"
+        },
+        {
+            "label": "Advanced settings",
+            "name": "advanced_settings",
+            "optional": true,
+            "hint": "This only applies when LLM provider is 'openai' and Authentication type is 'oauth2_client_credentials' or 'azure_oauth2_client_credentials'.",
+            "type": "object",
+            "properties": [
+                {
+                    "label": "OAuth2 scopes",
+                    "name": "oauth2_scope",
+                    "optional": true,
+                    "hint": "Enter the scope for the access request. Separate each value with a space. For Azure OAuth 2, this is the scope of the API exposed by your gateway's app registration, usually 'api://APPLICATION_ID/.default'.",
+                    "type": "string"
+                },
+                {
+                    "label": "OAuth2 audience",
+                    "name": "oauth2_audience",
+                    "optional": true,
+                    "hint": "Enter the audience to request in the token, if your identity provider requires one. This only applies when Authentication type is 'oauth2_client_credentials'.",
+                    "type": "string"
+                },
+                {
+                    "label": "Extra token request parameters",
+                    "name": "oauth2_extra_token_params",
+                    "optional": true,
+                    "hint": "Add parameters to the token request body. You can't override standard parameters such as grant_type, client_id, and scope.",
+                    "type": "array",
+                    "properties": [
+                        {
+                            "label": "Key",
+                            "name": "param",
+                            "type": "string"
+                        },
+                        {
+                            "label": "Value",
+                            "name": "value",
+                            "type": "string"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "label": "Extra request headers",
+            "name": "extra_headers",
+            "optional": true,
+            "hint": "Add headers to every request to the LLM endpoint, such as an API gateway subscription key. This only applies when LLM provider is 'openai' and Authentication type is 'oauth2_client_credentials' or 'azure_oauth2_client_credentials'.",
+            "type": "array",
+            "properties": [
+                {
+                    "label": "Key",
+                    "name": "param",
+                    "type": "string"
+                },
+                {
+                    "label": "Value",
+                    "name": "value",
+                    "type": "string"
+                }
+            ]
+        },
+        {
+            "label": "TLS server custom CA certificate",
+            "name": "ssl_ca_cert",
+            "optional": true,
+            "hint": "This only applies when LLM provider is 'openai' and Authentication type is 'oauth2_client_credentials' or 'azure_oauth2_client_credentials'.",
+            "type": "string",
+            "help": {
+                "title": "For servers using self-signed or custom root CAs",
+                "text": "Enter a self-signed certificate, or one signed by a private root CA, here in PEM format if the LLM endpoint or the token endpoint uses one. Separate multiple certificates with an empty line."
+            }
+        },
+        {
+            "label": "API URL",
+            "name": "api_url",
+            "optional": true,
+            "hint": "Enter an API base URL. Defaults to 'https://api.openai.com/v1'. Enter a value manually to use a custom OpenAI-compatible API. If an on-prem group is selected, the URL must be reachable from the on-prem agent's network. Private DNS names and IP addresses are allowed. This only applies when LLM provider is 'open_ai' or 'openai'.",
+            "type": "string"
+        },
+        {
+            "label": "Organization ID",
+            "name": "organization_id",
+            "optional": true,
+            "hint": "Enter an organization ID for OpenAI accounts with multiple organizations. This only applies when LLM provider is 'open_ai' or 'openai'.",
+            "type": "string"
+        },
+        {
+            "label": "Project ID",
+            "name": "project_id",
+            "optional": true,
+            "hint": "Enter a project ID for OpenAI accounts with multiple projects. This only applies when LLM provider is 'open_ai' or 'openai'.",
+            "type": "string"
+        },
+        {
+            "label": "Model",
+            "name": "openai_model",
+            "optional": false,
+            "hint": "Select from the list or enter a custom model name. This only applies when LLM provider is 'open_ai' or 'openai'.",
+            "type": "string",
+            "pick_list": [
+                [
+                    "GPT-6.1 Sol",
+                    "gpt-6.1-sol"
+                ],
+                [
+                    "GPT-6 Sol",
+                    "gpt-6-sol"
+                ],
+                [
+                    "GPT-5.6 Sol",
+                    "gpt-5.6-sol"
+                ],
+                [
+                    "GPT-5.6 Terra",
+                    "gpt-5.6-terra"
+                ],
+                [
+                    "GPT-5.1 (deprecated)",
                     "gpt-5.1"
                 ],
                 [
@@ -6234,45 +6815,129 @@ View connection parameters JSON
             ]
         },
         {
-            "label": "Endpoint URL",
-            "name": "endpoint_url",
+            "label": "API Key",
+            "name": "api_key",
             "optional": false,
-            "hint": "Enter an Azure service endpoint URL, for example 'https://your-resource.openai.azure.com'. If an on-prem group is selected, the URL must be reachable from the on-prem agent's network (private DNS names and IP addresses are allowed). This only applies when the LLM provider is 'azure'.",
+            "hint": "Enter an API key for your Azure OpenAI connection. Refer to the following page to retrieve this value: 'https://portal.azure.com/#view/Microsoft_Azure_ProjectOxford/CognitiveServicesHub/~/CognitiveServices'. This only applies when LLM provider is 'azure'.",
             "type": "string"
+        },
+        {
+            "label": "Endpoint URL",
+            "name": "endpoint",
+            "optional": false,
+            "hint": "Enter an Azure service endpoint URL, for example 'https://your-resource.openai.azure.com'. If an on-prem group is selected, the URL must be reachable from the on-prem agent's network (private DNS names and IP addresses are allowed). This only applies when LLM provider is 'azure'.",
+            "type": "string"
+        },
+        {
+            "label": "Model",
+            "name": "azure_model",
+            "optional": false,
+            "hint": "Select from the list or enter a custom model name. This only applies when LLM provider is 'azure'.",
+            "type": "string",
+            "pick_list": [
+                [
+                    "GPT-6.1 Sol",
+                    "gpt-6.1-sol"
+                ],
+                [
+                    "GPT-6 Sol",
+                    "gpt-6-sol"
+                ],
+                [
+                    "GPT-5.6 Sol",
+                    "gpt-5.6-sol"
+                ],
+                [
+                    "GPT-5.6 Terra",
+                    "gpt-5.6-terra"
+                ],
+                [
+                    "GPT-5.1 (deprecated)",
+                    "gpt-5.1"
+                ],
+                [
+                    "GPT-5",
+                    "gpt-5"
+                ],
+                [
+                    "GPT-5 mini",
+                    "gpt-5-mini"
+                ],
+                [
+                    "GPT-4.1",
+                    "gpt-4.1"
+                ],
+                [
+                    "GPT-4.1 mini",
+                    "gpt-4.1-mini"
+                ],
+                [
+                    "GPT-4o",
+                    "gpt-4o"
+                ],
+                [
+                    "GPT-4o mini",
+                    "gpt-4o-mini"
+                ]
+            ]
         },
         {
             "label": "API Version",
             "name": "api_version",
             "optional": true,
-            "hint": "Enter an Azure API version. Defaults to '2024-08-01-preview'. This only applies when the LLM provider is 'azure'.",
+            "hint": "Enter an Azure API version. Defaults to '2024-08-01-preview'. This only applies when LLM provider is 'azure'.",
+            "type": "string"
+        },
+        {
+            "label": "Authentication type",
+            "name": "aws_auth_type",
+            "optional": true,
+            "hint": "Use AWS access keys or an Amazon Bedrock API key. This only applies when LLM provider is 'bedrock' or 'bedrock_mantle'.",
+            "type": "string",
+            "pick_list": [
+                [
+                    "Access keys",
+                    "access_key"
+                ],
+                [
+                    "Bedrock API key",
+                    "api_key"
+                ]
+            ]
+        },
+        {
+            "label": "API Key",
+            "name": "api_key",
+            "optional": false,
+            "hint": "Enter an Amazon Bedrock API key. Use a long-term key. Short-term keys expire within 12 hours. Refer to the following page to retrieve this value: 'https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html'. This only applies when LLM provider is 'bedrock' and Authentication type is 'api_key', or when LLM provider is 'bedrock_mantle' and Authentication type isn't 'access_key'.",
             "type": "string"
         },
         {
             "label": "AWS Access Key ID",
-            "name": "access_key_id",
+            "name": "aws_access_key",
             "optional": false,
-            "hint": "Enter your AWS Access Key ID for authentication. This only applies when the LLM provider is 'bedrock'.",
+            "hint": "Enter your AWS Access Key ID for authentication. This only applies when LLM provider is 'bedrock' and Authentication type isn't 'api_key', or when LLM provider is 'bedrock_mantle' and Authentication type is 'access_key'.",
             "type": "string"
         },
         {
             "label": "AWS Secret Access Key",
-            "name": "secret_access_key",
+            "name": "aws_secret_key",
             "optional": false,
-            "hint": "Enter your AWS Secret Access Key for authentication. This only applies when the LLM provider is 'bedrock'.",
+            "hint": "Enter your AWS Secret Access Key for authentication. This only applies when LLM provider is 'bedrock' and Authentication type isn't 'api_key', or when LLM provider is 'bedrock_mantle' and Authentication type is 'access_key'.",
             "type": "string"
         },
         {
             "label": "AWS Session Token",
-            "name": "session_token",
+            "name": "aws_session_token",
             "optional": true,
-            "hint": "Enter an AWS session token for temporary credentials. This only applies when the LLM provider is 'bedrock'.",
+            "hint": "Enter an AWS session token for temporary credentials. This only applies when LLM provider is 'bedrock' and Authentication type isn't 'api_key', or when LLM provider is 'bedrock_mantle' and Authentication type is 'access_key'.",
             "type": "string"
         },
         {
             "label": "AWS Region",
-            "name": "region",
+            "name": "aws_region",
             "optional": true,
-            "hint": "Enter the region that hosts your Bedrock model. Defaults to 'us-east-1'. This only applies when the LLM provider is 'bedrock'.",
+            "hint": "Enter the region that hosts your Bedrock model. Defaults to 'us-east-1'. Available regions depend on whether LLM provider is 'bedrock' or 'bedrock_mantle'. Not all regions are available for both. This only applies when LLM provider is 'bedrock' or 'bedrock_mantle'.",
             "type": "string",
             "pick_list": [
                 [
@@ -6306,14 +6971,113 @@ View connection parameters JSON
                 [
                     "Asia Pacific (Tokyo)",
                     "ap-northeast-1"
+                ],
+                [
+                    "US East (Ohio)",
+                    "us-east-2"
+                ],
+                [
+                    "Asia Pacific (Jakarta)",
+                    "ap-southeast-3"
+                ],
+                [
+                    "Asia Pacific (Mumbai)",
+                    "ap-south-1"
+                ],
+                [
+                    "Europe (London)",
+                    "eu-west-2"
+                ],
+                [
+                    "Europe (Milan)",
+                    "eu-south-1"
+                ],
+                [
+                    "Europe (Stockholm)",
+                    "eu-north-1"
+                ],
+                [
+                    "South America (São Paulo)",
+                    "sa-east-1"
                 ]
             ]
         },
         {
+            "label": "Project ID",
+            "name": "aws_project_id",
+            "optional": true,
+            "hint": "Enter an Amazon Bedrock project ID. Leave blank to use your default project. This only applies when LLM provider is 'bedrock_mantle'.",
+            "type": "string"
+        },
+        {
             "label": "Model ID",
-            "name": "model_id",
+            "name": "aws_model_id",
             "optional": false,
-            "hint": "Enter a Bedrock model ID or inference profile ARN, for example 'anthropic.claude-3-sonnet-20240229-v1:0'. This only applies when the LLM provider is 'bedrock'.",
+            "hint": "Enter a Bedrock model ID, inference profile ID, or ARN, for example 'us.anthropic.claude-sonnet-4-6'. This only applies when LLM provider is 'bedrock'. For Bedrock Mantle (LLM provider 'bedrock_mantle'), enter a Bedrock Mantle model ID instead, for example 'openai.gpt-oss-120b'.",
+            "type": "string"
+        },
+        {
+            "label": "API Key",
+            "name": "api_key",
+            "optional": false,
+            "hint": "Enter an API key for your Gemini connection. Refer to the following page to retrieve this value: 'https://aistudio.google.com/apikey'. This only applies when LLM provider is 'gemini'.",
+            "type": "string"
+        },
+        {
+            "label": "API URL",
+            "name": "api_url",
+            "optional": true,
+            "hint": "Enter an API base URL, including the API version, for example 'https://generativelanguage.googleapis.com/v1beta'. Leave this field blank to use Google's default endpoint. This only applies when LLM provider is 'gemini'.",
+            "type": "string"
+        },
+        {
+            "label": "Model",
+            "name": "gemini_model",
+            "optional": false,
+            "hint": "Select from the list or enter a custom model name. This only applies when LLM provider is 'gemini'.",
+            "type": "string",
+            "pick_list": [
+                [
+                    "Gemini 3.8 Flash",
+                    "gemini-3.8-flash"
+                ],
+                [
+                    "Gemini 3.7 Flash",
+                    "gemini-3.7-flash"
+                ],
+                [
+                    "Gemini 3.5 Flash (legacy)",
+                    "gemini-3.5-flash"
+                ],
+                [
+                    "Gemini 3.5 Flash-Lite",
+                    "gemini-3.5-flash-lite"
+                ],
+                [
+                    "Gemini 3.1 Pro (preview)",
+                    "gemini-3.1-pro-preview"
+                ]
+            ]
+        },
+        {
+            "label": "API Key",
+            "name": "api_key",
+            "optional": false,
+            "hint": "Enter an API key for your Fireworks connection. Create one under Settings > API Keys in your Fireworks account: 'https://app.fireworks.ai'. This only applies when LLM provider is 'fireworks'.",
+            "type": "string"
+        },
+        {
+            "label": "API URL",
+            "name": "api_url",
+            "optional": true,
+            "hint": "Enter an API base URL, including the API version. Leave this field blank to use the Fireworks default endpoint. This only applies when LLM provider is 'fireworks'.",
+            "type": "string"
+        },
+        {
+            "label": "Model ID",
+            "name": "fireworks_model",
+            "optional": false,
+            "hint": "Enter a Fireworks model ID, for example 'accounts/fireworks/models/deepseek-v3p2'. This only applies when LLM provider is 'fireworks'.",
             "type": "string"
         }
     ]
@@ -6406,6 +7170,885 @@ View connection parameters JSON
 
 * * *
 
+### Databricks
+
+**Provider value:**
+
+```json
+"provider": "databricks"
+```
+
+View connection parameters JSON
+
+```json
+{
+    "oauth": true,
+    "personalization": true,
+    "oauth_token_pair": {
+        "label": "OAuth Token Pair",
+        "optional": true,
+        "type": "object",
+        "hint": "Allows you to create authorization code grant connections. You can create a shell connection in cases where you don't have an access token and refresh token.",
+        "properties": [
+            {
+                "label": "Access Token",
+                "name": "access_token",
+                "type": "string",
+                "optional": false
+            },
+            {
+                "label": "Refresh Token",
+                "name": "refresh_token",
+                "type": "string",
+                "optional": false
+            }
+        ]
+    },
+    "input": [
+        {
+            "label": "Server hostname",
+            "name": "host",
+            "type": "string"
+        },
+        {
+            "label": "HTTP path",
+            "name": "http_path",
+            "type": "string"
+        },
+        {
+            "label": "Port",
+            "name": "port",
+            "hint": "Defaults to 443.",
+            "type": "integer"
+        },
+        {
+            "label": "Catalog",
+            "name": "catalog",
+            "optional": true,
+            "hint": "Select the catalog for this connection. Defaults to 'hive_metastore' or the default workspace catalog. For example: hive_metastore.",
+            "type": "string"
+        },
+        {
+            "label": "Schema",
+            "name": "schema",
+            "optional": true,
+            "hint": "Select the schema for this connection. Defaults to 'default'. For example: default.",
+            "type": "string"
+        },
+        {
+            "label": "Database timezone",
+            "name": "database_timezone",
+            "optional": true,
+            "hint": "Select the time zone for this connection.",
+            "type": "string",
+            "pick_list": [
+                [
+                    "International Date Line West (-12:00)",
+                    "International Date Line West"
+                ],
+                [
+                    "American Samoa (-11:00)",
+                    "American Samoa"
+                ],
+                [
+                    "Midway Island (-11:00)",
+                    "Midway Island"
+                ],
+                [
+                    "Hawaii (-10:00)",
+                    "Hawaii"
+                ],
+                [
+                    "Alaska (-09:00)",
+                    "Alaska"
+                ],
+                [
+                    "Pacific Time (US & Canada) (-08:00)",
+                    "Pacific Time (US & Canada)"
+                ],
+                [
+                    "Tijuana (-08:00)",
+                    "Tijuana"
+                ],
+                [
+                    "Arizona (-07:00)",
+                    "Arizona"
+                ],
+                [
+                    "Mazatlan (-07:00)",
+                    "Mazatlan"
+                ],
+                [
+                    "Mountain Time (US & Canada) (-07:00)",
+                    "Mountain Time (US & Canada)"
+                ],
+                [
+                    "Central America (-06:00)",
+                    "Central America"
+                ],
+                [
+                    "Central Time (US & Canada) (-06:00)",
+                    "Central Time (US & Canada)"
+                ],
+                [
+                    "Chihuahua (-06:00)",
+                    "Chihuahua"
+                ],
+                [
+                    "Guadalajara (-06:00)",
+                    "Guadalajara"
+                ],
+                [
+                    "Mexico City (-06:00)",
+                    "Mexico City"
+                ],
+                [
+                    "Monterrey (-06:00)",
+                    "Monterrey"
+                ],
+                [
+                    "Saskatchewan (-06:00)",
+                    "Saskatchewan"
+                ],
+                [
+                    "Bogota (-05:00)",
+                    "Bogota"
+                ],
+                [
+                    "Eastern Time (US & Canada) (-05:00)",
+                    "Eastern Time (US & Canada)"
+                ],
+                [
+                    "Indiana (East) (-05:00)",
+                    "Indiana (East)"
+                ],
+                [
+                    "Lima (-05:00)",
+                    "Lima"
+                ],
+                [
+                    "Quito (-05:00)",
+                    "Quito"
+                ],
+                [
+                    "Atlantic Time (Canada) (-04:00)",
+                    "Atlantic Time (Canada)"
+                ],
+                [
+                    "Caracas (-04:00)",
+                    "Caracas"
+                ],
+                [
+                    "Georgetown (-04:00)",
+                    "Georgetown"
+                ],
+                [
+                    "La Paz (-04:00)",
+                    "La Paz"
+                ],
+                [
+                    "Puerto Rico (-04:00)",
+                    "Puerto Rico"
+                ],
+                [
+                    "Santiago (-04:00)",
+                    "Santiago"
+                ],
+                [
+                    "Newfoundland (-03:30)",
+                    "Newfoundland"
+                ],
+                [
+                    "Brasilia (-03:00)",
+                    "Brasilia"
+                ],
+                [
+                    "Buenos Aires (-03:00)",
+                    "Buenos Aires"
+                ],
+                [
+                    "Montevideo (-03:00)",
+                    "Montevideo"
+                ],
+                [
+                    "Greenland (-02:00)",
+                    "Greenland"
+                ],
+                [
+                    "Mid-Atlantic (-02:00)",
+                    "Mid-Atlantic"
+                ],
+                [
+                    "Azores (-01:00)",
+                    "Azores"
+                ],
+                [
+                    "Cape Verde Is. (-01:00)",
+                    "Cape Verde Is."
+                ],
+                [
+                    "Casablanca (+00:00)",
+                    "Casablanca"
+                ],
+                [
+                    "Edinburgh (+00:00)",
+                    "Edinburgh"
+                ],
+                [
+                    "Lisbon (+00:00)",
+                    "Lisbon"
+                ],
+                [
+                    "London (+00:00)",
+                    "London"
+                ],
+                [
+                    "Monrovia (+00:00)",
+                    "Monrovia"
+                ],
+                [
+                    "UTC (+00:00)",
+                    "UTC"
+                ],
+                [
+                    "Amsterdam (+01:00)",
+                    "Amsterdam"
+                ],
+                [
+                    "Belgrade (+01:00)",
+                    "Belgrade"
+                ],
+                [
+                    "Berlin (+01:00)",
+                    "Berlin"
+                ],
+                [
+                    "Bern (+01:00)",
+                    "Bern"
+                ],
+                [
+                    "Bratislava (+01:00)",
+                    "Bratislava"
+                ],
+                [
+                    "Brussels (+01:00)",
+                    "Brussels"
+                ],
+                [
+                    "Budapest (+01:00)",
+                    "Budapest"
+                ],
+                [
+                    "Copenhagen (+01:00)",
+                    "Copenhagen"
+                ],
+                [
+                    "Dublin (+01:00)",
+                    "Dublin"
+                ],
+                [
+                    "Ljubljana (+01:00)",
+                    "Ljubljana"
+                ],
+                [
+                    "Madrid (+01:00)",
+                    "Madrid"
+                ],
+                [
+                    "Paris (+01:00)",
+                    "Paris"
+                ],
+                [
+                    "Prague (+01:00)",
+                    "Prague"
+                ],
+                [
+                    "Rome (+01:00)",
+                    "Rome"
+                ],
+                [
+                    "Sarajevo (+01:00)",
+                    "Sarajevo"
+                ],
+                [
+                    "Skopje (+01:00)",
+                    "Skopje"
+                ],
+                [
+                    "Stockholm (+01:00)",
+                    "Stockholm"
+                ],
+                [
+                    "Vienna (+01:00)",
+                    "Vienna"
+                ],
+                [
+                    "Warsaw (+01:00)",
+                    "Warsaw"
+                ],
+                [
+                    "West Central Africa (+01:00)",
+                    "West Central Africa"
+                ],
+                [
+                    "Zagreb (+01:00)",
+                    "Zagreb"
+                ],
+                [
+                    "Zurich (+01:00)",
+                    "Zurich"
+                ],
+                [
+                    "Athens (+02:00)",
+                    "Athens"
+                ],
+                [
+                    "Bucharest (+02:00)",
+                    "Bucharest"
+                ],
+                [
+                    "Cairo (+02:00)",
+                    "Cairo"
+                ],
+                [
+                    "Harare (+02:00)",
+                    "Harare"
+                ],
+                [
+                    "Helsinki (+02:00)",
+                    "Helsinki"
+                ],
+                [
+                    "Jerusalem (+02:00)",
+                    "Jerusalem"
+                ],
+                [
+                    "Kaliningrad (+02:00)",
+                    "Kaliningrad"
+                ],
+                [
+                    "Kyiv (+02:00)",
+                    "Kyiv"
+                ],
+                [
+                    "Pretoria (+02:00)",
+                    "Pretoria"
+                ],
+                [
+                    "Riga (+02:00)",
+                    "Riga"
+                ],
+                [
+                    "Sofia (+02:00)",
+                    "Sofia"
+                ],
+                [
+                    "Tallinn (+02:00)",
+                    "Tallinn"
+                ],
+                [
+                    "Vilnius (+02:00)",
+                    "Vilnius"
+                ],
+                [
+                    "Baghdad (+03:00)",
+                    "Baghdad"
+                ],
+                [
+                    "Istanbul (+03:00)",
+                    "Istanbul"
+                ],
+                [
+                    "Kuwait (+03:00)",
+                    "Kuwait"
+                ],
+                [
+                    "Minsk (+03:00)",
+                    "Minsk"
+                ],
+                [
+                    "Moscow (+03:00)",
+                    "Moscow"
+                ],
+                [
+                    "Nairobi (+03:00)",
+                    "Nairobi"
+                ],
+                [
+                    "Riyadh (+03:00)",
+                    "Riyadh"
+                ],
+                [
+                    "St. Petersburg (+03:00)",
+                    "St. Petersburg"
+                ],
+                [
+                    "Volgograd (+03:00)",
+                    "Volgograd"
+                ],
+                [
+                    "Tehran (+03:30)",
+                    "Tehran"
+                ],
+                [
+                    "Abu Dhabi (+04:00)",
+                    "Abu Dhabi"
+                ],
+                [
+                    "Baku (+04:00)",
+                    "Baku"
+                ],
+                [
+                    "Muscat (+04:00)",
+                    "Muscat"
+                ],
+                [
+                    "Samara (+04:00)",
+                    "Samara"
+                ],
+                [
+                    "Tbilisi (+04:00)",
+                    "Tbilisi"
+                ],
+                [
+                    "Yerevan (+04:00)",
+                    "Yerevan"
+                ],
+                [
+                    "Kabul (+04:30)",
+                    "Kabul"
+                ],
+                [
+                    "Almaty (+05:00)",
+                    "Almaty"
+                ],
+                [
+                    "Astana (+05:00)",
+                    "Astana"
+                ],
+                [
+                    "Ekaterinburg (+05:00)",
+                    "Ekaterinburg"
+                ],
+                [
+                    "Islamabad (+05:00)",
+                    "Islamabad"
+                ],
+                [
+                    "Karachi (+05:00)",
+                    "Karachi"
+                ],
+                [
+                    "Tashkent (+05:00)",
+                    "Tashkent"
+                ],
+                [
+                    "Chennai (+05:30)",
+                    "Chennai"
+                ],
+                [
+                    "Kolkata (+05:30)",
+                    "Kolkata"
+                ],
+                [
+                    "Mumbai (+05:30)",
+                    "Mumbai"
+                ],
+                [
+                    "New Delhi (+05:30)",
+                    "New Delhi"
+                ],
+                [
+                    "Sri Jayawardenepura (+05:30)",
+                    "Sri Jayawardenepura"
+                ],
+                [
+                    "Kathmandu (+05:45)",
+                    "Kathmandu"
+                ],
+                [
+                    "Dhaka (+06:00)",
+                    "Dhaka"
+                ],
+                [
+                    "Urumqi (+06:00)",
+                    "Urumqi"
+                ],
+                [
+                    "Rangoon (+06:30)",
+                    "Rangoon"
+                ],
+                [
+                    "Bangkok (+07:00)",
+                    "Bangkok"
+                ],
+                [
+                    "Hanoi (+07:00)",
+                    "Hanoi"
+                ],
+                [
+                    "Jakarta (+07:00)",
+                    "Jakarta"
+                ],
+                [
+                    "Krasnoyarsk (+07:00)",
+                    "Krasnoyarsk"
+                ],
+                [
+                    "Novosibirsk (+07:00)",
+                    "Novosibirsk"
+                ],
+                [
+                    "Beijing (+08:00)",
+                    "Beijing"
+                ],
+                [
+                    "Chongqing (+08:00)",
+                    "Chongqing"
+                ],
+                [
+                    "Hong Kong (+08:00)",
+                    "Hong Kong"
+                ],
+                [
+                    "Irkutsk (+08:00)",
+                    "Irkutsk"
+                ],
+                [
+                    "Kuala Lumpur (+08:00)",
+                    "Kuala Lumpur"
+                ],
+                [
+                    "Perth (+08:00)",
+                    "Perth"
+                ],
+                [
+                    "Singapore (+08:00)",
+                    "Singapore"
+                ],
+                [
+                    "Taipei (+08:00)",
+                    "Taipei"
+                ],
+                [
+                    "Ulaanbaatar (+08:00)",
+                    "Ulaanbaatar"
+                ],
+                [
+                    "Osaka (+09:00)",
+                    "Osaka"
+                ],
+                [
+                    "Sapporo (+09:00)",
+                    "Sapporo"
+                ],
+                [
+                    "Seoul (+09:00)",
+                    "Seoul"
+                ],
+                [
+                    "Tokyo (+09:00)",
+                    "Tokyo"
+                ],
+                [
+                    "Yakutsk (+09:00)",
+                    "Yakutsk"
+                ],
+                [
+                    "Adelaide (+09:30)",
+                    "Adelaide"
+                ],
+                [
+                    "Darwin (+09:30)",
+                    "Darwin"
+                ],
+                [
+                    "Brisbane (+10:00)",
+                    "Brisbane"
+                ],
+                [
+                    "Canberra (+10:00)",
+                    "Canberra"
+                ],
+                [
+                    "Guam (+10:00)",
+                    "Guam"
+                ],
+                [
+                    "Hobart (+10:00)",
+                    "Hobart"
+                ],
+                [
+                    "Melbourne (+10:00)",
+                    "Melbourne"
+                ],
+                [
+                    "Port Moresby (+10:00)",
+                    "Port Moresby"
+                ],
+                [
+                    "Sydney (+10:00)",
+                    "Sydney"
+                ],
+                [
+                    "Vladivostok (+10:00)",
+                    "Vladivostok"
+                ],
+                [
+                    "Magadan (+11:00)",
+                    "Magadan"
+                ],
+                [
+                    "New Caledonia (+11:00)",
+                    "New Caledonia"
+                ],
+                [
+                    "Solomon Is. (+11:00)",
+                    "Solomon Is."
+                ],
+                [
+                    "Srednekolymsk (+11:00)",
+                    "Srednekolymsk"
+                ],
+                [
+                    "Auckland (+12:00)",
+                    "Auckland"
+                ],
+                [
+                    "Fiji (+12:00)",
+                    "Fiji"
+                ],
+                [
+                    "Kamchatka (+12:00)",
+                    "Kamchatka"
+                ],
+                [
+                    "Marshall Is. (+12:00)",
+                    "Marshall Is."
+                ],
+                [
+                    "Wellington (+12:00)",
+                    "Wellington"
+                ],
+                [
+                    "Chatham Is. (+12:45)",
+                    "Chatham Is."
+                ],
+                [
+                    "Nuku'alofa (+13:00)",
+                    "Nuku'alofa"
+                ],
+                [
+                    "Samoa (+13:00)",
+                    "Samoa"
+                ],
+                [
+                    "Tokelau Is. (+13:00)",
+                    "Tokelau Is."
+                ]
+            ]
+        },
+        {
+            "label": "Authentication type",
+            "name": "auth_type",
+            "hint": "Defaults to oauth.",
+            "type": "string",
+            "pick_list": [
+                [
+                    "OAuth 2.0 (Service Principal)",
+                    "oauth"
+                ],
+                [
+                    "Personal Access Token",
+                    "token"
+                ],
+                [
+                    "Username/Password",
+                    "basic"
+                ]
+            ]
+        },
+        {
+            "label": "Account Type",
+            "name": "account_type",
+            "hint": "Select the cloud provider where your Databricks workspace is hosted. This only applies when Authentication type is 'oauth'.",
+            "type": "string",
+            "pick_list": [
+                [
+                    "AWS",
+                    "aws"
+                ],
+                [
+                    "Azure",
+                    "azure"
+                ],
+                [
+                    "GCP",
+                    "gcp"
+                ]
+            ]
+        },
+        {
+            "label": "Client ID",
+            "name": "client_id",
+            "hint": "Enter the UUID-formatted application ID from your service principal. This only applies when Authentication type is 'oauth'.",
+            "type": "string"
+        },
+        {
+            "label": "Client secret",
+            "name": "client_secret",
+            "hint": "OAuth secret generated in Databricks. This only applies when Authentication type is 'oauth'.",
+            "type": "string"
+        },
+        {
+            "label": "Scope",
+            "name": "scope",
+            "optional": true,
+            "hint": "Choose one or more scope values. If no value is selected, the scope 'sql' is used by default. Separate multiple values with spaces. This only applies when Authentication type is 'oauth'.",
+            "type": "string",
+            "pick_list": [
+                [
+                    "sql",
+                    "sql"
+                ],
+                [
+                    "all-apis",
+                    "all-apis"
+                ],
+                [
+                    "offline_access",
+                    "offline_access"
+                ],
+                [
+                    "openid",
+                    "openid"
+                ],
+                [
+                    "email",
+                    "email"
+                ],
+                [
+                    "profile",
+                    "profile"
+                ]
+            ]
+        },
+        {
+            "label": "Personal Access Token",
+            "name": "personal_access_token",
+            "hint": "This only applies when Authentication type is 'token'.",
+            "type": "string"
+        },
+        {
+            "label": "Username",
+            "name": "username",
+            "hint": "This only applies when Authentication type is 'basic'.",
+            "type": "string"
+        },
+        {
+            "label": "Password",
+            "name": "password",
+            "hint": "This only applies when Authentication type is 'basic'.",
+            "type": "string"
+        }
+    ]
+}
+```
+
+* * *
+
+### Datadog
+
+**Provider value:**
+
+```json
+"provider": "datadog"
+```
+
+View connection parameters JSON
+
+```json
+{
+    "personalization": true,
+    "input": [
+        {
+            "label": "Authentication type",
+            "name": "auth_type",
+            "optional": false,
+            "hint": "Select the authentication type for your Datadog account. Defaults to api_key.",
+            "type": "string",
+            "pick_list": [
+                [
+                    "API key",
+                    "api_key"
+                ]
+            ]
+        },
+        {
+            "label": "API key",
+            "name": "api_key",
+            "optional": false,
+            "hint": "Refer to the following documentation to generate an API key: 'https://docs.datadoghq.com/account_management/api-app-keys/#add-an-api-key-or-client-token'.",
+            "type": "string"
+        },
+        {
+            "label": "Application key",
+            "name": "application_key",
+            "optional": true,
+            "hint": "Required for read operations. Refer to the following documentation to generate your Application key: 'https://docs.datadoghq.com/account_management/api-app-keys/#add-application-keys'.",
+            "type": "string"
+        },
+        {
+            "label": "Region",
+            "name": "region",
+            "optional": true,
+            "hint": "Defaults to the US.",
+            "type": "string",
+            "pick_list": [
+                [
+                    "US-1 East",
+                    "us1"
+                ],
+                [
+                    "US-3 West",
+                    "us3"
+                ],
+                [
+                    "US-5 Central",
+                    "us5"
+                ],
+                [
+                    "EU-1 Europe",
+                    "eu1"
+                ],
+                [
+                    "AP-1 Japan",
+                    "ap1"
+                ],
+                [
+                    "AP-2 Australia",
+                    "ap2"
+                ],
+                [
+                    "UK-1 United Kingdom",
+                    "uk1"
+                ],
+                [
+                    "US-1 FED",
+                    "us1_fed"
+                ],
+                [
+                    "US-2 FED",
+                    "us2_fed"
+                ]
+            ]
+        }
+    ]
+}
+```
+
+* * *
+
 ### Deputy
 
 **Provider value:**
@@ -6414,7 +8057,94 @@ View connection parameters JSON
 "provider": "deputy"
 ```
 
-Connection parameter configuration **_is not required_** for this connector.
+View connection parameters JSON
+
+```json
+{
+    "oauth": true,
+    "personalization": true,
+    "oauth_token_pair": {
+        "label": "OAuth Token Pair",
+        "optional": true,
+        "type": "object",
+        "hint": "Allows you to create authorization code grant connections. You can create a shell connection in cases where you don't have an access token and refresh token.",
+        "properties": [
+            {
+                "label": "Access Token",
+                "name": "access_token",
+                "type": "string",
+                "optional": false
+            },
+            {
+                "label": "Refresh Token",
+                "name": "refresh_token",
+                "type": "string",
+                "optional": false
+            }
+        ]
+    },
+    "input": [
+        {
+            "label": "Auth type",
+            "name": "auth_type",
+            "optional": true,
+            "hint": "Select the authentication type to connect with. Defaults to OAuth.",
+            "type": "string",
+            "pick_list": [
+                [
+                    "OAuth 2.0",
+                    "oauth"
+                ],
+                [
+                    "Permanent access token",
+                    "permanent_token"
+                ]
+            ]
+        },
+        {
+            "label": "Permanent access token",
+            "name": "permanent_token",
+            "hint": "Provide the permanent access token. If left blank, it connects using the OAuth 2.0 flow instead. Refer to the following documentation for more information: 'https://www.deputy.com/api-doc/API/Authentication/'. This only applies when Auth type is 'permanent_token'.",
+            "type": "string"
+        },
+        {
+            "label": "Endpoint",
+            "name": "endpoint_url",
+            "hint": "Provide the base URI found in the URL of your workspace. For example, if your workspace URL is `eafaf305033125.na.deputy.com`, then enter `eafaf305033125.na`. This only applies when Auth type is 'permanent_token'.",
+            "type": "string"
+        },
+        {
+            "label": "Advanced settings",
+            "name": "advanced_settings",
+            "optional": true,
+            "type": "object",
+            "properties": [
+                {
+                    "label": "Client ID",
+                    "name": "client_id",
+                    "optional": true,
+                    "hint": "Enter the Client ID.",
+                    "type": "string"
+                },
+                {
+                    "label": "Client secret",
+                    "name": "client_secret",
+                    "optional": true,
+                    "hint": "Enter the Client Secret.",
+                    "type": "string"
+                },
+                {
+                    "label": "API Base URL",
+                    "name": "api_base_uri",
+                    "optional": true,
+                    "hint": "Corresponds to the base path of your Deputy instance. Not normally filled in.",
+                    "type": "string"
+                }
+            ]
+        }
+    ]
+}
+```
 
 * * *
 
@@ -6429,20 +8159,18 @@ Connection parameter configuration **_is not required_** for this connector.
 View connection parameters JSON
 
 ```json
-      {
-          "oauth": false,
-          "personalization": false,
-          "input":
-          [
-              {
-                  "name": "api_key",
-                  "type": "string",
-                  "optional": false,
-                  "label": "API Key",
-                  "hint": "Go to Account -> API Access to get the API key"
-              }
-          ]
-      }
+{
+    "personalization": true,
+    "input": [
+        {
+            "label": "API Key",
+            "name": "api_key",
+            "optional": false,
+            "hint": "Go to Account > API Access to get the API key.",
+            "type": "string"
+        }
+    ]
+}
 ```
 
 * * *
@@ -6483,26 +8211,59 @@ View connection parameters JSON
     },
     "input": [
         {
+            "label": "Auth type",
+            "name": "auth_type",
+            "hint": "Select the authentication method to connect with. Defaults to OAuth 2.0 (Authorization Code Grant).",
+            "type": "string",
+            "pick_list": [
+                [
+                    "JWT Grant",
+                    "jwt"
+                ],
+                [
+                    "OAuth 2.0 (Authorization Code Grant)",
+                    "oauth"
+                ]
+            ]
+        },
+        {
             "label": "Demo",
-            "default": "false",
+            "name": "demo",
             "optional": true,
-            "hint": "Specify whether this is a demo account.",
-            "type": "boolean",
-            "name": "demo"
+            "hint": "Is this connecting to a demo account? Defaults to `false`.",
+            "type": "boolean"
+        },
+        {
+            "label": "Client ID",
+            "name": "client_id",
+            "hint": "Enter the client ID for your Docusign app. This only applies when Auth type is 'jwt'.",
+            "type": "string"
+        },
+        {
+            "label": "User ID",
+            "name": "user_id",
+            "hint": "Enter the user ID of the Docusign user to impersonate. This only applies when Auth type is 'jwt'.",
+            "type": "string"
+        },
+        {
+            "label": "Private key",
+            "name": "private_key",
+            "hint": "Enter the private key generated for your Docusign app. Refer to the following documentation for more information on generating an RSA key pair: 'https://developers.docusign.com/platform/configure-app/'. This only applies when Auth type is 'jwt'.",
+            "type": "string"
         },
         {
             "label": "Account ID",
+            "name": "account_id",
             "optional": true,
-            "hint": "Use this field to specify a single Docusign account when you have multiple. You can find the specific account's ID under **Settings > Apps and Keys > API Account ID**. By default, this connection selects the first DocuSign account tagged to the user.",
-            "type": "string",
-            "name": "account_id"
+            "hint": "By default, this connection selects your first Docusign account tagged to the user. Use this field to specify which Docusign account to use when you have multiple. Find the account ID under Settings > Apps and Keys > API Account ID.",
+            "type": "string"
         },
         {
             "label": "Connect key",
+            "name": "connect_key",
             "optional": true,
-            "hint": "Provide an active connect key that is configured in your DocuSign account to validate your webhook requests. Refer to the docusign 'Add HMAC keys for your app' documentation for more information about setting up connect keys in DocuSign: https://developers.docusign.com/platform/webhooks/connect/setting-up-hmac/ ",
-            "type": "string",
-            "name": "connect_key"
+            "hint": "Enter an active connect key to validate webhook requests with. Refer to the following documentation for more information: 'https://developers.docusign.com/platform/webhooks/connect/setting-up-hmac/'.",
+            "type": "string"
         }
     ]
 }
@@ -6546,26 +8307,59 @@ View connection parameters JSON
     },
     "input": [
         {
+            "label": "Auth type",
+            "name": "auth_type",
+            "hint": "Select the authentication method to connect with. Defaults to OAuth 2.0 (Authorization Code Grant).",
+            "type": "string",
+            "pick_list": [
+                [
+                    "JWT Grant",
+                    "jwt"
+                ],
+                [
+                    "OAuth 2.0 (Authorization Code Grant)",
+                    "oauth"
+                ]
+            ]
+        },
+        {
             "label": "Demo",
-            "default": "false",
+            "name": "demo",
             "optional": true,
-            "hint": "Specify whether this is a demo account.",
-            "type": "boolean",
-            "name": "demo"
+            "hint": "Is this connecting to a demo account? Defaults to `false`.",
+            "type": "boolean"
+        },
+        {
+            "label": "Client ID",
+            "name": "client_id",
+            "hint": "Enter the client ID for your Docusign app. This only applies when Auth type is 'jwt'.",
+            "type": "string"
+        },
+        {
+            "label": "User ID",
+            "name": "user_id",
+            "hint": "Enter the user ID of the Docusign user to impersonate. This only applies when Auth type is 'jwt'.",
+            "type": "string"
+        },
+        {
+            "label": "Private key",
+            "name": "private_key",
+            "hint": "Enter the private key generated for your Docusign app. Refer to the following documentation for more information on generating an RSA key pair: 'https://developers.docusign.com/platform/configure-app/'. This only applies when Auth type is 'jwt'.",
+            "type": "string"
         },
         {
             "label": "Account ID",
+            "name": "account_id",
             "optional": true,
-            "hint": "Use this field to specify a single Docusign account when you have multiple. You can find the specific account's ID under **Settings > Apps and Keys > API Account ID**. By default, this connection selects the first DocuSign account tagged to the user.",
-            "type": "string",
-            "name": "account_id"
+            "hint": "By default, this connection selects your first Docusign account tagged to the user. Use this field to specify which Docusign account to use when you have multiple. Find the account ID under Settings > Apps and Keys > API Account ID.",
+            "type": "string"
         },
         {
             "label": "Connect key",
+            "name": "connect_key",
             "optional": true,
-            "hint": "Provide an active connect key that is configured in your DocuSign account to validate your webhook requests. Refer to the docusign 'Add HMAC keys for your app' documentation for more information about setting up connect keys in DocuSign: https://developers.docusign.com/platform/webhooks/connect/setting-up-hmac/ ",
-            "type": "string",
-            "name": "connect_key"
+            "hint": "Enter an active connect key to validate webhook requests with. Refer to the following documentation for more information: 'https://developers.docusign.com/platform/webhooks/connect/setting-up-hmac/'.",
+            "type": "string"
         }
     ]
 }
@@ -6581,7 +8375,170 @@ View connection parameters JSON
 "provider": "dropbox"
 ```
 
-Connection parameter configuration **_is not required_** for this connector.
+View connection parameters JSON
+
+```json
+{
+    "oauth": true,
+    "personalization": true,
+    "oauth_token_pair": {
+        "label": "OAuth Token Pair",
+        "optional": true,
+        "type": "object",
+        "hint": "Allows you to create authorization code grant connections. You can create a shell connection in cases where you don't have an access token and refresh token.",
+        "properties": [
+            {
+                "label": "Access Token",
+                "name": "access_token",
+                "type": "string",
+                "optional": false
+            },
+            {
+                "label": "Refresh Token",
+                "name": "refresh_token",
+                "type": "string",
+                "optional": false
+            }
+        ]
+    },
+    "input": [
+        {
+            "label": "Advanced settings",
+            "name": "advanced_settings",
+            "optional": true,
+            "type": "object",
+            "properties": [
+                {
+                    "label": "Requested permissions (Individual scopes)",
+                    "name": "api_scope_individual",
+                    "optional": true,
+                    "options": [
+                        [
+                            "View and edit basic information about your Dropbox account such as your profile photo (account_info.write)",
+                            "ACCOUNT_INFO_WRITE"
+                        ],
+                        [
+                            "View and edit information about your Dropbox files and folders (files.metadata.write)",
+                            "FILES_METADATA_WRITE"
+                        ],
+                        [
+                            "View information about your Dropbox files and folders (files.metadata.read)",
+                            "FILES_METADATA_READ"
+                        ],
+                        [
+                            "Edit content of your Dropbox files and folders (files.content.write)",
+                            "FILES_CONTENT_WRITE"
+                        ],
+                        [
+                            "View content of your Dropbox files and folders (files.content.read)",
+                            "FILES_CONTENT_READ"
+                        ],
+                        [
+                            "View and manage your Dropbox sharing settings and collaborators (sharing.write)",
+                            "SHARING_WRITE"
+                        ],
+                        [
+                            "View your Dropbox sharing settings and collaborators (sharing.read)",
+                            "SHARING_READ"
+                        ],
+                        [
+                            "View and manage your Dropbox file requests (file_requests.write)",
+                            "FILE_REQUESTS_WRITE"
+                        ],
+                        [
+                            "View your Dropbox file requests (file_requests.read)",
+                            "FILE_REQUESTS_READ"
+                        ],
+                        [
+                            "View and manage your manually added Dropbox contacts (contacts.write)",
+                            "CONTACTS_WRITE"
+                        ],
+                        [
+                            "View your manually added Dropbox contacts (contacts.read)",
+                            "CONTACTS_READ"
+                        ]
+                    ],
+                    "hint": "Select the scopes to request for this connection. Refer to the following documentation for more information: 'https://www.dropbox.com/developers/documentation/http/documentation'. If left blank, defaults to the following scopes: `account_info.read`, `files.metadata.write`, `files.content.write`, `files.content.read`, `sharing.write`, `file_requests.write`, `contacts.write`. Selecting scopes from the picklist overwrites the default scopes. The minimum required scope is `account_info.read`. Separate multiple values with commas.",
+                    "type": "string"
+                },
+                {
+                    "label": "Requested permissions (Team scopes)",
+                    "name": "api_scope_team",
+                    "optional": true,
+                    "options": [
+                        [
+                            "View and edit content of your team's files and folders (team_data.team_space)",
+                            "TEAM_DATA_TEAM_SPACE"
+                        ],
+                        [
+                            "View and edit governance data of your team's files and folders (team_data.governance.write)",
+                            "TEAM_DATA_GOVERNANCE_WRITE"
+                        ],
+                        [
+                            "View governance data of your team's files and folders (team_data.governance.read)",
+                            "TEAM_DATA_GOVERNANCE_READ"
+                        ],
+                        [
+                            "View and edit content of your team's files and folders (team_data.content.write)",
+                            "TEAM_DATA_CONTENT_WRITE"
+                        ],
+                        [
+                            "View content of your team's files and folders (team_data.content.read)",
+                            "TEAM_DATA_CONTENT_READ"
+                        ],
+                        [
+                            "View and edit information about your team's files and folders (files.team_metadata.write)",
+                            "FILES_TEAM_METADATA_WRITE"
+                        ],
+                        [
+                            "Permanently delete members' Dropbox files and folders (files.permanent_delete)",
+                            "FILES_PERMANENT_DELETE"
+                        ],
+                        [
+                            "View and manage your team membership (members.write)",
+                            "MEMBERS_WRITE"
+                        ],
+                        [
+                            "View your team membership (members.read)",
+                            "MEMBERS_READ"
+                        ],
+                        [
+                            "Remove and recover your team members' accounts (members.delete)",
+                            "MEMBERS_DELETE"
+                        ],
+                        [
+                            "View and manage your team group membership, including removing and recovering member accounts (groups.write)",
+                            "GROUPS_WRITE"
+                        ],
+                        [
+                            "View your team group membership (groups.read)",
+                            "GROUPS_READ"
+                        ],
+                        [
+                            "View and manage your team's sessions, devices, and apps (sessions.modify)",
+                            "SESSIONS_MODIFY"
+                        ],
+                        [
+                            "View your team's sessions, devices, and apps (sessions.list)",
+                            "SESSIONS_LIST"
+                        ],
+                        [
+                            "View your team's activity log (events.read)",
+                            "EVENTS_READ"
+                        ],
+                        [
+                            "View structure of your team's and members' folders (team_data.member)",
+                            "TEAM_DATA_MEMBER"
+                        ]
+                    ],
+                    "hint": "Select the scopes to request for this connection. Refer to the following documentation for more information: 'https://www.dropbox.com/developers/documentation/http/teams'. If left blank, defaults to the following scopes: `account_info.read`, `files.metadata.write`, `files.content.write`, `files.content.read`, `sharing.write`, `file_requests.write`, `contacts.write`. Selecting scopes from the picklist overwrites the default scopes. The minimum required scopes are `team_info.read` and `team_data.member`. `account_info.read` is also requested when team scopes are selected but individual scopes are left blank. `team_data.member` is required for folder access in team accounts. Separate multiple values with commas.",
+                    "type": "string"
+                }
+            ]
+        }
+    ]
+}
+```
 
 * * *
 
@@ -8774,6 +10731,112 @@ View connection parameters JSON
 
 * * *
 
+### IBM Db2
+
+**Provider value:**
+
+```json
+"provider": "db2"
+```
+
+View connection parameters JSON
+
+```json
+{
+    "personalization": true,
+    "input": [
+        {
+            "label": "On-prem connection profile",
+            "name": "profile",
+            "hint": "Refer to the following documentation for more information about IBM Db2 connection setup: 'https://docs.workato.com/connectors/ibm-db2/setup.html#ibm-db2-connection-setup'. This only applies when using a connection profile.",
+            "type": "string"
+        },
+        {
+            "label": "Host",
+            "name": "host",
+            "hint": "Enter the database host. Refer to the following documentation for more information about database connections: 'https://docs.workato.com/on-prem/agents/connection/cloud.html#database-profile'. This only applies when using a cloud profile.",
+            "type": "string"
+        },
+        {
+            "label": "Port",
+            "name": "port",
+            "hint": "Enter the port number. Defaults to 50000. This only applies when using a cloud profile.",
+            "type": "string"
+        },
+        {
+            "label": "Username",
+            "name": "username",
+            "hint": "This only applies when using a cloud profile.",
+            "type": "string"
+        },
+        {
+            "label": "Password",
+            "name": "password",
+            "hint": "This only applies when using a cloud profile.",
+            "type": "string"
+        },
+        {
+            "label": "Database",
+            "name": "database",
+            "hint": "This only applies when using a cloud profile.",
+            "type": "string"
+        },
+        {
+            "label": "Pooling settings",
+            "name": "pooling",
+            "optional": true,
+            "hint": "This only applies when using a cloud profile.",
+            "type": "object",
+            "properties": [
+                {
+                    "label": "Minimum pool size",
+                    "name": "minSize",
+                    "optional": true,
+                    "hint": "Minimum number of connections that OPA maintains in the pool, including both idle and in-use connections. Default is 1.",
+                    "type": "integer"
+                },
+                {
+                    "label": "Maximum pool size",
+                    "name": "maxSize",
+                    "optional": true,
+                    "hint": "Maximum connection pool size. When the pool reaches this size and no idle connections are available, attempts to get new connection from the pool will block for up to 'Timeout' before timing out. Default is 10.",
+                    "type": "integer"
+                },
+                {
+                    "label": "Idle timeout",
+                    "name": "idleTimeout",
+                    "optional": true,
+                    "hint": "The maximum number of seconds a connection can sit idle in the pool before removal. A value of 0 means connections are never removed from the pool. Defaults to 600 seconds (10 minutes).",
+                    "type": "integer"
+                },
+                {
+                    "label": "Maximum lifetime",
+                    "name": "maxLifetime",
+                    "optional": true,
+                    "hint": "Maximum number of seconds a connection can stay in the pool, even if recently used. Defaults to 1800 seconds (30 minutes).",
+                    "type": "integer"
+                },
+                {
+                    "label": "Timeout",
+                    "name": "timeout",
+                    "optional": true,
+                    "hint": "Maximum number of seconds a client waits for a connection from the pool before raising a timeout error. A value of 0 results in no timeout. Defaults to 30 seconds.",
+                    "type": "integer"
+                }
+            ]
+        },
+        {
+            "label": "Schema",
+            "name": "schema_name",
+            "optional": true,
+            "type": "string"
+        }
+    ]
+}
+```
+
+* * *
+
 ### IBM Watson Workspace
 
 **Provider value:**
@@ -10186,7 +12249,7 @@ View connection parameters JSON
             "label": "Tenant ID",
             "name": "tenant_id",
             "optional": false,
-            "hint": "Enter your Tenant ID. Sign in to the Microsoft Azure portal (http://portal.azure.com/) and go to the Azure Active Directory Overview page to retrieve this value.",
+            "hint": "Enter your Tenant ID. Sign in to the Microsoft Azure portal (http://portal.azure.com/) and go to the Microsoft Entra ID Overview page to retrieve this value.",
             "type": "string"
         },
         {
@@ -13800,6 +15863,18 @@ View connection parameters JSON
 
 * * *
 
+### PipelineOps by Workato
+
+**Provider value:**
+
+```json
+"provider": "data_pipelines"
+```
+
+Connection parameter configuration **_is not required_** for this connector.
+
+* * *
+
 ### Pivotal Tracker
 
 **Provider value:**
@@ -14985,13 +17060,13 @@ View connection parameters JSON
         {
             "label": "Client ID",
             "name": "client_id",
-            "hint": "Provide the client ID for your application. This only applies when Implementation instance is 'true' or Authentication type is not 'authorization_grant'.",
+            "hint": "Provide the client ID for your application. This only applies when Implementation instance is 'true' or Authentication type isn't 'authorization_grant'.",
             "type": "string"
         },
         {
             "label": "Client secret",
             "name": "client_secret",
-            "hint": "Provide the client secret for your application. This only applies when Implementation instance is 'true' or Authentication type is not 'authorization_grant'.",
+            "hint": "Provide the client secret for your application. This only applies when Implementation instance is 'true' or Authentication type isn't 'authorization_grant'.",
             "type": "string"
         },
         {

@@ -11,6 +11,10 @@ MCP (Model Context Protocol) servers lets LLMs interact with external tools and 
 
 Many vendor-provided MCP servers are essentially API wrappers that expose a fixed set of actions with no ability to add business logic, enforce custom checks, or adapt tools to your workflows. Workato's prebuilt MCP servers take a different approach. The prebuilt MCP server collection can be deployed in minutes and fully customized to match your specific use cases. You can add, modify, or remove tools, and build in logic such as validation steps, conditional routing, or approval flows using skill recipes. Access is controlled through user provisioning and rate limits, and each agent action is tied to an authenticated user for full traceability.
 
+> **FEATURE AVAILABILITY**
+> 
+> The [MCP server packs](/en/mcp/prebuilt-mcps/mcp-server-packs) included with your plan determine which prebuilt MCP servers are available in your workspace. Refer to your plan and contract to learn more.
+
 ## Use a prebuilt MCP server
 
 Prebuilt MCP servers must be added in Workato and in your MCP client, such as Cursor, ChatGPT, or Claude.
