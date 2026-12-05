@@ -5,7 +5,7 @@ description: >-
   active incidents, recent work, and shortcuts for creating assets.
 ---
 
-# Homepage
+# AIRO homepage
 
 The homepage is your primary launchpad into AIRO's chat-first experience and serves as the default landing page when AIRO is [enabled in your workspace](/en/airo#enable).
 
@@ -55,7 +55,7 @@ Here are some example queries to help you get started:
 
 ## Active incidents
 
-The **Active incidents** section is where Acumen surfaces issues across your workspace that need attention right now. Rather than waiting for a business user to report that something is wrong, [Acumen continuously monitors your recipes](/en/airo#monitor-operations-with-acumen) and groups related signals into **incidents** — each one summarizing what's affected, when it started, and the likely root cause — so your team can act before issues escalate into tickets.
+The **Active incidents** section is where Acumen surfaces issues across your workspace that need attention. [Acumen continuously monitors your recipes](/en/airo/acumen#proactive-monitoring-and-alerts) and groups related signals into **incidents** rather than waiting for a business user to report an issue. Each incident summarizes the affected asset or process, when it started, and the likely root cause. This enables your team to act before issues escalate into tickets.
 
 This section only appears in production environments when issues are detected. Incidents are grouped by recipe and ranked by business impact.
 

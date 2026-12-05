@@ -1,8 +1,8 @@
 ---
 url: 'https://docs.workato.com/en/on-prem/agents/shutdown.md'
 description: >-
-  Stop a Workato on-prem agent safely using the shutdown script or SIGTERM, and
-  disable it in Workato to reroute actions before restarting.
+  Stop a Workato on-prem agent safely using the shutdown script, SIGTERM, or
+  docker stop, and disable it in Workato to reroute actions before restarting.
 ---
 
 # Stop an on-prem agent
@@ -13,6 +13,7 @@ An on-prem agent process is typically stopped through a `SIGTERM`. Use one of th
 
 - Use the `./bin/shutdown.sh` shutdown script that comes with the on-prem agent.
 - Run the `kill -s TERM` command on the running agent.
+- Run `docker stop [CONTAINER_NAME]` on an agent running in Docker.
 
 The agent performs a graceful shutdown automatically. This ensures the agent terminates safely, preventing disruption to pending requests and avoiding job failures or data loss. The default shutdown timeout is 30 seconds.
 
@@ -39,9 +40,9 @@ Complete the following steps to disable an agent in Workato:
    ![Disable agent](/assets/disable-agent.XkiFyUDi.png)_Disable an agent in Workato._
    
 
-## Stop an agent on Linux, Mac, or Docker
+## Stop an agent on Linux or Mac
 
-Run the shutdown script using the following command to initiate a graceful shutdown on Linux, Mac, or Docker:
+Use the following command to initiate a graceful shutdown on Linux or Mac:
 
 ```shell
 ./shutdown.sh
@@ -80,6 +81,10 @@ The following examples show how to run the shutdown script with optional argumen
 ./shutdown.sh --kill-signal=TERM
 ./shutdown.sh --help
 ```
+
+## Stop an agent on Docker
+
+Run `docker stop [CONTAINER_NAME]` to stop an agent running in Docker. Replace `[CONTAINER_NAME]` with your container's name or ID. The agent process runs as the container's PID 1, so `SIGTERM` reaches it directly and triggers the graceful shutdown. By default, Docker only waits 10 seconds before forcing the container to stop with `SIGKILL`. Set `--stop-timeout 30` on `docker run` when you start the container, or pass `-t 30` to this command, to give the agent its full shutdown window. You don't need to exec into the container to run `./shutdown.sh`.
 
 ## Stop an agent on Windows
 

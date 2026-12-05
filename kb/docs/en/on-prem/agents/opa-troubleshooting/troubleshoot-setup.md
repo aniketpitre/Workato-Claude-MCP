@@ -12,7 +12,7 @@ This guide covers common issues that occur when you install or initialize the on
 
 ## Configuration file issues
 
-The `config.yml` file in `<INSTALL_HOME>/conf/config.yml` controls how the agent authenticates and connects to Workato. Errors in this file prevent the agent from starting at first activation or after a later edit.
+The `config.yml` file in `[INSTALL_HOME]/conf/config.yml` controls how the agent authenticates and connects to Workato. Errors in this file prevent the agent from starting at first activation or after a later edit.
 
 ### Incorrect connection details in `config.yml`
 
@@ -183,4 +183,11 @@ Use **Local Service** as the default account for the OPA service. This account p
 Workato recommends the following practices when installing OPA on Linux:
 
 - Configure OPA as a service to enable automatic restarts after server reboots.
-- Run set up commands as the `workato` system user to avoid permission errors during activation. Refer to the [Linux permissions](#linux-permissions) section for more information.
+- Run setup commands as the `workato` system user to avoid permission errors during activation. Refer to the [Linux permissions](#linux-permissions) section for more information.
+
+### Docker installation
+
+Workato recommends the following practices when running OPA as a Docker container:
+
+- Set `--name` on `docker run` so you can reference the container in later `docker stop`, `docker rm`, and upgrade commands. Refer to [Run an agent using Docker](/en/on-prem/agents/run#run-an-agent-using-docker) for more information.
+- Mount the `conf` directory to a path on the host instead of an anonymous volume, so the certificate and key persist when you recreate the container. Refer to [Deploy an on-prem agent using a Docker image](/en/on-prem/groups/add-agent/docker) for more information.

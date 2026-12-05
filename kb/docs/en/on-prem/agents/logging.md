@@ -41,7 +41,7 @@ logging:
   sql: trace
 ```
 
-OPA uses the `cloud` property to send the logs to Workato cloud, to the Workato support team can efficiently access these logs when you require assistance in solving technical issues. This option is enabled by default in the config file. If you don't want to send your agent logs and performance data to Workato, set this value to `false`.
+OPA sends agent logs and performance data to Workato by default. Set `cloud` to `false` in the OPA configuration file to disable this.
 
 > **TROUBLESHOOT COMMON LOG ERRORS**
 > 
@@ -86,7 +86,7 @@ Complete the following steps to enable TLS handshake logs:
    7. Restart the agent for the change to take effect. Refer to [Run an on-prem agent](/en/on-prem/agents/run) for more information.
       
    
-   **Linux, Mac, and Docker**
+   **Linux and Mac**
    
    1. Go to the `bin` folder inside your OPA installation.
       
@@ -102,6 +102,18 @@ Complete the following steps to enable TLS handshake logs:
       
    4. Restart the agent for the change to take effect. Refer to [Run an on-prem agent](/en/on-prem/agents/run) for more information.
       
+   
+   **Docker**
+   
+   To enable TLS handshake logging, run the `docker run` command with the `-Djavax.net.debug=ssl:handshake` parameter in the `JAVA_OPTIONS` environment variable. For example:
+   
+   ```shell
+   docker run -d --name [CONTAINER_NAME] -v /[YOUR_DIRECTORY]/conf:/var/lib/workato-agent/conf -e JAVA_OPTIONS="-Djavax.net.debug=ssl:handshake" daa34553.workato.com/semi-public/amd64/workato-agent:[VERSION]
+   ```
+   
+   Replace `[CONTAINER_NAME]` with a name for the container, `[YOUR_DIRECTORY]` with the directory name, and `[VERSION]` with the agent version.
+   
+   Environment variables and arguments take effect when a container starts, so recreate the container with the updated command instead of restarting the existing one. The container's local `docker logs` history doesn't carry over when you recreate it, though logs already sent to Workato through the [`cloud` logging property](/en/on-prem/agents/logging#logging-opa-activity) remain available there.
    
 2. Open your OPA log file to confirm TLS handshake information is included. The following example shows a failed connection with TLS details visible:
    

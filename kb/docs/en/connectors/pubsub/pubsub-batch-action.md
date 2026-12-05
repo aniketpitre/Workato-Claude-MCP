@@ -5,7 +5,7 @@ description: >-
   publish up to 100 messages at a time to a topic other recipes can consume.
 ---
 
-# Workato Event Streams - Batch publish message action
+# Workato Event Streams - Publish messages (batch) action
 
 The batch publish action enables you to publish a batch of messages to a specific topic in Workato. Other recipes can then pick up all messages published to that topic, using Event streams triggers.
 

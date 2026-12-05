@@ -5,7 +5,7 @@ description: >-
   new messages from a topic at a specified time interval.
 ---
 
-# Workato Event Streams - New batch of messages trigger
+# Workato Event Streams - New batch of messages (batch) trigger
 
 The new message batch trigger enables you to poll batches of new messages from a specific topic in Workato. The trigger picks up all messages published to that topic in a single batch, at the specified time interval. See [Batch triggers](/en/features/batch-processing#batch-triggers) for more information.
 

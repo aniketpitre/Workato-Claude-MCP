@@ -14,6 +14,10 @@ Workato's On-prem command-line scripts connector allows you to run allowlisted c
 > 
 > Use the [Command line scripts](/en/user-accounts-and-teams/role-based-access/new-model/privileges-reference#on-premise) privilege to manage who can create, edit, and delete connections for this connector. Limit this privilege to prevent unauthorized script execution.
 
+## Docker limitations
+
+The on-prem agent's Docker image omits an SSH client to avoid adding CVEs (Common Vulnerabilities and Exposures) that security scanners would flag. Build your own image from Workato's base image and install an SSH client if you need to run `ssh` commands through this connector.
+
 ## How to connect to On-prem command-line scripts
 
 Complete the following steps to connect to the On-prem command-line scripts connector:

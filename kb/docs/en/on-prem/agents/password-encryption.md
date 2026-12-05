@@ -17,8 +17,11 @@ You will have to be in your on-prem agent's installed folder to use the encrypto
    
 2. Run the encryptor tool in your command line.
    
-   - For Windows: `<INSTALL_HOME>\bin\encryptor.cmd`
-   - For Linux and Mac: `<INSTALL_HOME>/bin/encryptor.sh`
+   - For Windows: `[INSTALL_HOME]\bin\encryptor.cmd`
+   - For Linux and Mac: `[INSTALL_HOME]/bin/encryptor.sh`
+   
+   Replace `[INSTALL_HOME]` with the directory where the agent is installed.
+   
 3. When prompted, enter your secret value twice.
    
 4. The script will print an encrypted text. Example:

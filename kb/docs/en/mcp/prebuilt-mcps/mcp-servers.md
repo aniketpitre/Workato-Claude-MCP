@@ -21,7 +21,7 @@ Prebuilt MCP servers are organized into the following categories:
 
 > **FEATURE AVAILABILITY**
 > 
-> The [MCP server packs](/en/mcp/prebuilt-mcps/mcp-server-packs) included with your plan determine which prebuilt MCP servers are available in your workspace. Refer to your plan and contract to learn more.
+> The [MCP server packs](/en/mcp/prebuilt-mcps/mcp-server-packs) included with your plan determine which prebuilt MCP servers are available in your workspace. Packs are also available as separate [add-ons](/en/pricing/overview#add-ons) for plans with access to MCP. Refer to your plan and contract to learn more.
 
 ## Process MCP servers
 

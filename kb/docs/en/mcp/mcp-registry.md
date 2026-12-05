@@ -9,7 +9,8 @@ description: >-
 
 The MCP Registry is the central catalog of MCP servers available in your Workato organization. It provides a unified view of:
 
-- MCP servers your teams compose from scratch or add through Workato [prebuilt MCP servers](/en/mcp/prebuilt-mcps)
+- MCP servers your teams [create from scratch](/en/mcp/mcp-servers#create-an-mcp-server)
+- MCP servers added through Workato [prebuilt MCP servers](/en/mcp/prebuilt-mcps)
 - Third-party MCP servers added through [MCP proxy](/en/mcp/mcp-servers#create-a-proxy-mcp-server)
 
 ## Discovery and adoption

@@ -1,6 +1,6 @@
 # Model Gateway
 
-11 pages. Paths are relative to the repository root.
+12 pages. Paths are relative to the repository root.
 
 
 ## Model Gateway
@@ -15,7 +15,8 @@
 
 - **Model Gateway access keys** - `kb/docs/en/ai-gateway/access-keys.md` - Create, edit, refresh, and delete the access keys applications use to authenticate with Model Gateway.
 - **Connect Fireworks AI to Model Gateway** - `kb/docs/en/ai-gateway/fireworks.md` - Use your own Fireworks AI API key with Model Gateway to route requests to open-weight models hosted on Fireworks AI.
+- **Intent-based routing** - `kb/docs/en/ai-gateway/intent-routing.md` - Route Model Gateway requests to a provider and model based on the intent of each prompt.
 - **Model Gateway policies** - `kb/docs/en/ai-gateway/policies.md` - Create Model Gateway policies that apply rate limits, token limits, and IP access restrictions to routes and access keys.
 - **Model Gateway providers** - `kb/docs/en/ai-gateway/providers.md` - Add, edit, and delete the LLM provider connections Model Gateway uses to authenticate with Anthropic, OpenAI, OpenAI Compatible, Azure OpenAI, AWS Bedrock, AWS Bedrock Mantle, Fireworks, and Gemini.
-- **Route builder** - `kb/docs/en/ai-gateway/route-builder.md` - Use the route builder to define rules that route LLM requests to a specific provider and model based on tags, keys, parameters, or complexity.
+- **Route builder** - `kb/docs/en/ai-gateway/route-builder.md` - Use the route builder to define rules that route LLM requests to a specific provider and model based on tags, keys, parameters, complexity, or intent.
 - **Model Gateway routes** - `kb/docs/en/ai-gateway/routes.md` - Create, edit, and delete the Model Gateway routes that determine which provider and model serves each request.

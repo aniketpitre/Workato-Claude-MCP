@@ -8,16 +8,16 @@ description: >-
 
 # Build custom connectors with AIRO
 
-You can build custom connectors with AIRO either in Workato or through an MCP client such as Claude Code, Claude Desktop, or Cursor. Describe the API and the connector behavior you need, and AIRO writes and validates the Connector SDK code for the connection, actions, triggers, and schemas for you to review and confirm.
+You can build custom connectors with AIRO by describing the API and the connector behavior you need. AIRO writes and validates the Connector SDK code for the connection, actions, triggers, and schemas for you to review and confirm.
 
 Refer to the [Connector SDK](/en/developing-connectors/sdk) documentation for the underlying SDK concepts and syntax.
 
 > **FEATURE AVAILABILITY**
 > 
-> - Building custom connectors with [AIRO Connect](/en/airo/mcp) is available in all workspaces with AIRO enabled, subject to the [prerequisites](#prerequisites).
->   
-> - Building custom connectors with AIRO in Workato is available to select customers. Contact your Customer Success Representative to enable it in your workspace.
->   
+> Availability differs depending on the surface you use:
+> 
+> - **AIRO Connect**: Available in any workspace with AIRO enabled and prerequisites satisfied.
+> - **AIRO in Workato**: Available to select customers only. Contact your Customer Success Representative for more information.
 
 ## Prerequisites
 

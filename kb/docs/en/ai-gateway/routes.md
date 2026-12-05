@@ -81,7 +81,7 @@ A rule-based route sends requests to a provider and model based on rules that ma
 
 ### Intelligent route
 
-An intelligent route sends requests to a provider and model based on the complexity of the request. Requests that match no rule use the default provider and model.
+An intelligent route sends requests to a provider and model based on the complexity or the intent of the request. Requests that match no rule use the default provider and model.
 
 1. Go to **Model Gateway > Routes** and click **\+ Create route**.
    
@@ -91,19 +91,28 @@ An intelligent route sends requests to a provider and model based on the complex
    
 3. Enter a name in the **Route name** field. Model Gateway generates the **Route ID** from the route name. Use the route ID as the identifier in your LLM prompt calls.
    
-4. Use the **Location** drop-down menu to select the project or folder where you plan to store this route.
+4. Use the **Routing criteria** drop-down menu to select how Model Gateway evaluates requests:
    
-5. Use the **Default provider** drop-down menu to select an active LLM provider to use by default for this route. Connect a provider first if none are available.
+   - **Complexity**: Route requests based on how complex they are.
+   - **Intent**: Route requests based on the intent of the prompt. Refer to [Intent-based routing](/en/ai-gateway/intent-routing).
    
-6. Select the model to use by default for this route in the **Default model** field. Choose a suggested model from the list, or enter one manually.
+   A route uses one criterion, so you can't combine complexity rules and intent rules in the same route.
    
-7. Optional. Use the **Policy** drop-down menu to select a policy to govern the use of this route.
+   ![Select how to route requests](/assets/create-route-intelligent-route-requests-by.DSOraUep.png)_Select how to route requests_
    
-8. Optional. Expand **Limits** and enter the maximum time allowed for a single attempt before it fails in the **Attempt timeout (in seconds)** field. This value must be less than or equal to the request timeout.
+5. Use the **Location** drop-down menu to select the project or folder where you plan to store this route.
    
-9. Click **Create**.
+6. Use the **Default provider** drop-down menu to select an active LLM provider to use by default for this route. Connect a provider first if none are available.
    
-10. Define the rules that override the default provider and model. Refer to [Route builder](/en/ai-gateway/route-builder).
+7. Select the model to use by default for this route in the **Default model** field. Choose a suggested model from the list, or enter one manually.
+   
+8. Optional. Use the **Policy** drop-down menu to select a policy to govern the use of this route.
+   
+9. Optional. Expand **Limits** and enter the maximum time allowed for a single attempt before it fails in the **Attempt timeout (in seconds)** field. This value must be less than or equal to the request timeout.
+   
+10. Click **Create**.
+    
+11. Define the rules that override the default provider and model. Refer to [Route builder](/en/ai-gateway/route-builder) for complexity rules, or [Intent-based routing](/en/ai-gateway/intent-routing) to define intents and intent rules.
     
 
 ## Route details
@@ -132,12 +141,12 @@ Complete the following steps to edit a route:
    
 3. Click a step on the canvas to configure it:
    
-   - Click the **New LLM Call** step to change the **Policy** that applies to all requests. Click **Create a new one** if you need a policy that doesn't exist yet.
+   - Click the **New LLM Call** step to change the **Policy** that applies to all requests. Click **Create a policy** if you need a policy that doesn't exist yet.
    - Click a **Route to** step to change its **Provider** and **Model**.
 4. Click **Save**, then click **Exit** to leave the route builder.
    
 
-Refer to [Route builder](/en/ai-gateway/route-builder) to add rules to a rule-based or intelligent route.
+Refer to [Route builder](/en/ai-gateway/route-builder) to add rules to a rule-based or intelligent route, or [Intent-based routing](/en/ai-gateway/intent-routing) to define intents for an intelligent route that routes by intent.
 
 ## Delete a route
 

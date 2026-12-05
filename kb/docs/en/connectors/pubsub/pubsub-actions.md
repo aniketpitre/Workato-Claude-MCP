@@ -5,7 +5,7 @@ description: >-
   publish one message at a time to a topic that other recipes can consume.
 ---
 
-# Using the publish message action
+# Workato Event Streams - Publish message action
 
 The publish action enables you to publish messages to a specific topic in Workato. Other recipes can then pick up all messages published to that topic, using Event streams triggers.
 

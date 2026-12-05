@@ -271,12 +271,15 @@ Complete the following steps to configure OPA for Azure Private Link:
    
    **Docker**
    
-   Add the SG3 and SG4 Private Link DNS addresses provided by Workato as gateway parameters in the Docker container. For example:
+   Run the `docker run` command with the `--gateway` flag to configure the SG3 and SG4 Private Link DNS addresses provided by Workato. For example:
    
+   ```shell
+   docker run -d --name [CONTAINER_NAME] -v /[YOUR_DIRECTORY]/conf:/var/lib/workato-agent/conf daa34553.workato.com/semi-public/amd64/workato-agent:[VERSION] --gateway="sg3.workatopc.com|sg4.workatopc.com"
    ```
-   args:
-   - "--gateway=sg3.workatopc.com|sg4.workatopc.com"
-   ```
+   
+   Replace `[CONTAINER_NAME]` with a name for the container, `[YOUR_DIRECTORY]` with the directory name, and `[VERSION]` with the agent version.
+   
+   Environment variables and arguments take effect when a container starts, so recreate the container with the updated command instead of restarting the existing one. The container's local `docker logs` history doesn't carry over when you recreate it, though logs already sent to Workato through the [`cloud` logging property](/en/on-prem/agents/logging#logging-opa-activity) remain available there.
    
 4. Activate the on-prem agent. The agent automatically connects to the SG3 and SG4 private link gateways. Refer to the [Run an on-prem agent](/en/on-prem/agents/run) guide for information about how to activate OPA for your operating system.
    

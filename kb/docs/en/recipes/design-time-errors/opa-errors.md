@@ -110,7 +110,7 @@ This guide covers common issues that occur when you install or initialize the on
 
 ## Configuration file issues
 
-The `config.yml` file in `<INSTALL_HOME>/conf/config.yml` controls how the agent authenticates and connects to Workato. Errors in this file prevent the agent from starting at first activation or after a later edit.
+The `config.yml` file in `[INSTALL_HOME]/conf/config.yml` controls how the agent authenticates and connects to Workato. Errors in this file prevent the agent from starting at first activation or after a later edit.
 
 ### Incorrect connection details in `config.yml`
 
@@ -281,7 +281,14 @@ Use **Local Service** as the default account for the OPA service. This account p
 Workato recommends the following practices when installing OPA on Linux:
 
 - Configure OPA as a service to enable automatic restarts after server reboots.
-- Run set up commands as the `workato` system user to avoid permission errors during activation. Refer to the [Linux permissions](#linux-permissions) section for more information.
+- Run setup commands as the `workato` system user to avoid permission errors during activation. Refer to the [Linux permissions](#linux-permissions) section for more information.
+
+### Docker installation
+
+Workato recommends the following practices when running OPA as a Docker container:
+
+- Set `--name` on `docker run` so you can reference the container in later `docker stop`, `docker rm`, and upgrade commands. Refer to [Run an agent using Docker](/en/on-prem/agents/run#run-an-agent-using-docker) for more information.
+- Mount the `conf` directory to a path on the host instead of an anonymous volume, so the certificate and key persist when you recreate the container. Refer to [Deploy an on-prem agent using a Docker image](/en/on-prem/groups/add-agent/docker) for more information.
 
 ---
 
@@ -368,15 +375,27 @@ This error indicates that OPA doesn't have enough memory to process large jobs o
 7. Restart the agent for the change to take effect. Refer to [Run an on-prem agent](/en/on-prem/agents/run) for more information.
    
 
-**Linux, Mac, and Docker**
+**Linux and Mac**
 
-Open `run.sh` and add the `-Xmx` flag to the `JAVA_OPTIONS` variable to adjust heap memory on Linux, Mac, or Docker. For example, the following line allocates 10 GB:
+Open `run.sh` and add the `-Xmx` flag to the `JAVA_OPTIONS` variable to adjust heap memory on Linux or Mac. For example, the following line allocates 10 GB:
 
 ```bash
 JAVA_OPTIONS="${JAVA_OPTIONS:-} -Xmx10G"
 ```
 
 Restart the agent for the change to take effect. Refer to [Run an on-prem agent](/en/on-prem/agents/run) for more information.
+
+**Docker**
+
+Run the `docker run` command with the `-Xmx` flag in the `JAVA_OPTIONS` environment variable to adjust heap memory. For example, the following command allocates 10 GB:
+
+```shell
+docker run -d --name [CONTAINER_NAME] -v /[YOUR_DIRECTORY]/conf:/var/lib/workato-agent/conf -e JAVA_OPTIONS="-Xmx10G" daa34553.workato.com/semi-public/amd64/workato-agent:[VERSION]
+```
+
+Replace `[CONTAINER_NAME]` with a name for the container, `[YOUR_DIRECTORY]` with the directory name, and `[VERSION]` with the agent version.
+
+Environment variables and arguments take effect when a container starts, so recreate the container with the updated command instead of restarting the existing one. The container's local `docker logs` history doesn't carry over when you recreate it, though logs already sent to Workato through the [`cloud` logging property](/en/on-prem/agents/logging#logging-opa-activity) remain available there.
 
 ## Resolve gateway names on servers with OPA installed
 
@@ -688,7 +707,7 @@ Complete the following steps to enable TLS handshake logs:
    7. Restart the agent for the change to take effect. Refer to [Run an on-prem agent](/en/on-prem/agents/run) for more information.
       
    
-   **Linux, Mac, and Docker**
+   **Linux and Mac**
    
    1. Go to the `bin` folder inside your OPA installation.
       
@@ -704,6 +723,18 @@ Complete the following steps to enable TLS handshake logs:
       
    4. Restart the agent for the change to take effect. Refer to [Run an on-prem agent](/en/on-prem/agents/run) for more information.
       
+   
+   **Docker**
+   
+   To enable TLS handshake logging, run the `docker run` command with the `-Djavax.net.debug=ssl:handshake` parameter in the `JAVA_OPTIONS` environment variable. For example:
+   
+   ```shell
+   docker run -d --name [CONTAINER_NAME] -v /[YOUR_DIRECTORY]/conf:/var/lib/workato-agent/conf -e JAVA_OPTIONS="-Djavax.net.debug=ssl:handshake" daa34553.workato.com/semi-public/amd64/workato-agent:[VERSION]
+   ```
+   
+   Replace `[CONTAINER_NAME]` with a name for the container, `[YOUR_DIRECTORY]` with the directory name, and `[VERSION]` with the agent version.
+   
+   Environment variables and arguments take effect when a container starts, so recreate the container with the updated command instead of restarting the existing one. The container's local `docker logs` history doesn't carry over when you recreate it, though logs already sent to Workato through the [`cloud` logging property](/en/on-prem/agents/logging#logging-opa-activity) remain available there.
    
 2. Open your OPA log file to confirm TLS handshake information is included. The following example shows a failed connection with TLS details visible:
    

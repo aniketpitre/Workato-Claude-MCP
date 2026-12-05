@@ -23,7 +23,7 @@ When not to use this:
 
 ### Prerequisites
 
-OPA versions lower than [23.0](/en/on-prem/agents/versions#v23-0) require you to install the [Java 17 SDK](https://adoptium.net) manually. Refer to the [On-prem agent version notes](/en/on-prem/agents/versions#v23-0) for more information.
+OPA versions lower than [23.0](/en/on-prem/agents/versions#v23-0) require you to install the [Java 17 SDK](https://adoptium.net) manually on Linux, Mac, and Windows. Refer to the [On-prem agent version notes](/en/on-prem/agents/versions#v23-0) for more information. The Docker image bundles its own JDK, so this step doesn't apply to Docker installs.
 
 ### Example
 

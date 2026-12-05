@@ -9,11 +9,9 @@ Use [AIRO Connect](/en/airo/mcp) to create data tables and define their schemas.
 
 Refer to [Create a new table](/en/data-tables/user-interface/create) for the manual workflow in Workato.
 
-> **AIRO DATA TABLE SUPPORT**
+> **FEATURE AVAILABILITY**
 > 
-> AIRO can create data tables and change data table schemas only through an MCP client connected to [AIRO Connect](/en/airo/mcp). Chatting with AIRO directly in Workato doesn't provide this functionality.
-> 
-> AIRO Connect can query records but can't create, update, or delete them. Refer to [Add or update records](#add-or-update-records) for record-management options.
+> AIRO can build data tables through AIRO Connect only.
 
 ## Prerequisites
 
@@ -91,7 +89,7 @@ Contracts created before you added the `auto renew` column have a blank value th
 
 ### AIRO in Workato can't create data tables or change schemas
 
-AIRO can create data tables and change schemas only through an MCP client connected to AIRO Connect. Connect an MCP client, such as Claude Code, Claude Desktop, or Cursor, to continue.
+Connect an MCP client, such as Claude Code, Claude Desktop, or Cursor, to continue.
 
 ### AIRO can't find the table or field to relate to
 

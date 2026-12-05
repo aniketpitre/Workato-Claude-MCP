@@ -46,9 +46,9 @@ bin\run.cmd --mgmt-listen=http://[HOST]:[PORT]/
 
 Replace `[HOST]` and `[PORT]` with a host and port available in your network.
 
-**Linux, Mac, and Docker**
+**Linux and Mac**
 
-Use the following command to start a Linux, Mac, or Docker agent with monitoring enabled:
+Use the following command to start a Linux or Mac agent with monitoring enabled:
 
 ```sh
 ./bin/run.sh --mgmt-listen=http://[HOST]:[PORT]/
@@ -56,9 +56,23 @@ Use the following command to start a Linux, Mac, or Docker agent with monitoring
 
 Replace `[HOST]` and `[PORT]` with a host and port available in your network.
 
+**Docker**
+
+Use the following command to start a Docker agent with monitoring enabled. Bind `--mgmt-listen` to `0.0.0.0` and publish the port with `-p`, so the endpoint is reachable from outside the container:
+
+```shell
+docker run -d --name [CONTAINER_NAME] -v /[YOUR_DIRECTORY]/conf:/var/lib/workato-agent/conf -p [PORT]:[PORT] daa34553.workato.com/semi-public/amd64/workato-agent:[VERSION] --mgmt-listen=http://0.0.0.0:[PORT]/
+```
+
+Replace `[CONTAINER_NAME]` with a name for the container, `[YOUR_DIRECTORY]` with the directory name, `[VERSION]` with the agent version, and `[PORT]` with a port available in your network.
+
+Environment variables and arguments take effect when a container starts, so recreate the container with the updated command instead of restarting the existing one. The container's local `docker logs` history doesn't carry over when you recreate it, though logs already sent to Workato through the [`cloud` logging property](/en/on-prem/agents/logging#logging-opa-activity) remain available there.
+
 > **NETWORK ACCESS**
 > 
 > Use `127.0.0.1` as the host address to restrict access to the local machine, or use a specific network interface address to allow access from other hosts. Note that Prometheus endpoints are unauthenticated by default.
+> 
+> For Docker, bind `--mgmt-listen` to `0.0.0.0` regardless of how you plan to restrict access. Binding to `127.0.0.1` limits access to the container, so the host can’t reach the service through the published port. Publish the port to the host's loopback interface instead to restrict access to the local machine: `-p 127.0.0.1:[PORT]:[PORT]`.
 
 The agent logs the following when the management server is ready to accept requests:
 
@@ -80,13 +94,23 @@ Complete the following steps using an OPA version between 2.14.0 and 30.0 to acc
    
    Replace `[HOST]` and `[PORT]` with a host and port available in your network.
    
-   **Linux, Mac, and Docker**
+   **Linux and Mac**
    
    ```sh
    ./bin/run.sh --monitoring=true --mgmt-listen=[HOST]:[PORT]
    ```
    
    Replace `[HOST]` and `[PORT]` with a host and port available in your network.
+   
+   **Docker**
+   
+   ```shell
+   docker run -d --name [CONTAINER_NAME] -v /[YOUR_DIRECTORY]/conf:/var/lib/workato-agent/conf -p [PORT]:[PORT] daa34553.workato.com/semi-public/amd64/workato-agent:[VERSION] --monitoring=true --mgmt-listen=0.0.0.0:[PORT]
+   ```
+   
+   Replace `[CONTAINER_NAME]` with a name for the container, `[YOUR_DIRECTORY]` with the directory name, `[VERSION]` with the agent version, and `[PORT]` with a port available in your network.
+   
+   Environment variables and arguments take effect when a container starts, so recreate the container with the updated command instead of restarting the existing one. The container's local `docker logs` history doesn't carry over when you recreate it, though logs already sent to Workato through the [`cloud` logging property](/en/on-prem/agents/logging#logging-opa-activity) remain available there.
    
 2. Go to `http://[HOST]:[PORT]/monitoring`. Replace `[HOST]` and `[PORT]` with the values defined in the previous step.
    

@@ -85,7 +85,7 @@ Complete the following steps to configure the JDBC connector with Snowflake key 
    7. Restart the agent for the change to take effect. Refer to [Run an on-prem agent](/en/on-prem/agents/run) for more information.
       
    
-   **Linux, Mac, and Docker**
+   **Linux and Mac**
    
    1. Open a terminal and set the working directory to your on-prem agent folder.
       
@@ -97,6 +97,18 @@ Complete the following steps to configure the JDBC connector with Snowflake key 
       
    3. Restart the agent for the change to take effect. Refer to [Run an on-prem agent](/en/on-prem/agents/run) for more information.
       
+   
+   **Docker**
+   
+   Run the `docker run` command with the following Java options in the `JAVA_OPTIONS` environment variable:
+   
+   ```shell
+   docker run -d --name [CONTAINER_NAME] -v /[YOUR_DIRECTORY]/conf:/var/lib/workato-agent/conf -e JAVA_OPTIONS="-Dnet.snowflake.jdbc.enableBouncyCastle=TRUE --add-opens=java.base/java.nio=ALL-UNNAMED" daa34553.workato.com/semi-public/amd64/workato-agent:[VERSION]
+   ```
+   
+   Replace `[CONTAINER_NAME]` with a name for the container, `[YOUR_DIRECTORY]` with the directory name, and `[VERSION]` with the agent version.
+   
+   Environment variables and arguments take effect when a container starts, so recreate the container with the updated command instead of restarting the existing one. The container's local `docker logs` history doesn't carry over when you recreate it, though logs already sent to Workato through the [`cloud` logging property](/en/on-prem/agents/logging#logging-opa-activity) remain available there.
    
 4. Go to Workato and select the recipe where you plan to connect to Snowflake through JDBC.
    

@@ -37,13 +37,17 @@ Beginning with version 2.18.0, the [Windows Service user account](/en/on-prem/gr
 
 View answer
 
-You can find the [activation code](/en/on-prem/agents/run) in the agent creation wizard in Workato. Copy the code and paste it into the Windows installer during installation.
+You can find the [activation code](/en/on-prem/agents/run) in the agent creation wizard in Workato.
 
 ## Is there an alternative way to activate the agent if I don't have the activation code during installation?
 
 View answer
 
-Yes, you can [activate your agent](/en/on-prem/agents/run) later by running the `activation.cmd` script from the `bin` folder in your agent installation directory.
+Yes, you can [activate your agent](/en/on-prem/agents/run) later. Refer to the following guides for more information:
+
+- [Windows](/en/on-prem/groups/add-agent/windows): Run the `activate.cmd` script from the `bin` folder in your agent installation directory.
+- [Linux DEB](/en/on-prem/groups/add-agent/linux-deb), [Linux RPM](/en/on-prem/groups/add-agent/linux-rpm), and [Mac](/en/on-prem/groups/add-agent/macos): Run the `activate.sh` script from the `bin` folder in your agent installation directory.
+- [Docker](/en/on-prem/groups/add-agent/docker): Activate the container by passing the activation code as an environment variable on `docker run`.
 
 ## On-prem agent connectivity
 
@@ -57,6 +61,6 @@ Traffic to Workato must be allowed from your server to use OPA. Refer to [securi
 
 View answer
 
-After the agent becomes active, you can click **Test agent** to verify that the connection is successful. This confirms that your agent is working as expected.
+After the agent becomes active, you can click **Test agent** to verify that the connection is successful. This confirms that your agent works as expected.
 
 ---

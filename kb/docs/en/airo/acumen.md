@@ -11,9 +11,9 @@ Acumen helps you operate your Workato workspace in production. It continuously m
 
 Acumen combines three types of context to identify what's happening and what's at risk:
 
-- **Runtime activity**: job volumes, latencies, error patterns, connection health, and the typical baseline for each automation.
-- **Automation relationships**: dependencies between recipes, connections, APIs, MCP servers, genies, skills, and other automation assets.
-- **Business context**: the processes your automations support, the people who own them, and the KPIs they contribute to.
+- **Runtime activity**: Job volumes, latencies, error patterns, connection health, and the typical baseline for each automation.
+- **Automation relationships**: Dependencies between recipes, connections, APIs, MCP servers, genies, skills, and other automation assets.
+- **Business context**: The processes your automations support, the people who own them, and the KPIs they contribute to.
 
 This context lets Acumen show which business outcome is at risk when something fails, which downstream automations are affected, and who owns the relevant automation.
 

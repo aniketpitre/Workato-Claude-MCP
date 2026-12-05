@@ -34,7 +34,7 @@ You must have the following prerequisites to set up a SOAP connection in Workato
 
 ### Install the Java Development Kit (JDK)
 
-OPA versions lower than 23.0 require version 17 or higher of the [Java Development Kit (JDK)](https://adoptium.net).
+OPA versions lower than 23.0 require version 17 or higher of the [Java Development Kit (JDK)](https://adoptium.net) on Linux, Mac, and Windows installs. The Docker image bundles its own JDK, so this doesn't apply to Docker installs regardless of OPA version.
 
 Refer to [JDK distributions](https://whichjdk.com/#distributions) to install the JDK, or complete the following steps to validate an existing JDK installation:
 

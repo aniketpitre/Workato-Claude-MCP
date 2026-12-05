@@ -2,7 +2,7 @@
 url: 'https://docs.workato.com/en/ai-gateway/route-builder.md'
 description: >-
   Use the route builder to define rules that route LLM requests to a specific
-  provider and model based on tags, keys, parameters, or complexity.
+  provider and model based on tags, keys, parameters, complexity, or intent.
 ---
 
 # Route builder
@@ -19,7 +19,7 @@ Select a route type when you create a route. Model Gateway offers the following 
 | --- | --- | --- |
 | **Direct** | Routes requests directly to a selected model. | No |
 | **Rule-based** | Routes requests based on the tags, keys, and parameters attached to the request. | Yes |
-| **Intelligent** | Routes requests by complexity. | Yes |
+| **Intelligent** | Routes requests by complexity or intent. | Yes |
 
 A **Direct** route uses a single **Provider** and **Model** for every request. **Rule-based** and **Intelligent** routes use a **Default provider** and **Default model** instead, which serve any request that no rule matches.
 
@@ -34,7 +34,7 @@ The route builder canvas displays the path a request takes through the route:
 - **Default target**: The final step on a rule-based or intelligent route, which routes any request that matches no rule to the route's default provider and model. This step is labeled **Route to** until you add a rule, and **Else route to** after that.
 - **End**: The end of the route.
 
-Use the zoom control to change the canvas scale, and click the code icon to switch between the canvas and the YAML view.
+Use the zoom control to change the canvas scale, and click the code icon to switch between the canvas and the JSON view.
 
 Click **Edit** on the route's details page to open the route builder, then click a step on the canvas to configure it. Click the **New LLM Call** step to change the policy, or a **Route to** step to change its provider and model. Refer to [Edit a route](/en/ai-gateway/routes#edit-a-route).
 
@@ -46,7 +46,7 @@ Complete the following steps to add a rule:
 
 1. Open the route you plan to edit, then click **Edit** to open the route builder.
    
-2. Click the add icon (**+**) on the connector where you plan to insert the rule, then click **Add rule**.
+2. Hover between the steps on the canvas where you plan to insert the rule, click the add icon (**+**), then click **Rule**.
    
    ![Add rule](/assets/add-new-rule.Bo-uDNzE.png)_Add rule_
    
@@ -74,15 +74,27 @@ The **Type** drop-down menu offers the following condition types:
 | **Tag** | Rule-based | A tag assigned to the access key that sent the request. |
 | **Key** | Rule-based | The access key that sent the request. |
 | **Parameter** | Rule-based | A parameter name and value configured on the access key. |
-| **Complexity** | Intelligent | The complexity of the request. Available values are `Simple`, `Medium`, `Complex`, and `Reasoning`. |
+| **Complexity** | Intelligent, routed by complexity | The complexity of the request. Available values are `Simple`, `Medium`, `Complex`, and `Reasoning`. |
+| **Intent** | Intelligent, routed by intent | The intent the classifier assigns to the prompt. Available values are the intents you define on the route. Refer to [Intent-based routing](/en/ai-gateway/intent-routing). |
 
 Select **Parameter** to display an additional **Parameter** field, where you select the parameter name the rule matches. Assign tags and parameters to an access key when you create or edit the key.
 
 ### Combine conditions
 
-A rule can require more than one condition. Click the add icon at the bottom of the **Conditions** section to add a condition to the rule. All conditions must hold for the rule to match.
+A rule can require more than one condition. Click the add icon at the bottom of the **Conditions** section to add a condition to the rule. All conditions must hold for the rule to match. Intent conditions are the exception: they combine with **OR**, so the rule matches when any condition holds. Refer to [Add an intent rule](/en/ai-gateway/intent-routing#add-an-intent-rule).
 
 Click **Delete** next to a condition to remove it from the rule.
+
+## Reorder, copy, or delete a rule
+
+Rules evaluate from top to bottom, so a rule's position on the canvas sets its priority. Drag a rule to a new position to change its order.
+
+Click the **...** (ellipsis) menu next to a rule to manage it:
+
+- Click **Copy**, then hover between the steps where you plan to insert the copy and click the paste icon.
+- Click **Delete** to remove the rule.
+
+Click **Save** to apply your changes.
 
 ## Change the default target
 
@@ -109,15 +121,15 @@ Complete the following steps to assign a policy:
    
 2. Click the **New LLM Call** step on the canvas.
    
-3. Use the **Policy** drop-down menu to select a policy to assign to all requests. Click **Create a new one** if you need a policy that doesn't exist yet.
+3. Use the **Policy** drop-down menu to select a policy to assign to all requests. Click **Create a policy** if you need a policy that doesn't exist yet.
    
    ![Assign a policy](/assets/assign-policy.D-5kxs4K.png)_Assign a policy_
    
 4. Click **Save**.
    
 
-## View a route as YAML
+## View a route as JSON
 
-Click the code icon in the route builder to display the route's configuration as YAML. This view is read-only and shows the request, the ordered routing rules with their conditions and targets, and the route metadata.
+Click the code icon in the route builder to display the route's configuration as JSON. This view is read-only and shows the request, the ordered routing rules with their conditions and targets, and the route metadata.
 
 ---

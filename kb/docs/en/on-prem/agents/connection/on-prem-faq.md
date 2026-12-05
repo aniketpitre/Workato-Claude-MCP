@@ -202,7 +202,7 @@ To connect to [Azure Service Bus](/en/on-prem/agents/connection/cloud#azure-serv
 
 View answer
 
-A [connection profile](/en/on-prem/agents/connection/profile#what-is-a-connection-profile) is a file that uniquely identifies and contains information for an on-prem application. Profiles are stored in a configuration file located at `<INSTALL_HOME>/conf/config.yml`.
+A [connection profile](/en/on-prem/agents/connection/profile#what-is-a-connection-profile) is a file that uniquely identifies and contains information for an on-prem application. Profiles are stored in a configuration file located at `[INSTALL_HOME]/conf/config.yml`.
 
 ### What types of systems can I connect to?
 

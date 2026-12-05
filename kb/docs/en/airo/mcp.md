@@ -11,7 +11,11 @@ AIRO Connect brings AIRO to MCP-compatible AI clients, including Claude Code, Cl
 
 ![AIRO as an MCP server](/assets/airo-mcp.DZD5VIs5.gif)_AIRO as an MCP server_
 
-Refer to [Connect an MCP client to AIRO Connect](/en/airo/mcp/connect) for the setup steps.
+Refer to [Set up AIRO Connect](/en/airo/mcp/connect) for the setup steps.
+
+> **AIRO CONNECT IS OPTIONAL**
+> 
+> You can use AIRO in Workato without setting up AIRO Connect. Refer to [Blueprints](/en/airo/blueprints) if you don't plan to use AIRO from an MCP-compatible AI client.
 
 ## Authentication and access
 
@@ -24,7 +28,7 @@ AIRO Connect supports OAuth 2.0 and API token authentication. The method you cho
 | OAuth 2.0 | Interactive connections that use browser sign-in | The authenticated user | The user's permissions in the active workspace and environment |
 | API token | Headless or configuration-driven connections | The workspace owner | All AIRO Connect tools and projects in the API client's environment |
 
-Refer to [Connect an MCP client to AIRO Connect](/en/airo/mcp/connect) for the setup steps for each method.
+Refer to [Set up AIRO Connect](/en/airo/mcp/connect) for the setup steps for each method.
 
 > **API TOKENS HAVE ENVIRONMENT-WIDE ACCESS**
 > 

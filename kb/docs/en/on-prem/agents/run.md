@@ -40,10 +40,10 @@ Complete the following steps to start an agent as a Windows service:
 
 **Command script**
 
-Use the following command to run the on-prem agent, replacing `<YOUR_DIRECTORY>` with the directory name:
+Use the following command to run the on-prem agent, replacing `[YOUR_DIRECTORY]` with the directory name:
 
 ```shell
-<YOUR_DIRECTORY>\bin\run.cmd
+[YOUR_DIRECTORY]\bin\run.cmd
 ```
 
 ## Run an agent on Linux
@@ -65,10 +65,10 @@ Complete the following steps to start an agent on Linux:
 
 ## Run an agent on Mac
 
-Use the following command to run the on-prem agent, replacing `<YOUR_DIRECTORY>` with the directory name:
+Use the following command to run the on-prem agent, replacing `[YOUR_DIRECTORY]` with the directory name:
 
 ```shell
-sh <YOUR_DIRECTORY>/bin/run.sh
+sh [YOUR_DIRECTORY]/bin/run.sh
 ```
 
   
@@ -78,16 +78,20 @@ sh <YOUR_DIRECTORY>/bin/run.sh
 > You can access the server through SSH to allow the agent to run in the background independent of your shell session if you add the nohup command (`&`) at the end of the script. You can also include a `> file_name` command to ensure that the outputs are logged.
 > 
 > ```shell
-> sh <YOUR_DIRECTORY>/bin/run.sh > opa_output.txt &
+> sh [YOUR_DIRECTORY]/bin/run.sh > opa_output.txt &
 > ```
 
 ## Run an agent using Docker
 
-Use the following command to run the agent as a Docker container, replacing `<YOUR_DIRECTORY>` with the directory name and `<VERSION>` with the agent version:
+Use the following command to run the agent as a Docker container, replacing `[CONTAINER_NAME]` with a name for the container, `[YOUR_DIRECTORY]` with the directory name, and `[VERSION]` with the agent version:
 
 ```shell
-docker run -d -v /<YOUR_DIRECTORY>/conf:/var/lib/workato-agent/conf daa34553.workato.com/semi-public/amd64/workato-agent:<VERSION>
+docker run -d --name [CONTAINER_NAME] -v /[YOUR_DIRECTORY]/conf:/var/lib/workato-agent/conf daa34553.workato.com/semi-public/amd64/workato-agent:[VERSION];
 ```
+
+Optionally, add the `--restart` flag to configure whether Docker restarts the container automatically after it stops, crashes, or the host reboots. Refer to the Docker [Restart policies](https://docs.docker.com/engine/containers/start-containers-automatically/) documentation for the available policies. We recommend `unless-stopped` for production use.
+
+If the agent uses custom libraries in `lib_ext`, also mount that directory so the agent can load the libraries. Mounting a directory replaces the image's bundled `lib_ext` files. Refer to [Deploy an on-prem agent using a Docker image](/en/on-prem/groups/add-agent/docker) for more information.
 
 ## Reconnect an agent to Workato
 

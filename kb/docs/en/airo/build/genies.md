@@ -9,8 +9,6 @@ description: >-
 
 You can build a genie, its knowledge base, and its skills by describing them to AIRO in plain language, including the decision path it should follow. For example, a help desk genie might check a policy document first, search similar support tickets next, and only file a new ticket as a last resort.
 
-Build either by [chatting with AIRO](/en/airo/chat) in Workato, or through an MCP client connected to [AIRO Connect](/en/airo/mcp).
-
 Refer to [Create your first genie](/en/agentic/agent-studio/create-a-genie) for the equivalent step-by-step workflow in Agent Studio.
 
 ## Prerequisites

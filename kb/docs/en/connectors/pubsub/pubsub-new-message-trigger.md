@@ -5,7 +5,7 @@ description: >-
   picks up all messages published to that topic as a single trigger event.
 ---
 
-# Workato Event Streams - New message trigger
+# Workato Event Streams - New message (real-time) trigger
 
 The **New message** trigger monitors a specific topic in real-time. The trigger picks up all messages published to that topic as a single trigger event.
 

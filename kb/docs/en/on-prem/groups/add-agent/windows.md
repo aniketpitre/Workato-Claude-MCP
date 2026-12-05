@@ -80,7 +80,7 @@ Complete the following steps to create an on-prem agent (OPA) for a Windows oper
    
 9. Return to Workato and click **Next**.
    
-10. Click **Test agent** to confirm that your on-prem agent is working as expected.
+10. Click **Test agent** to confirm that your on-prem agent works as expected.
     
     ![Test the on-prem agent](/assets/windows-test-agent.CeNvEOTo.png)_Test the on-prem agent_
     

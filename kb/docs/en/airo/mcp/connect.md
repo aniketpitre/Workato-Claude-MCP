@@ -5,9 +5,11 @@ description: >-
   Connect with OAuth 2.0 or an API token.
 ---
 
-# Connect an MCP client to AIRO Connect
+# Set up AIRO Connect
 
 Choose your client to view connection steps. This page covers shared prerequisites and configuration tasks.
+
+Refer to [AIRO Connect](/en/airo/mcp) for an overview of authentication, access boundaries, and what you can build from your AI client.
 
 ## Choose your client
 

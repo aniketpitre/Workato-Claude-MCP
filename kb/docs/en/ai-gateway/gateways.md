@@ -31,7 +31,7 @@ Model Gateway solves three problems that come from hardcoded model choices scatt
 - **Change means a redeploy**: Swapping a deprecated model or moving traffic to a newer model requires editing and shipping every service that calls an LLM.
 - **The decision is invisible**: Because the model is chosen in client code, there isn't a single place to see or govern what's actually being called on whose behalf.
 
-Model Gateway addresses these by turning model selection into governed configuration. You define **routes** that resolve to a provider and model, either directly or through rules that match on tags, keys, parameters, or request complexity. Applications reference a route by its route ID, so you can re-point traffic through configuration alone, without editing client code.
+Model Gateway addresses these by turning model selection into governed configuration. You define **routes** that resolve to a provider and model, either directly or through rules that match on tags, keys, parameters, request complexity, or prompt intent. Applications reference a route by its route ID, so you can re-point traffic through configuration alone, without editing client code.
 
 Refer to [Model Gateway](/en/ai-gateway) for more information.
 

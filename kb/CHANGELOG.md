@@ -1,5 +1,63 @@
 # Workato docs knowledge base - change log
 
+## 2026-12-05T12:07:45+00:00 (incremental)
+
+- Pages: 4597 | added 3 | changed 49 | removed 0
+- Added:
+  - https://docs.workato.com/en/ai-gateway/intent-routing.md
+  - https://docs.workato.com/en/airo/build.md
+  - https://docs.workato.com/en/airo/faqs.md
+- Changed:
+  - https://docs.workato.com/en/agentic/agent-studio/test-genie.md
+  - https://docs.workato.com/en/ai-gateway.md
+  - https://docs.workato.com/en/ai-gateway/gateways.md
+  - https://docs.workato.com/en/ai-gateway/route-builder.md
+  - https://docs.workato.com/en/ai-gateway/routes.md
+  - https://docs.workato.com/en/airo.md
+  - https://docs.workato.com/en/airo/acumen.md
+  - https://docs.workato.com/en/airo/blueprints.md
+  - https://docs.workato.com/en/airo/build/custom-connectors.md
+  - https://docs.workato.com/en/airo/build/data-tables.md
+  - https://docs.workato.com/en/airo/build/genies.md
+  - https://docs.workato.com/en/airo/build/mcp-servers.md
+  - https://docs.workato.com/en/airo/build/recipes.md
+  - https://docs.workato.com/en/airo/homepage.md
+  - https://docs.workato.com/en/airo/mcp.md
+  - https://docs.workato.com/en/airo/mcp/connect.md
+  - https://docs.workato.com/en/connectors/hl7.md
+  - https://docs.workato.com/en/connectors/jdbc.md
+  - https://docs.workato.com/en/connectors/on-prem-command-line-scripts.md
+  - https://docs.workato.com/en/connectors/pubsub/pubsub-actions.md
+  - https://docs.workato.com/en/connectors/pubsub/pubsub-batch-action.md
+  - https://docs.workato.com/en/connectors/pubsub/pubsub-batch-trigger.md
+  - https://docs.workato.com/en/connectors/pubsub/pubsub-new-message-trigger.md
+  - https://docs.workato.com/en/connectors/soap.md
+  - https://docs.workato.com/en/managed-file-transfer/file-servers.md
+  - https://docs.workato.com/en/mcp/mcp-registry.md
+  - https://docs.workato.com/en/mcp/prebuilt-mcps.md
+  - https://docs.workato.com/en/mcp/prebuilt-mcps/mcp-server-packs.md
+  - https://docs.workato.com/en/mcp/prebuilt-mcps/mcp-servers.md
+  - https://docs.workato.com/en/on-prem/agents/connection/on-prem-faq.md
+  - https://docs.workato.com/en/on-prem/agents/connection/profile.md
+  - https://docs.workato.com/en/on-prem/agents/extension.md
+  - https://docs.workato.com/en/on-prem/agents/logging.md
+  - https://docs.workato.com/en/on-prem/agents/monitoring.md
+  - https://docs.workato.com/en/on-prem/agents/opa-troubleshooting/troubleshoot-runtime.md
+  - https://docs.workato.com/en/on-prem/agents/opa-troubleshooting/troubleshoot-setup.md
+  - https://docs.workato.com/en/on-prem/agents/password-encryption.md
+  - https://docs.workato.com/en/on-prem/agents/run.md
+  - https://docs.workato.com/en/on-prem/agents/shutdown.md
+  - https://docs.workato.com/en/on-prem/agents/upgrade.md
+  - https://docs.workato.com/en/on-prem/groups/add-agent/add-agent-faqs.md
+  - https://docs.workato.com/en/on-prem/groups/add-agent/docker.md
+  - https://docs.workato.com/en/on-prem/groups/add-agent/linux-deb.md
+  - https://docs.workato.com/en/on-prem/groups/add-agent/linux-rpm.md
+  - https://docs.workato.com/en/on-prem/groups/add-agent/macos.md
+  - https://docs.workato.com/en/on-prem/groups/add-agent/windows.md
+  - https://docs.workato.com/en/recipes/design-time-errors/opa-errors.md
+  - https://docs.workato.com/en/security/data-protection/private-link-aws.md
+  - https://docs.workato.com/en/security/data-protection/private-link-azure.md
+
 ## 2026-12-04T04:27:40+00:00 (incremental)
 
 - Pages: 4594 | added 2 | changed 13 | removed 0

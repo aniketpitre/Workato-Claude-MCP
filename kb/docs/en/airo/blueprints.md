@@ -38,20 +38,6 @@ AIRO can build the following assets from blueprints:
 - Skills
 - MCP servers
 
-AIRO can't build the following asset types from a blueprint:
-
-- Event topics
-- Lookup tables
-- Data tables
-- Message templates
-- Common data models
-- Data pipelines
-- Workflow apps
-
-> **KNOWLEDGE BASES**
-> 
-> Knowledge bases aren't part of a blueprint's asset map. If a genie in the blueprint requires a knowledge base, AIRO creates or updates it separately and attaches it directly to the genie.
-
 ## How does AIRO decide what to build first?
 
 AIRO builds assets in dependency order, not the order in which they appear in the blueprint. For example:

@@ -9,12 +9,6 @@ description: >-
 
 You can build an MCP server and tools by describing what you need to AIRO in plain language. Create or identify the skills, recipe functions, and API recipes you plan for the MCP server to expose first. Then ask AIRO to create the MCP server and attach the assets you created.
 
-> **AIRO CONNECT CAN'T EDIT AN EXISTING MCP SERVER**
-> 
-> AIRO Connect can attach supported Workato assets to an MCP server only when it creates the server. It can't add or remove tools, change the MCP server description, or manage the MCP server's authentication credentials afterward.
-> 
-> Use AIRO in Workato, the MCP server interface, or the Developer API MCP server to modify an existing MCP server.
-
 ## Prerequisites
 
 You must have the following before you create an MCP server and tools with AIRO or AIRO Connect:
@@ -97,10 +91,11 @@ The way you manage tools changes after the MCP server exists.
 
 ## Limitations
 
-AIRO and AIRO Connect have the following limitations when creating MCP servers and skills:
+AIRO Connect has the following limitations when you build and manage MCP servers and skills:
 
-- AIRO Connect can't delete a server, renew its token, or start or stop a skill. Do this manually in Workato, or with the Developer API MCP server from an MCP client.
-- AIRO Connect can't attach tools from an external, proxied MCP server while it creates a new server. Add that tool source [in Workato](/en/mcp/mcp-servers#create-an-mcp-server) instead.
+- AIRO Connect can attach supported Workato assets only when it creates an MCP server. It can't add or remove tools, change the server description, or manage the server's authentication credentials afterward. Use AIRO in Workato, the MCP server interface, or the [Developer API MCP server](/en/mcp/developer-api-mcp) to modify an existing server.
+- AIRO Connect can't delete an MCP server, renew its token, or start or stop skills. Use Workato or the [Developer API MCP server](/en/mcp/developer-api-mcp) to perform these actions.
+- AIRO Connect can't attach tools from an external, proxied MCP server when it creates a server. Add the tool source [in Workato](/en/mcp/mcp-servers#create-an-mcp-server) instead.
 
 ## Troubleshooting
 

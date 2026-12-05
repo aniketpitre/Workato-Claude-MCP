@@ -29,7 +29,7 @@ Complete the following steps to install an on-prem agent (OPA) on a Mac operatin
    
 7. Open the folder that contains the download package in terminal.
    
-8. Copy and paste the **Activation command** from Workato into the terminal and run it. The agent key and certificate are automatically created in the agent package.
+8. Copy the **Activation command** from Workato and run it in the agent's installation directory. This automatically creates the agent key and certificate in the agent package.
    
    > **AGENT ACTIVATION USING A PROXY**
    > 
@@ -49,10 +49,10 @@ Complete the following steps to install an on-prem agent (OPA) on a Mac operatin
    
 9. Return to your Workato On-prem window and click **Next**.
    
-10. Use the following command to run the on-prem agent, replacing `<YOUR_DIRECTORY>` with the directory name:
+10. Use the following command to run the on-prem agent, replacing `[YOUR_DIRECTORY]` with the directory name:
     
     ```shell
-    sh <YOUR_DIRECTORY>/bin/run.sh
+    sh [YOUR_DIRECTORY]/bin/run.sh
     ```
     
       
@@ -62,14 +62,14 @@ Complete the following steps to install an on-prem agent (OPA) on a Mac operatin
     > You can access the server through SSH to allow the agent to run in the background independent of your shell session if you add the nohup command (`&`) at the end of the script. You can also include a `> file_name` command to ensure that the outputs are logged.
     > 
     > ```shell
-    > sh <YOUR_DIRECTORY>/bin/run.sh > opa_output.txt &
+    > sh [YOUR_DIRECTORY]/bin/run.sh > opa_output.txt &
     > ```
     
     ![Run the on-prem agent](/assets/mac-run-agent.CpGvjnw0.png)_Run the on-prem agent_
     
 11. Click **Next**.
     
-12. Click **Test agent** to confirm that your on-prem agent is working as expected.
+12. Click **Test agent** to confirm that your on-prem agent works as expected.
     
     ![Test the on-prem agent](/assets/mac-test-agent.DVIUFgf7.png)_Test the on-prem agent_
     

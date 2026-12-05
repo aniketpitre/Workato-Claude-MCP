@@ -37,15 +37,27 @@ This error indicates that OPA doesn't have enough memory to process large jobs o
 7. Restart the agent for the change to take effect. Refer to [Run an on-prem agent](/en/on-prem/agents/run) for more information.
    
 
-**Linux, Mac, and Docker**
+**Linux and Mac**
 
-Open `run.sh` and add the `-Xmx` flag to the `JAVA_OPTIONS` variable to adjust heap memory on Linux, Mac, or Docker. For example, the following line allocates 10 GB:
+Open `run.sh` and add the `-Xmx` flag to the `JAVA_OPTIONS` variable to adjust heap memory on Linux or Mac. For example, the following line allocates 10 GB:
 
 ```bash
 JAVA_OPTIONS="${JAVA_OPTIONS:-} -Xmx10G"
 ```
 
 Restart the agent for the change to take effect. Refer to [Run an on-prem agent](/en/on-prem/agents/run) for more information.
+
+**Docker**
+
+Run the `docker run` command with the `-Xmx` flag in the `JAVA_OPTIONS` environment variable to adjust heap memory. For example, the following command allocates 10 GB:
+
+```shell
+docker run -d --name [CONTAINER_NAME] -v /[YOUR_DIRECTORY]/conf:/var/lib/workato-agent/conf -e JAVA_OPTIONS="-Xmx10G" daa34553.workato.com/semi-public/amd64/workato-agent:[VERSION]
+```
+
+Replace `[CONTAINER_NAME]` with a name for the container, `[YOUR_DIRECTORY]` with the directory name, and `[VERSION]` with the agent version.
+
+Environment variables and arguments take effect when a container starts, so recreate the container with the updated command instead of restarting the existing one. The container's local `docker logs` history doesn't carry over when you recreate it, though logs already sent to Workato through the [`cloud` logging property](/en/on-prem/agents/logging#logging-opa-activity) remain available there.
 
 ## Resolve gateway names on servers with OPA installed
 

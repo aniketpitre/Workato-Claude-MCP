@@ -28,17 +28,17 @@ Search: `python3 kb/search.py "<query>"`. Read a page: open its path below.
 | Embedded | 27 | [index/embedded.md](index/embedded.md) |
 | Troubleshooting | 27 | [index/troubleshooting.md](index/troubleshooting.md) |
 | Workato Genies | 26 | [index/workato-genies.md](index/workato-genies.md) |
+| AIRO | 26 | [index/airo.md](index/airo.md) |
 | CI/CD and operations | 26 | [index/ci-cd-and-operations.md](index/ci-cd-and-operations.md) |
 | Insights | 26 | [index/insights.md](index/insights.md) |
 | Workato Expression Language | 26 | [index/workato-expression-language.md](index/workato-expression-language.md) |
-| AIRO | 24 | [index/airo.md](index/airo.md) |
 | Workato GO | 19 | [index/workato-go.md](index/workato-go.md) |
 | Billing and usage | 19 | [index/billing-and-usage.md](index/billing-and-usage.md) |
 | Event streams | 18 | [index/event-streams.md](index/event-streams.md) |
 | MFT | 15 | [index/mft.md](index/mft.md) |
 | User / Agent Identity | 15 | [index/user-agent-identity.md](index/user-agent-identity.md) |
 | Control plane | 13 | [index/control-plane.md](index/control-plane.md) |
-| Model Gateway | 11 | [index/model-gateway.md](index/model-gateway.md) |
+| Model Gateway | 12 | [index/model-gateway.md](index/model-gateway.md) |
 | Copilots | 9 | [index/copilots.md](index/copilots.md) |
 | EDI | 9 | [index/edi.md](index/edi.md) |
 | Getting started | 8 | [index/getting-started.md](index/getting-started.md) |

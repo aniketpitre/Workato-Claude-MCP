@@ -19,13 +19,13 @@ Complete the following steps to install an on-prem agent using the RPM Linux pac
 
 > **USE THE WORKATO SYSTEM USER**
 > 
-> The OPA installer automatically creates a `workato` system user. Workato strongly recommends running set up commands as this system user to avoid permission errors during activation. Refer to the [On-prem setup & installation issues](/en/on-prem/agents/opa-troubleshooting/troubleshoot-setup#linux) guide for more information.
+> The OPA installer automatically creates a `workato` system user. Workato strongly recommends running set up commands as this system user to avoid permission errors during activation. Refer to the [On-prem setup & installation issues](/en/on-prem/agents/opa-troubleshooting/troubleshoot-setup#linux-permissions) guide for more information.
 
 1. Sign in to your Workato account.
    
 2. Go to **Tools > On-prem groups** and select the group where you plan to activate the agent.
    
-3. Click **Add new agent**. The **Add agent** dialog opens.
+3. Click **Add agent**. The **Add agent** dialog opens.
    
 4. Provide an **Agent name**, use the **Operating system** drop-down menu to select **Linux**, and use the **Installation method** drop-down menu to select **RPM package**. ![Choose OS](/assets/select-linux-rpm.DX4TOLB-.png)_Choose OS_
    
@@ -136,7 +136,7 @@ Complete the following steps to install an on-prem agent using the RPM Linux pac
    
 7. Return to Workato and click **Next**.
    
-8. Copy the command provided by the wizard and run it in the directory where the agent is installed. This automatically creates the agent key and certificate in the agent package. We strongly recommend you run this command as the `workato` system user to avoid permission errors. Refer to the [On-prem setup & installation issues](/en/on-prem/agents/opa-troubleshooting/troubleshoot-setup#linux) guide for more information.
+8. Copy the command provided by the wizard and run it in the agent's installation directory. This automatically creates the agent key and certificate in the agent package. We strongly recommend that you run this command as the `workato` system user to avoid permission errors. Refer to the [On-prem setup & installation issues](/en/on-prem/agents/opa-troubleshooting/troubleshoot-setup#linux-permissions) guide for more information.
    
    The activation code is valid for one hour. Click **Regenerate code** to generate a new code if it expires.
    
@@ -170,7 +170,7 @@ Complete the following steps to install an on-prem agent using the RPM Linux pac
     
 12. Return to Workato and click **Next**.
     
-13. Click **Test agent** to confirm that your on-prem agent is working as expected.
+13. Click **Test agent** to confirm that your on-prem agent works as expected.
     
     ![Click Test agent](/assets/linux-test-agent-setup.CL7LT58k.png)_Click **Test agent**_
     

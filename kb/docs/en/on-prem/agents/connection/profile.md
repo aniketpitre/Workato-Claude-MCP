@@ -19,7 +19,7 @@ A single Workato on-prem agent (OPA) can connect to multiple on-prem application
 
 ### What's a connection profile?
 
-A connection profile is a file that uniquely identifies and contains information for an on-prem application. Profiles are stored in a configuration file located at `<INSTALL_HOME>/conf/config.yml`.
+A connection profile is a file that uniquely identifies and contains information for an on-prem application. Profiles are stored in a configuration file located at `[INSTALL_HOME]/conf/config.yml`.
 
 A typical config file looks something like this:
 

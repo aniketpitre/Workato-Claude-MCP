@@ -33,6 +33,39 @@ Test mode relies on the following workflow:
 - **Test mode uses your builder identity, not an end-user identity**: Skills using [Verified User Access](/en/agentic/agent-studio/verified-user-access) to execute with the requesting user's credentials use your credentials as the builder when called in Test mode. Identity-dependent behavior, such as fetching leave balances, reflects your account instead of the end-user. Consider this when you review results.
   
 
+```mermaid
+flowchart TB
+    a("<strong><u>Start testing</u></strong> <br/> Toggle from <strong>Build</strong> to <strong>Test</strong> <br/> Add scenario and messages")
+    b("<strong><u>Genie runs</u></strong> <br/> Reads job description, <br/> calls skills, and <br/> searches knowledge bases <br/> using your builder identity")
+    c{{"Recipe connected <br/> to a sandbox?"}}
+    d("Skill runs against <br/> sandbox")
+    e("<strong><u>Skill runs against live systems</u></strong> <br/> Write skills create real records")
+    f("<strong><u>Review results</u></strong> <br/> Intermediate messages and <br/> final response")
+    g("<strong><u>Reset</u></strong> <br/> Clear history before <br/> the next scenario")
+
+    a --> b
+    b --> c
+    c --Yes--> d
+    c --No&nbsp;--> e
+    d --> f
+    e --> f
+    f --> g
+    g -. Next scenario .-> b
+
+classDef default fill:#fff,stroke:#5159f6,stroke-width:4px,color:#000;
+classDef WorkatoBlue fill:#5159f6,stroke:#5159f6,stroke-width:2px,color:#fff;
+classDef WorkatoTeal fill:#67eadd,stroke:#67eadd,stroke-width:2px,color:#000;
+classDef WorkatoPurple fill:#d5d0fe,stroke:#d5d0fe,stroke-width:2px,color:#000;
+classDef WorkatoPink fill:#f66,stroke:#f66,stroke-width:4px,color:#fff;
+
+class a WorkatoPink
+class c WorkatoBlue
+class d WorkatoTeal
+class e WorkatoPink
+class g WorkatoPurple
+class b,f default
+```
+
 ## Test mode connections
 
 Your genie executes skills using the connection established in the recipe even when skills use [Verified user access](/en/agentic/agent-studio/verified-user-access). This means that your genie doesn't use an end-user connection configured in the skill when testing.

@@ -7,7 +7,9 @@ description: >-
 
 # Build recipes with AIRO
 
-You can build and modify any recipe type with AIRO directly in the recipe editor, including skills, API recipes, recipe functions, and knowledge base recipes. Start by describing your automation in plain language, and AIRO configures the steps, connections, and field mappings from there. You can track what AIRO changed and restore any recorded state.
+You can build and modify any recipe type with AIRO directly in the recipe editor, including API recipes, recipe functions, and knowledge base recipes. Start by describing your automation in plain language, and AIRO configures the steps, connections, and field mappings from there. You can track what AIRO changed and restore any recorded state.
+
+You can also build recipes through [AIRO Connect](/en/airo/mcp). The steps in this guide cover building recipes with AIRO in Workato.
 
 ## Write your prompt
 

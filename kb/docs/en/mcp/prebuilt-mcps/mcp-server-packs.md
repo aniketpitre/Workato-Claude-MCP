@@ -3,11 +3,12 @@ url: 'https://docs.workato.com/en/mcp/prebuilt-mcps/mcp-server-packs.md'
 description: >-
   Workato groups prebuilt MCP servers into packs. The packs included with your
   plan determine which prebuilt MCP servers are available in your workspace.
+  Packs are also available as separate add-ons for plans with access to MCP.
 ---
 
 # MCP server packs
 
-Workato groups [prebuilt MCP servers](/en/mcp/prebuilt-mcps/mcp-servers) into packs. The packs included with your plan determine which prebuilt MCP servers are available in your workspace.
+Workato groups [prebuilt MCP servers](/en/mcp/prebuilt-mcps/mcp-servers) into packs. The packs included with your plan determine which prebuilt MCP servers are available in your workspace. Packs are also available as separate [add-ons](/en/pricing/overview#add-ons) for plans with access to MCP.
 
 Refer to the following sections for information about the servers in each pack:
 

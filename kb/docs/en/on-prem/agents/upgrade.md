@@ -86,6 +86,7 @@ The steps to replace an existing agent vary based on your operating system:
 
 - [Windows](#windows)
 - [Linux](#linux)
+- [Docker](#docker)
 
 ### Windows
 
@@ -197,6 +198,61 @@ The service should automatically stop, upgrade and restart for systemd-based dis
 > Workato no longer publishes data center-specific OPA versions. Packages with the suffixes `-eu`, `-sg`, `-jp`, and `-au` still function but are no longer supported.
 > 
 > To upgrade a data center-specific agent, uninstall the old package and [install the latest version](/en/on-prem/groups/add-agent) of the single package distribution. You can retain the `conf` and `lib_ext` folders.
+
+### Docker
+
+Pull the new image tag and recreate the container, since the Docker image doesn't support upgrading an existing container in place.
+
+1. Pull the new version of the image:
+   
+   ```shell
+   docker pull daa34553.workato.com/semi-public/amd64/workato-agent:[VERSION]
+   ```
+   
+   Replace `[VERSION]` with the agent version you're upgrading to.
+   
+2. Stop the existing container:
+   
+   ```shell
+   docker stop [CONTAINER_NAME]
+   ```
+   
+   Replace `[CONTAINER_NAME]` with your container's name or ID.
+   
+3. Remove the stopped container.
+   
+   > **CERT, KEY, OR LIBRARY LOSS WHEN NOT MOUNTED**
+   > 
+   > Removing the container deletes everything stored inside it. This includes the agent's certificate, key, and custom libraries, unless you mounted them to a host directory during setup.
+   > 
+   > Copy any configuration files and libraries you haven't already mounted out of the stopped container. For example:
+   > 
+   > ```shell
+   > mkdir -p [YOUR_DIRECTORY]
+   > docker cp [CONTAINER_NAME]:/var/lib/workato-agent/conf [YOUR_DIRECTORY]/conf
+   > docker cp [CONTAINER_NAME]:/usr/lib/workato-agent/lib_ext [YOUR_DIRECTORY]/lib_ext
+   > ```
+   > 
+   > Replace `[CONTAINER_NAME]` with your container's name or ID and `[YOUR_DIRECTORY]` with the directory to copy the files to.
+   
+   ```shell
+   docker rm [CONTAINER_NAME]
+   ```
+   
+   Replace `[CONTAINER_NAME]` with your container's name or ID.
+   
+4. Run a new container from the new image, mounting the same configuration directory so the agent reuses its existing certificate and key:
+   
+   ```shell
+   docker run -d --name [CONTAINER_NAME] -v /[YOUR_DIRECTORY]/conf:/var/lib/workato-agent/conf daa34553.workato.com/semi-public/amd64/workato-agent:[VERSION];
+   ```
+   
+   Replace `[CONTAINER_NAME]` with a name for the container, `[YOUR_DIRECTORY]` with the directory name, and `[VERSION]` with the agent version.
+   
+   If your agent uses custom libraries, mount the `lib_ext` directory when you run the new container. Use the directory you mounted during setup, or the one you copied when you removed the old container. For example, `-v /[YOUR_DIRECTORY]/lib_ext:/usr/lib/workato-agent/lib_ext`. This replaces the image's bundled files with the ones you copied or mounted. Switching to a new image doesn't refresh these files automatically. Refer to [Deploy an on-prem agent using a Docker image](/en/on-prem/groups/add-agent/docker) for the full list of `docker run` options.
+   
+5. Go to **Tools > On-prem groups** in Workato, select your on-prem group, and verify the agent is active and has the correct **Version** number.
+   
 
 ## Upgrade an existing agent older than 2.15.0 and configure connections directly in Workato
 

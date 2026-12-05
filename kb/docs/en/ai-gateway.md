@@ -39,7 +39,7 @@ You can use Model Gateway to perform the following:
 Model Gateway includes the following components:
 
 - **[Providers](/en/ai-gateway/providers)**: Connections to LLM services, such as Anthropic, OpenAI, Azure OpenAI, AWS Bedrock, Fireworks, and Gemini, along with the credentials Model Gateway uses to authenticate. Providers are stored in a project and can be reused in genies.
-- **[Routes](/en/ai-gateway/routes)**: The targets that serve requests. A route resolves to a provider and model, either directly or through rules that match on tags, keys, parameters, or request complexity. Applications reference a route by its route ID.
+- **[Routes](/en/ai-gateway/routes)**: The targets that serve requests. A route resolves to a provider and model, either directly or through rules that match on tags, keys, parameters, request complexity, or prompt intent. Applications reference a route by its route ID.
 - **[Access keys](/en/ai-gateway/access-keys)**: Credentials that applications present to Model Gateway. Each access key grants access to one or more routes and attributes usage to a team or application.
 - **[Policies](/en/ai-gateway/policies)**: Reusable rate limits, token limits, and IP access restrictions that you assign to routes and access keys.
 - **[Dashboard](/en/ai-gateway/monitor)**: Workspace-level visibility into request volume, token usage, and success and failure rates.
