@@ -3336,7 +3336,7 @@ The next step is to define the webhook handling in the `webhook_notifications` l
 > - Workato performs validations on JSON based webhooks - denoted by the webhook's `Content-Type` header, to ensure that the payload is valid JSON. Otherwise, Workato responds with 400 bad request.
 > - Incoming webhook payloads are expected to be UTF-8 compatible and Workato responds with 400 bad request if UTF-8 incompatible characters are found.
 
-The last part is to tear down this webhook subscription when the recipe is stopped. This is crucial for proper sanitization of webhooks in a target application. This is handled by the `webhook_unsubscribe` lambda function which is invoked when the recipe is stopped.. You have a single argument available which represents the output of the `webhook_subscribe` lambda function. In this case, it was the response from our initial request to the Cisco `/v1/webhooks` endpoint.
+The last part is to tear down this webhook subscription when the recipe is stopped. This is crucial for proper sanitization of webhooks in a target application. This is handled by the `webhook_unsubscribe` lambda function which is invoked when the recipe is stopped. You have a single argument available which represents the output of the `webhook_subscribe` lambda function. In this case, it was the response from our initial request to the Cisco `/v1/webhooks` endpoint.
 
 We can use this argument to discern the created subscription's `id` and send a matching `DELETE` request to the `v1/webhooks` endpoint to delete this webhook.
 

@@ -1,5 +1,14 @@
 # Workato docs knowledge base - change log
 
+## 2026-12-07T13:40:54+00:00 (incremental)
+
+- Pages: 4597 | added 0 | changed 4 | removed 0
+- Changed:
+  - https://docs.workato.com/en/developing-connectors/sdk/guides/building-triggers/dynamic-webhook.md
+  - https://docs.workato.com/en/developing-connectors/sdk/guides/data-formats.md
+  - https://docs.workato.com/en/developing-connectors/sdk/sdk-reference/actions.md
+  - https://docs.workato.com/en/developing-connectors/sdk/sdk-reference/triggers.md
+
 ## 2026-12-05T12:07:45+00:00 (incremental)
 
 - Pages: 4597 | added 3 | changed 49 | removed 0
