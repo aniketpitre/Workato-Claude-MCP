@@ -1,15 +1,15 @@
 ---
 url: 'https://docs.workato.com/en/features/json-transformation-action.md'
 description: >-
-  Use the JSON transformation action to apply jq expressions to one or more JSON
-  sources and control the output format.”
+  Use the Transform JSON data action to apply jq expressions to one or more JSON
+  sources and control the output format.
 ---
 
-# JSON Transformations by Workato - JSON transformation action
+# JSON Transformations by Workato - Transform JSON data action
 
-The **JSON transformation** action enables you to transform one or more JSON inputs using a jq expression. You can format the result as structured JSON, CSV data, a content stream, or a file saved to FileStorage for use in downstream steps.
+The **Transform JSON data** action enables you to transform one or more JSON inputs using a jq expression. You can format the result as structured JSON, CSV data, a content stream, or a file saved to FileStorage for use in downstream steps.
 
-The **JSON transformation** action is a [long action](/en/recipes/long-actions#long-actions) that enables you transform data in bulk without encountering a timeout error.
+The **Transform JSON data** action is a [long action](/en/recipes/long-actions#long-actions) that enables you to transform data in bulk without encountering a timeout error.
 
 Complete the following steps to set up the action:
 
@@ -17,7 +17,7 @@ Complete the following steps to set up the action:
    
    ![Select JSON Transformations by Workato](/assets/select-json-transformations.B1nR0fEe.png)_Select JSON Transformations by Workato_
    
-2. Select the **JSON transformation** action.
+2. Select the **Transform JSON data** action.
    
 3. Click **Add data source** to define a source.
    
@@ -1136,19 +1136,19 @@ The minimum supported sync interval is `15` minutes.
 url: >-
   https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-s3.md
 description: >-
-  Configure Amazon S3 as a data pipeline source to extract and sync .csv and
-  .parquet files from your buckets to your destination.
+  Configure Amazon S3 as a data pipeline source to extract and sync .csv,
+  .parquet, and .avro files from your buckets to your destination.
 ---
 
 # Configure Amazon S3 as your data pipeline source
 
-Set up Amazon S3 as a data pipeline source to extract and sync records into your destination. This guide includes connection setup, pipeline configuration, and key behavior for working with `.csv` and `.parquet` files in S3 buckets.
+Set up Amazon S3 as a data pipeline source to extract and sync records into your destination. This guide includes connection setup, pipeline configuration, and key behavior for working with `.csv`, `.parquet`, and `.avro` files in S3 buckets.
 
 ## Amazon S3 features supported
 
 The following features are supported when using Amazon S3 as a data pipeline source:
 
-- Extract and sync data from `.csv` and `.parquet` files stored in S3
+- Extract and sync data from `.csv`, `.parquet`, and `.avro` files stored in S3
 - Support for full and incremental sync via file detection
 - Field-level selection for object extraction
 - Field-level data masking
@@ -1157,14 +1157,14 @@ The following features are supported when using Amazon S3 as a data pipeline sou
 
 You must have the following configuration and access:
 
-- An AWS account with an S3 bucket that stores `.csv` or `.parquet` files
+- An AWS account with an S3 bucket that stores `.csv`, `.parquet`, or `.avro` files
 - IAM role authentication configured for Workato
 - Required S3 permissions for the pipeline to list and read files
 - Folder paths and file patterns for the files to sync
 
 ## How to connect
 
-Complete the following steps to connect to **Amazon S3** as a data pipeline source. This connection allows the pipeline to read and extract `.csv` and `.parquet` files from S3.
+Complete the following steps to connect to **Amazon S3** as a data pipeline source. This connection allows the pipeline to read and extract `.csv`, `.parquet`, and `.avro` files from S3.
 
 > **ACCESS KEY AUTHENTICATION DEPRECATED**
 > 
@@ -1237,6 +1237,7 @@ Complete the following steps to configure Amazon S3 as your data pipeline source
     
     - **CSV**: Extract data from `.csv` files. Requires additional file type settings configuration.
     - **Parquet**: Extract data from `.parquet` files. Schema and data types are inferred directly from the file.
+    - **Avro**: Extract data from `.avro` files. Schema and data types are inferred directly from the file.
 12. Define which files to fetch using a pattern in the **Filename pattern** field. Use wildcards, such as `orders_*`, to include multiple files. The file extension is appended automatically based on the **File type** you select.
     
 13. Click **Fetch matching files** to preview files matching the defined pattern.
@@ -1255,6 +1256,10 @@ Complete the following steps to configure Amazon S3 as your data pipeline source
     **Parquet**
     
     Parquet files include embedded schema information, so no additional file type settings are required. Workato reads the schema and data types directly from the reference file.
+    
+    **Avro**
+    
+    Avro files include embedded schema information and don't require additional file type settings. Workato reads the schema and data types directly from the reference file. The top-level Avro schema must be a record.
     
 16. Click **Fetch schema** to load and preview columns from the reference file.
     
@@ -1343,6 +1348,30 @@ Complete the following steps to configure Amazon S3 as your data pipeline source
        You can't change this value after you run the pipeline.
        
     5. Click **Save** to save your progress before you [configure your data pipeline destination](/en/data-orchestration/data-pipeline-recipe/configure-pipeline-destinations#configure‒how‒data‒is‒loaded‒in‒the‒workato‒data‒pipeline).
+       
+    
+
+## File schema and processing
+
+The Amazon S3 connector reads `.csv`, `.parquet`, and `.avro` files stored in the bucket and folder you specify. These files define the structure and data that the pipeline extracts and syncs to your destination.
+
+Workato infers the schema and data types from the selected reference file. Workato treats date and date-time values as strings for `.csv` files. Transform these fields to the appropriate data type in the destination after the load completes. Workato reads the schema and data types embedded in `.parquet` and `.avro` files, including date and timestamp types.
+
+Parquet and Avro files can contain nested objects and repeated fields (arrays). Workato serializes these nested objects as JSON in a single column rather than flattening them into individual columns. For Avro files, this also applies to maps and to union fields that can hold more than one non-null type.
+
+Workato extracts Avro `bytes` and `fixed` values as Base64-encoded strings. Values that use the `decimal` logical type are extracted as decimals.
+
+All matched files must maintain the same column structure and data format to ensure accurate schema mapping.
+
+## Amazon S3 limitations
+
+The following limitations apply when you use Amazon S3 as a data pipeline source:
+
+### Avro compression and block size limits
+
+Avro files must be uncompressed or compressed with `deflate`, `bzip2`, or `snappy`. Files compressed with `xz` or `zstandard` fail to sync.
+
+Each data block in an Avro file must be `32` MB or smaller as stored in the file. Workato fails a file that contains a larger block. Rewrite the file with a smaller block size to sync it.
 
 ---
 
@@ -2351,18 +2380,18 @@ url: >-
   https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-blob.md
 description: >-
   Set up Azure Blob Storage as a data pipeline source to extract and sync
-  records from CSV and Parquet files into your destination.
+  records from CSV, Parquet, and Avro files into your destination.
 ---
 
 # Configure Azure Blob Storage as your data pipeline source
 
-Set up Azure Blob Storage as a data pipeline source to extract and sync records into your destination. This guide includes connection setup, pipeline configuration, and key behavior for working with `.csv` and `.parquet` files stored in Azure Blob containers.
+Set up Azure Blob Storage as a data pipeline source to extract and sync records into your destination. This guide includes connection setup, pipeline configuration, and key behavior for working with `.csv`, `.parquet`, and `.avro` files stored in Azure Blob containers.
 
 ## Azure Blob Storage features supported
 
 The following features are supported when using Azure Blob Storage as a data pipeline source:
 
-- Extract and sync data from `.csv` and `.parquet` files in Blob containers
+- Extract and sync data from `.csv`, `.parquet`, and `.avro` files in Blob containers
 - Support for full and incremental sync through file detection
 - Field-level selection for data extraction
 - Field-level data masking
@@ -2371,7 +2400,7 @@ The following features are supported when using Azure Blob Storage as a data pip
 
 You must have the following configuration and access:
 
-- An Azure account with Blob Storage containers storing `.csv` or `.parquet` files
+- An Azure account with Blob Storage containers storing `.csv`, `.parquet`, or `.avro` files
 - Access to the storage account and container
 - Required permissions to read from containers and blobs
 - Folder paths and file patterns for the files to sync
@@ -2464,6 +2493,7 @@ Complete the following steps to configure Azure Blob Storage as your data pipeli
     
     - **CSV**: Extract data from `.csv` files. Requires additional file type settings configuration.
     - **Parquet**: Extract data from `.parquet` files. Schema and data types are inferred directly from the file.
+    - **Avro**: Extract data from `.avro` files. Schema and data types are inferred directly from the file.
 12. Define which files to fetch using a pattern in the **Filename pattern** field. Use wildcards, such as `orders_*`, to include multiple files. The file extension is appended automatically based on the **File type** you select.
     
 13. Click **Fetch matching files** to preview files matching the defined pattern.
@@ -2482,6 +2512,10 @@ Complete the following steps to configure Azure Blob Storage as your data pipeli
     **Parquet**
     
     Parquet files include embedded schema information, so no additional file type settings are required. Workato reads the schema and data types directly from the reference file.
+    
+    **Avro**
+    
+    Avro files include embedded schema information and don't require additional file type settings. Workato reads the schema and data types directly from the reference file. The top-level Avro schema must be a record.
     
 16. Click **Fetch schema** to load and preview columns from the reference file.
     
@@ -2568,11 +2602,25 @@ Complete the following steps to configure Azure Blob Storage as your data pipeli
 
 ## File schema and processing
 
-The Azure Blob Storage connector reads `.csv` and `.parquet` files stored in containers. These files define the structure and data that the pipeline extracts and syncs to your destination.
+The Azure Blob Storage connector reads `.csv`, `.parquet`, and `.avro` files stored in containers. These files define the structure and data that the pipeline extracts and syncs to your destination.
 
-Workato infers the schema and data types from the selected reference file and maps them to the destination table. Workato treats date and date-time values as strings for `.csv` files. Transform these fields to the appropriate date or date-time type in the destination after the load completes.
+Workato infers the schema and data types from the selected reference file and maps them to the destination table. Workato treats date and date-time values as strings for `.csv` files. Transform these fields to the appropriate date or date-time type in the destination after the load completes. Workato reads the schema and data types embedded in `.parquet` and `.avro` files, including date and timestamp types.
+
+Parquet and Avro files can contain nested objects and repeated fields (arrays). Workato serializes these nested objects as JSON in a single column rather than flattening them into individual columns. For Avro files, this also applies to maps and to union fields that can hold more than one non-null type.
+
+Workato extracts Avro `bytes` and `fixed` values as Base64-encoded strings. Values that use the `decimal` logical type are extracted as decimals.
 
 All files processed by the pipeline must maintain the same column structure and data format as the reference file to ensure accurate schema mapping.
+
+## Azure Blob Storage limitations
+
+The following limitations apply when you use Azure Blob Storage as a data pipeline source:
+
+### Avro compression and block size limits
+
+Avro files must be uncompressed or compressed with `deflate`, `bzip2`, or `snappy`. Files compressed with `xz` or `zstandard` fail to sync.
+
+Each data block in an Avro file must be `32` MB or smaller as stored in the file. Workato fails a file that contains a larger block. Rewrite the file with a smaller block size to sync it.
 
 ---
 
@@ -6568,18 +6616,18 @@ url: >-
   https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-cloud.md
 description: >-
   Set up Google Cloud Storage as a data pipeline source to extract and sync
-  records from CSV and Parquet files into your destination.
+  records from CSV, Parquet, and Avro files into your destination.
 ---
 
 # Configure Google Cloud Storage as your data pipeline source
 
-Set up Google Cloud Storage as a data pipeline source to extract and sync records into your destination. This guide includes connection setup, pipeline configuration, and key behavior for working with `.csv` and `.parquet` files stored in GCS buckets.
+Set up Google Cloud Storage as a data pipeline source to extract and sync records into your destination. This guide includes connection setup, pipeline configuration, and key behavior for working with `.csv`, `.parquet`, and `.avro` files stored in GCS buckets.
 
 ## Google Cloud Storage features supported
 
 The following features are supported when using Google Cloud Storage as a data pipeline source:
 
-- Extract and sync data from `.csv` and `.parquet` files in GCS buckets
+- Extract and sync data from `.csv`, `.parquet`, and `.avro` files in GCS buckets
 - Support for full and incremental sync through file detection
 - Field‑level selection for data extraction
 - Field‑level data masking
@@ -6588,7 +6636,7 @@ The following features are supported when using Google Cloud Storage as a data p
 
 You must have the following configuration and access:
 
-- A Google Cloud account with access to storage buckets that contain `.csv` or `.parquet` files
+- A Google Cloud account with access to storage buckets that contain `.csv`, `.parquet`, or `.avro` files
 - A Google service account with permissions to list and read objects
 - Folder paths and file patterns for the files to sync
 
@@ -6661,6 +6709,7 @@ Complete the following steps to configure Google Cloud Storage as your data pipe
     
     - **CSV**: Extract data from `.csv` files. Requires additional file type settings configuration.
     - **Parquet**: Extract data from `.parquet` files. Schema and data types are inferred directly from the file.
+    - **Avro**: Extract data from `.avro` files. Schema and data types are inferred directly from the file.
 11. Define which files to fetch using a pattern in the **Filename pattern** field. Use wildcards, such as `orders_*`, to include multiple files. The file extension is appended automatically based on the **File type** you select.
     
 12. Click **Fetch matching files** to preview files matching the defined pattern.
@@ -6679,6 +6728,10 @@ Complete the following steps to configure Google Cloud Storage as your data pipe
     **Parquet**
     
     Parquet files include embedded schema information, so no additional file type settings are required. Workato reads the schema and data types directly from the reference file.
+    
+    **Avro**
+    
+    Avro files include embedded schema information and don't require additional file type settings. Workato reads the schema and data types directly from the reference file. The top-level Avro schema must be a record.
     
 15. Click **Fetch schema** to load and preview columns from the reference file.
     
@@ -6772,11 +6825,25 @@ Complete the following steps to configure Google Cloud Storage as your data pipe
 
 ## File schema and processing
 
-The Google Cloud Storage connector reads `.csv` and `.parquet` files stored in buckets you specify. These files define the structure and data the pipeline extracts and syncs to your destination.
+The Google Cloud Storage connector reads `.csv`, `.parquet`, and `.avro` files stored in buckets you specify. These files define the structure and data the pipeline extracts and syncs to your destination.
 
-Workato infers the schema and data types from the selected reference file. Workato treats date and date-time values as strings for `.csv` files. Transform these fields to the appropriate data type in the destination after the load completes.
+Workato infers the schema and data types from the selected reference file. Workato treats date and date-time values as strings for `.csv` files. Transform these fields to the appropriate data type in the destination after the load completes. Workato reads the schema and data types embedded in `.parquet` and `.avro` files, including date and timestamp types.
+
+Parquet and Avro files can contain nested objects and repeated fields (arrays). Workato serializes these nested objects as JSON in a single column rather than flattening them into individual columns. For Avro files, this also applies to maps and to union fields that can hold more than one non-null type.
+
+Workato extracts Avro `bytes` and `fixed` values as Base64-encoded strings. Values that use the `decimal` logical type are extracted as decimals.
 
 All files matched by the file pattern must maintain the same column structure and data format to ensure accurate schema mapping.
+
+## Google Cloud Storage limitations
+
+The following limitations apply when you use Google Cloud Storage as a data pipeline source:
+
+### Avro compression and block size limits
+
+Avro files must be uncompressed or compressed with `deflate`, `bzip2`, or `snappy`. Files compressed with `xz` or `zstandard` fail to sync.
+
+Each data block in an Avro file must be `32` MB or smaller as stored in the file. Workato fails a file that contains a larger block. Rewrite the file with a smaller block size to sync it.
 
 ---
 
@@ -6785,18 +6852,18 @@ url: >-
   https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-drive.md
 description: >-
   Set up Google Drive as a data pipeline source to extract and sync records from
-  CSV and Parquet files into your destination.
+  CSV, Parquet, and Avro files into your destination.
 ---
 
 # Configure Google Drive as your data pipeline source
 
-Set up Google Drive as a data pipeline source to extract and sync records into your destination. This guide includes connection setup, pipeline configuration, and key behavior for working with `.csv` and `.parquet` files stored in Google Drive folders.
+Set up Google Drive as a data pipeline source to extract and sync records into your destination. This guide includes connection setup, pipeline configuration, and key behavior for working with `.csv`, `.parquet`, and `.avro` files stored in Google Drive folders.
 
 ## Google Drive features supported
 
 The following features are supported when using Google Drive as a data pipeline source:
 
-- Extract and sync data from `.csv` and `.parquet` files in Drive folders
+- Extract and sync data from `.csv`, `.parquet`, and `.avro` files in Drive folders
 - Support for full and incremental sync through file detection
 - Field-level selection for data extraction
 - Field-level data masking
@@ -6890,6 +6957,7 @@ Complete the following steps to configure Google Drive as your data pipeline sou
     
     - **CSV**: Extract data from `.csv` files. Requires additional file type settings configuration.
     - **Parquet**: Extract data from `.parquet` files. Schema and data types are inferred directly from the file.
+    - **Avro**: Extract data from `.avro` files. Schema and data types are inferred directly from the file.
 11. Define which files to fetch using a pattern in the **Filename pattern** field. Use wildcards, such as `orders_*`, to include multiple files. The file extension is appended automatically based on the **File type** you select.
     
 12. Click **Fetch matching files** to preview files matching the defined pattern.
@@ -6908,6 +6976,10 @@ Complete the following steps to configure Google Drive as your data pipeline sou
     **Parquet**
     
     Parquet files include embedded schema information, so no additional file type settings are required. Workato reads the schema and data types directly from the reference file.
+    
+    **Avro**
+    
+    Avro files include embedded schema information and don't require additional file type settings. Workato reads the schema and data types directly from the reference file. The top-level Avro schema must be a record.
     
     Click **Fetch schema** to retrieve the schema from the reference file.
     
@@ -6999,11 +7071,25 @@ Complete the following steps to configure Google Drive as your data pipeline sou
 
 ## File schema and processing
 
-The Google Drive connector reads `.csv` and `.parquet` files stored in specified folders. These files define the structure and data that the pipeline extracts and syncs to your destination.
+The Google Drive connector reads `.csv`, `.parquet`, and `.avro` files stored in specified folders. These files define the structure and data that the pipeline extracts and syncs to your destination.
 
-Workato infers the schema and data types from the selected reference file. Workato treats date and date-time values as strings for `.csv` files. Transform these fields to the appropriate data type in the destination after the load completes.
+Workato infers the schema and data types from the selected reference file. Workato treats date and date-time values as strings for `.csv` files. Transform these fields to the appropriate data type in the destination after the load completes. Workato reads the schema and data types embedded in `.parquet` and `.avro` files, including date and timestamp types.
+
+Parquet and Avro files can contain nested objects and repeated fields (arrays). Workato serializes these nested objects as JSON in a single column rather than flattening them into individual columns. For Avro files, this also applies to maps and to union fields that can hold more than one non-null type.
+
+Workato extracts Avro `bytes` and `fixed` values as Base64-encoded strings. Values that use the `decimal` logical type are extracted as decimals.
 
 All matched files must maintain the same column structure and data format to ensure accurate schema mapping.
+
+## Google Drive limitations
+
+The following limitations apply when you use Google Drive as a data pipeline source:
+
+### Avro compression and block size limits
+
+Avro files must be uncompressed or compressed with `deflate`, `bzip2`, or `snappy`. Files compressed with `xz` or `zstandard` fail to sync.
+
+Each data block in an Avro file must be `32` MB or smaller as stored in the file. Workato fails a file that contains a larger block. Rewrite the file with a smaller block size to sync it.
 
 ---
 
@@ -12275,7 +12361,7 @@ The following considerations apply to schema and data types when you sync data f
 
 ### Nested data
 
-Parquet and Avro files can contain nested objects and repeated fields (arrays). Workato serializes these as JSON in a single column rather than flattening them into individual columns. For Avro files, this also applies to maps and to union fields that can hold more than one non-null type.
+Parquet and Avro files can contain nested objects and repeated fields (arrays). Workato serializes these nested objects as JSON in a single column rather than flattening them into individual columns. For Avro files, this also applies to maps and to union fields that can hold more than one non-null type.
 
 Workato extracts Avro `bytes` and `fixed` values as Base64-encoded strings. Values that use the `decimal` logical type are extracted as decimals.
 
@@ -12320,6 +12406,12 @@ Data pipelines read files from SharePoint Online document libraries only. Struct
 ### One site and document library for each pipeline
 
 Each pipeline reads from the single site and document library you select. The pipeline doesn't aggregate files across multiple sites or enumerate every file in your tenant.
+
+### Avro compression and block size limits
+
+Avro files must be uncompressed or compressed with `deflate`, `bzip2`, or `snappy`. Files compressed with `xz` or `zstandard` fail to sync.
+
+Each data block in an Avro file must be `32` MB or smaller as stored in the file. Workato fails a file that contains a larger block. Rewrite the file with a smaller block size to sync it.
 
 ### Minimum sync frequency
 
@@ -13403,21 +13495,21 @@ Workato uses SuiteAnalytics Connect to retrieve metadata and record data for the
 url: >-
   https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-onedrive.md
 description: >-
-  Set up OneDrive as a data pipeline source to extract and sync records from CSV
-  and Parquet files into your destination.
+  Set up OneDrive as a data pipeline source to extract and sync records from
+  CSV, Parquet, and Avro files into your destination.
 ---
 
 # Configure OneDrive as your data pipeline source
 
 Set up OneDrive as a data pipeline source to extract and sync records into your destination.
 
-Use this guide to review connection setup, pipeline configuration, and key behavior for working with `.csv` and `.parquet` files stored in OneDrive folders.
+Use this guide to review connection setup, pipeline configuration, and key behavior for working with `.csv`, `.parquet`, and `.avro` files stored in OneDrive folders.
 
 ## OneDrive features supported
 
 The following features are supported when you use OneDrive as a data pipeline source:
 
-- **File format support**: Extract and sync data from `.csv` and `.parquet` files in OneDrive folders.
+- **File format support**: Extract and sync data from `.csv`, `.parquet`, and `.avro` files in OneDrive folders.
 - **Full and incremental sync**: Runs a full sync when the pipeline starts, then incremental syncs on every later run to pick up files created or modified since the last run.
 - **Drive selection**: Select a specific OneDrive drive to sync from, including a shared drive or a SharePoint site document library.
 - **Field-level selection**: Choose which fields to extract and replicate to your destination.
@@ -13806,6 +13898,7 @@ Complete the following steps to configure OneDrive as your data pipeline source:
     
     - **CSV**: Extract data from `.csv` files. Requires additional file type settings configuration.
     - **Parquet**: Extract data from `.parquet` files. Schema and data types are inferred directly from the file.
+    - **Avro**: Extract data from `.avro` files. Schema and data types are inferred directly from the file.
 12. Define which files to fetch using a pattern in the **Filename pattern** field. Use wildcards, such as `orders_*`, to include multiple files. The file extension is appended automatically based on the **File type** you select.
     
 13. Click **Fetch matching files** to preview files matching the defined pattern.
@@ -13824,6 +13917,10 @@ Complete the following steps to configure OneDrive as your data pipeline source:
     **Parquet**
     
     Parquet files include embedded schema information, so no additional file type settings are required. Workato reads the schema and data types directly from the reference file.
+    
+    **Avro**
+    
+    Avro files include embedded schema information and don't require additional file type settings. Workato reads the schema and data types directly from the reference file. The top-level Avro schema must be a record.
     
     Click **Fetch schema** to retrieve the schema from the reference file.
     
@@ -13918,6 +14015,7 @@ OneDrive doesn't have a fixed object catalog. Instead, each folder and filename 
 | --- | --- | --- |
 | `CSV files` | Full sync, then incremental | No |
 | `Parquet files` | Full sync, then incremental | No |
+| `Avro files` | Full sync, then incremental | No |
 
 Refer to [Sync modes](#sync-modes) and [Delete tracking](#delete-tracking) for more information.
 
@@ -13931,7 +14029,7 @@ A full sync lists all files matching the configured folder path, file type, and 
 
 ### Incremental sync
 
-Incremental sync is file-level, not row-level. Each run lists matching files and processes only files created or modified after the last recorded modification time. OneDrive doesn't provide row-level change tracking inside a CSV or Parquet file, so a modified file is reprocessed in full rather than diffed row by row.
+Incremental sync is file-level, not row-level. Each run lists matching files and processes only files created or modified after the last recorded modification time. OneDrive doesn't provide row-level change tracking inside a CSV, Parquet, or Avro file, so a modified file is reprocessed in full rather than diffed row by row.
 
 ### Delete tracking
 
@@ -13939,10 +14037,15 @@ OneDrive doesn't support delete tracking. Workato doesn't remove or mark rows as
 
 ## Schema and data type handling
 
-OneDrive data pipelines infer the schema from the selected CSV or Parquet file:
+OneDrive data pipelines infer the schema from the selected CSV, Parquet, or Avro file:
 
 - **CSV files**: Workato samples the file to infer column names and types. Ambiguous or unsupported values remain strings.
-- **Parquet files**: Workato reads the embedded Parquet schema directly from the file. Nested structures and repeated fields are preserved according to the shared Parquet reader, with nested structures serialized as JSON strings where required.
+- **Parquet files**: Workato reads the embedded Parquet schema directly from the file.
+- **Avro files**: Workato reads the embedded Avro schema directly from the file. The top-level schema must be a record.
+
+Parquet and Avro files can contain nested objects and repeated fields (arrays). Workato serializes these nested objects as JSON in a single column rather than flattening them into individual columns. For Avro files, this also applies to maps and to union fields that can hold more than one non-null type.
+
+Workato extracts Avro `bytes` and `fixed` values as Base64-encoded strings. Values that use the `decimal` logical type are extracted as decimals.
 
 All files matched by the same object configuration must maintain the same column structure and data format to ensure accurate schema mapping.
 
@@ -13970,7 +14073,7 @@ The following limitations apply when you use OneDrive as a data pipeline source:
 
 ### Supported file formats
 
-OneDrive data pipelines only support `.csv` and `.parquet` files. Other formats, including Excel, JSON, XML, PDF, images, and other binary files, aren't supported.
+OneDrive data pipelines only support `.csv`, `.parquet`, and `.avro` files. Other formats, including Excel, JSON, XML, PDF, images, and other binary files, aren't supported.
 
 ### Folder traversal
 
@@ -13979,6 +14082,12 @@ OneDrive data pipelines only fetch files from the direct children of the configu
 ### Maximum file size
 
 Each file must be `10` GB or smaller.
+
+### Avro compression and block size limits
+
+Avro files must be uncompressed or compressed with `deflate`, `bzip2`, or `snappy`. Files compressed with `xz` or `zstandard` fail to sync.
+
+Each data block in an Avro file must be `32` MB or smaller as stored in the file. Workato fails a file that contains a larger block. Rewrite the file with a smaller block size to sync it.
 
 ### Minimum sync frequency
 
@@ -21672,19 +21781,19 @@ Use Workato's built-in field-level data masking (hash option) for any fields tha
 url: >-
   https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-sftp.md
 description: >-
-  Configure SFTP as a data pipeline source to extract and sync .csv and .parquet
-  files from a remote server into your destination.
+  Configure SFTP as a data pipeline source to extract and sync .csv, .parquet,
+  and .avro files from a remote server into your destination.
 ---
 
 # Configure SFTP as your data pipeline source
 
-Set up SFTP as a data pipeline source to extract and sync records into your destination. Use this guide to connect SFTP, configure your pipeline, and review sync behavior, schema handling, and limitations for `.csv` and `.parquet` files.
+Set up SFTP as a data pipeline source to extract and sync records into your destination. Use this guide to connect SFTP, configure your pipeline, and review sync behavior, schema handling, and limitations for `.csv`, `.parquet`, and `.avro` files.
 
 ## SFTP features supported
 
 The following features are supported when you use SFTP as a data pipeline source:
 
-- Extract and sync data from `.csv` and `.parquet` files, including files in subdirectories of the configured folder
+- Extract and sync data from `.csv`, `.parquet`, and `.avro` files, including files in subdirectories of the configured folder
 - Support for full and incremental sync through file modification time detection
 - Field-level selection for object extraction
 - Field-level data masking
@@ -21874,6 +21983,7 @@ Complete the following steps to configure SFTP as your data pipeline source:
     
     - **CSV**: Extract data from `.csv` files. Requires additional file type settings configuration.
     - **Parquet**: Extract data from `.parquet` files. Schema and data types are inferred directly from the file.
+    - **Avro**: Extract data from `.avro` files. Schema and data types are inferred directly from the file.
 12. Define which files to fetch using a pattern in the **Filename pattern** field. Use wildcards, such as `orders_*`, to include multiple files. The file extension is appended automatically based on the **File type** you select.
     
     A pattern that starts with a literal character, such as `orders_*`, only matches files directly in the source folder, because the literal prefix anchors the match to the top level. Start the pattern with an asterisk instead, such as `*orders_*`, to also match files in subdirectories, because a leading asterisk crosses folder boundaries.
@@ -21895,7 +22005,11 @@ Complete the following steps to configure SFTP as your data pipeline source:
     
     Parquet files include embedded schema information, so no additional file type settings are required. Workato reads the schema and data types directly from the reference file.
     
-16. Click **Fetch schema** to load and preview columns from the reference file. CSV schemas are inferred from the header row and the first `1,000` rows of the reference file. Parquet schemas are read directly from the file's embedded metadata.
+    **Avro**
+    
+    Avro files include embedded schema information and don't require additional file type settings. Workato reads the schema and data types directly from the reference file. The top-level Avro schema must be a record.
+    
+16. Click **Fetch schema** to load and preview columns from the reference file. CSV schemas are inferred from the header row and the first `1,000` rows of the reference file. Parquet and Avro schemas are read directly from the file's embedded metadata.
     
 17. Review the schema to ensure it matches your expected table structure.
     
@@ -22011,7 +22125,9 @@ The following considerations apply to schema and data types when you sync data f
 
 ### Nested data
 
-Parquet files can contain nested objects and repeated fields (arrays). Workato stores these as JSON strings in the destination column rather than flattening them into individual columns.
+Parquet and Avro files can contain nested objects and repeated fields (arrays). Workato serializes these nested objects as JSON in a single column rather than flattening them into individual columns. For Avro files, this also applies to maps and to union fields that can hold more than one non-null type.
+
+Workato extracts Avro `bytes` and `fixed` values as Base64-encoded strings. Values that use the `decimal` logical type are extracted as decimals.
 
 ### Synthetic columns
 
@@ -22066,6 +22182,12 @@ SFTP has no way to signal that a file was renamed rather than replaced. Workato 
 ### Overlapping filename patterns can duplicate data
 
 A file that matches overlapping filename patterns across two objects in the same pipeline, such as `orders_*` and `orders_archive_*`, syncs to both destination tables. Design your patterns so that each file is intended to match only one object.
+
+### Avro compression and block size limits
+
+Avro files must be uncompressed or compressed with `deflate`, `bzip2`, or `snappy`. Files compressed with `xz` or `zstandard` fail to sync.
+
+Each data block in an Avro file must be `32` MB or smaller as stored in the file. Workato fails a file that contains a larger block. Rewrite the file with a smaller block size to sync it.
 
 ### Minimum sync frequency
 

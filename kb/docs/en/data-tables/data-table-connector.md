@@ -75,6 +75,6 @@ Available triggers and actions include:
 
 > **RECREATE LOOKUP TABLE BEHAVIOR**
 > 
-> The **Data tables** connector doesn't include the [Get all entries](/en/features/lookup-tables#get-all-entries-action-batch) or [Lookup entry](/en/features/lookup-tables#lookup-entry-action) actions from the **Lookup tables** connector. Refer to the [Recreate Lookup table behavior](/en/data-tables/connector/search-records-action#recreate-lookup-table-behavior) guide for ways to achieve similar results using the **Search records** action.
+> The **Data tables** connector doesn't include the [Get all entries](/en/features/lookup-tables/get-all-entries-action) or [Lookup entry](/en/features/lookup-tables/lookup-entry-action) actions from the **Lookup tables** connector. Refer to the [Recreate Lookup table behavior](/en/data-tables/connector/search-records-action#recreate-lookup-table-behavior) guide for ways to achieve similar results using the **Search records** action.
 
 ---

@@ -2,19 +2,19 @@
 url: >-
   https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-s3.md
 description: >-
-  Configure Amazon S3 as a data pipeline source to extract and sync .csv and
-  .parquet files from your buckets to your destination.
+  Configure Amazon S3 as a data pipeline source to extract and sync .csv,
+  .parquet, and .avro files from your buckets to your destination.
 ---
 
 # Configure Amazon S3 as your data pipeline source
 
-Set up Amazon S3 as a data pipeline source to extract and sync records into your destination. This guide includes connection setup, pipeline configuration, and key behavior for working with `.csv` and `.parquet` files in S3 buckets.
+Set up Amazon S3 as a data pipeline source to extract and sync records into your destination. This guide includes connection setup, pipeline configuration, and key behavior for working with `.csv`, `.parquet`, and `.avro` files in S3 buckets.
 
 ## Amazon S3 features supported
 
 The following features are supported when using Amazon S3 as a data pipeline source:
 
-- Extract and sync data from `.csv` and `.parquet` files stored in S3
+- Extract and sync data from `.csv`, `.parquet`, and `.avro` files stored in S3
 - Support for full and incremental sync via file detection
 - Field-level selection for object extraction
 - Field-level data masking
@@ -23,14 +23,14 @@ The following features are supported when using Amazon S3 as a data pipeline sou
 
 You must have the following configuration and access:
 
-- An AWS account with an S3 bucket that stores `.csv` or `.parquet` files
+- An AWS account with an S3 bucket that stores `.csv`, `.parquet`, or `.avro` files
 - IAM role authentication configured for Workato
 - Required S3 permissions for the pipeline to list and read files
 - Folder paths and file patterns for the files to sync
 
 ## How to connect
 
-Complete the following steps to connect to **Amazon S3** as a data pipeline source. This connection allows the pipeline to read and extract `.csv` and `.parquet` files from S3.
+Complete the following steps to connect to **Amazon S3** as a data pipeline source. This connection allows the pipeline to read and extract `.csv`, `.parquet`, and `.avro` files from S3.
 
 > **ACCESS KEY AUTHENTICATION DEPRECATED**
 > 
@@ -103,6 +103,7 @@ Complete the following steps to configure Amazon S3 as your data pipeline source
     
     - **CSV**: Extract data from `.csv` files. Requires additional file type settings configuration.
     - **Parquet**: Extract data from `.parquet` files. Schema and data types are inferred directly from the file.
+    - **Avro**: Extract data from `.avro` files. Schema and data types are inferred directly from the file.
 12. Define which files to fetch using a pattern in the **Filename pattern** field. Use wildcards, such as `orders_*`, to include multiple files. The file extension is appended automatically based on the **File type** you select.
     
 13. Click **Fetch matching files** to preview files matching the defined pattern.
@@ -121,6 +122,10 @@ Complete the following steps to configure Amazon S3 as your data pipeline source
     **Parquet**
     
     Parquet files include embedded schema information, so no additional file type settings are required. Workato reads the schema and data types directly from the reference file.
+    
+    **Avro**
+    
+    Avro files include embedded schema information and don't require additional file type settings. Workato reads the schema and data types directly from the reference file. The top-level Avro schema must be a record.
     
 16. Click **Fetch schema** to load and preview columns from the reference file.
     
@@ -209,3 +214,27 @@ Complete the following steps to configure Amazon S3 as your data pipeline source
        You can't change this value after you run the pipeline.
        
     5. Click **Save** to save your progress before you [configure your data pipeline destination](/en/data-orchestration/data-pipeline-recipe/configure-pipeline-destinations#configure‒how‒data‒is‒loaded‒in‒the‒workato‒data‒pipeline).
+       
+    
+
+## File schema and processing
+
+The Amazon S3 connector reads `.csv`, `.parquet`, and `.avro` files stored in the bucket and folder you specify. These files define the structure and data that the pipeline extracts and syncs to your destination.
+
+Workato infers the schema and data types from the selected reference file. Workato treats date and date-time values as strings for `.csv` files. Transform these fields to the appropriate data type in the destination after the load completes. Workato reads the schema and data types embedded in `.parquet` and `.avro` files, including date and timestamp types.
+
+Parquet and Avro files can contain nested objects and repeated fields (arrays). Workato serializes these nested objects as JSON in a single column rather than flattening them into individual columns. For Avro files, this also applies to maps and to union fields that can hold more than one non-null type.
+
+Workato extracts Avro `bytes` and `fixed` values as Base64-encoded strings. Values that use the `decimal` logical type are extracted as decimals.
+
+All matched files must maintain the same column structure and data format to ensure accurate schema mapping.
+
+## Amazon S3 limitations
+
+The following limitations apply when you use Amazon S3 as a data pipeline source:
+
+### Avro compression and block size limits
+
+Avro files must be uncompressed or compressed with `deflate`, `bzip2`, or `snappy`. Files compressed with `xz` or `zstandard` fail to sync.
+
+Each data block in an Avro file must be `32` MB or smaller as stored in the file. Workato fails a file that contains a larger block. Rewrite the file with a smaller block size to sync it.

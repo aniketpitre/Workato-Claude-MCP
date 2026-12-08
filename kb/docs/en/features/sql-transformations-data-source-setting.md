@@ -2,9 +2,8 @@
 url: >-
   https://docs.workato.com/en/features/sql-transformations-data-source-setting.md
 description: >-
-  Set up data sources for the SQL Transformations Query CSV data action,
-  including content stream and file inputs in CSV, Excel, JSON, Avro, and
-  Parquet.
+  Set up data sources for the SQL Transformations Query data action, including
+  content stream and file inputs in CSV, Excel, JSON, Avro, and Parquet.
 ---
 
 # Set up your data sources

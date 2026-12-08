@@ -2,19 +2,19 @@
 url: >-
   https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-sftp.md
 description: >-
-  Configure SFTP as a data pipeline source to extract and sync .csv and .parquet
-  files from a remote server into your destination.
+  Configure SFTP as a data pipeline source to extract and sync .csv, .parquet,
+  and .avro files from a remote server into your destination.
 ---
 
 # Configure SFTP as your data pipeline source
 
-Set up SFTP as a data pipeline source to extract and sync records into your destination. Use this guide to connect SFTP, configure your pipeline, and review sync behavior, schema handling, and limitations for `.csv` and `.parquet` files.
+Set up SFTP as a data pipeline source to extract and sync records into your destination. Use this guide to connect SFTP, configure your pipeline, and review sync behavior, schema handling, and limitations for `.csv`, `.parquet`, and `.avro` files.
 
 ## SFTP features supported
 
 The following features are supported when you use SFTP as a data pipeline source:
 
-- Extract and sync data from `.csv` and `.parquet` files, including files in subdirectories of the configured folder
+- Extract and sync data from `.csv`, `.parquet`, and `.avro` files, including files in subdirectories of the configured folder
 - Support for full and incremental sync through file modification time detection
 - Field-level selection for object extraction
 - Field-level data masking
@@ -204,6 +204,7 @@ Complete the following steps to configure SFTP as your data pipeline source:
     
     - **CSV**: Extract data from `.csv` files. Requires additional file type settings configuration.
     - **Parquet**: Extract data from `.parquet` files. Schema and data types are inferred directly from the file.
+    - **Avro**: Extract data from `.avro` files. Schema and data types are inferred directly from the file.
 12. Define which files to fetch using a pattern in the **Filename pattern** field. Use wildcards, such as `orders_*`, to include multiple files. The file extension is appended automatically based on the **File type** you select.
     
     A pattern that starts with a literal character, such as `orders_*`, only matches files directly in the source folder, because the literal prefix anchors the match to the top level. Start the pattern with an asterisk instead, such as `*orders_*`, to also match files in subdirectories, because a leading asterisk crosses folder boundaries.
@@ -225,7 +226,11 @@ Complete the following steps to configure SFTP as your data pipeline source:
     
     Parquet files include embedded schema information, so no additional file type settings are required. Workato reads the schema and data types directly from the reference file.
     
-16. Click **Fetch schema** to load and preview columns from the reference file. CSV schemas are inferred from the header row and the first `1,000` rows of the reference file. Parquet schemas are read directly from the file's embedded metadata.
+    **Avro**
+    
+    Avro files include embedded schema information and don't require additional file type settings. Workato reads the schema and data types directly from the reference file. The top-level Avro schema must be a record.
+    
+16. Click **Fetch schema** to load and preview columns from the reference file. CSV schemas are inferred from the header row and the first `1,000` rows of the reference file. Parquet and Avro schemas are read directly from the file's embedded metadata.
     
 17. Review the schema to ensure it matches your expected table structure.
     
@@ -341,7 +346,9 @@ The following considerations apply to schema and data types when you sync data f
 
 ### Nested data
 
-Parquet files can contain nested objects and repeated fields (arrays). Workato stores these as JSON strings in the destination column rather than flattening them into individual columns.
+Parquet and Avro files can contain nested objects and repeated fields (arrays). Workato serializes these nested objects as JSON in a single column rather than flattening them into individual columns. For Avro files, this also applies to maps and to union fields that can hold more than one non-null type.
+
+Workato extracts Avro `bytes` and `fixed` values as Base64-encoded strings. Values that use the `decimal` logical type are extracted as decimals.
 
 ### Synthetic columns
 
@@ -396,6 +403,12 @@ SFTP has no way to signal that a file was renamed rather than replaced. Workato 
 ### Overlapping filename patterns can duplicate data
 
 A file that matches overlapping filename patterns across two objects in the same pipeline, such as `orders_*` and `orders_archive_*`, syncs to both destination tables. Design your patterns so that each file is intended to match only one object.
+
+### Avro compression and block size limits
+
+Avro files must be uncompressed or compressed with `deflate`, `bzip2`, or `snappy`. Files compressed with `xz` or `zstandard` fail to sync.
+
+Each data block in an Avro file must be `32` MB or smaller as stored in the file. Workato fails a file that contains a larger block. Rewrite the file with a smaller block size to sync it.
 
 ### Minimum sync frequency
 

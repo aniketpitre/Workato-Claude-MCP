@@ -2,21 +2,21 @@
 url: >-
   https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-onedrive.md
 description: >-
-  Set up OneDrive as a data pipeline source to extract and sync records from CSV
-  and Parquet files into your destination.
+  Set up OneDrive as a data pipeline source to extract and sync records from
+  CSV, Parquet, and Avro files into your destination.
 ---
 
 # Configure OneDrive as your data pipeline source
 
 Set up OneDrive as a data pipeline source to extract and sync records into your destination.
 
-Use this guide to review connection setup, pipeline configuration, and key behavior for working with `.csv` and `.parquet` files stored in OneDrive folders.
+Use this guide to review connection setup, pipeline configuration, and key behavior for working with `.csv`, `.parquet`, and `.avro` files stored in OneDrive folders.
 
 ## OneDrive features supported
 
 The following features are supported when you use OneDrive as a data pipeline source:
 
-- **File format support**: Extract and sync data from `.csv` and `.parquet` files in OneDrive folders.
+- **File format support**: Extract and sync data from `.csv`, `.parquet`, and `.avro` files in OneDrive folders.
 - **Full and incremental sync**: Runs a full sync when the pipeline starts, then incremental syncs on every later run to pick up files created or modified since the last run.
 - **Drive selection**: Select a specific OneDrive drive to sync from, including a shared drive or a SharePoint site document library.
 - **Field-level selection**: Choose which fields to extract and replicate to your destination.
@@ -405,6 +405,7 @@ Complete the following steps to configure OneDrive as your data pipeline source:
     
     - **CSV**: Extract data from `.csv` files. Requires additional file type settings configuration.
     - **Parquet**: Extract data from `.parquet` files. Schema and data types are inferred directly from the file.
+    - **Avro**: Extract data from `.avro` files. Schema and data types are inferred directly from the file.
 12. Define which files to fetch using a pattern in the **Filename pattern** field. Use wildcards, such as `orders_*`, to include multiple files. The file extension is appended automatically based on the **File type** you select.
     
 13. Click **Fetch matching files** to preview files matching the defined pattern.
@@ -423,6 +424,10 @@ Complete the following steps to configure OneDrive as your data pipeline source:
     **Parquet**
     
     Parquet files include embedded schema information, so no additional file type settings are required. Workato reads the schema and data types directly from the reference file.
+    
+    **Avro**
+    
+    Avro files include embedded schema information and don't require additional file type settings. Workato reads the schema and data types directly from the reference file. The top-level Avro schema must be a record.
     
     Click **Fetch schema** to retrieve the schema from the reference file.
     
@@ -517,6 +522,7 @@ OneDrive doesn't have a fixed object catalog. Instead, each folder and filename 
 | --- | --- | --- |
 | `CSV files` | Full sync, then incremental | No |
 | `Parquet files` | Full sync, then incremental | No |
+| `Avro files` | Full sync, then incremental | No |
 
 Refer to [Sync modes](#sync-modes) and [Delete tracking](#delete-tracking) for more information.
 
@@ -530,7 +536,7 @@ A full sync lists all files matching the configured folder path, file type, and 
 
 ### Incremental sync
 
-Incremental sync is file-level, not row-level. Each run lists matching files and processes only files created or modified after the last recorded modification time. OneDrive doesn't provide row-level change tracking inside a CSV or Parquet file, so a modified file is reprocessed in full rather than diffed row by row.
+Incremental sync is file-level, not row-level. Each run lists matching files and processes only files created or modified after the last recorded modification time. OneDrive doesn't provide row-level change tracking inside a CSV, Parquet, or Avro file, so a modified file is reprocessed in full rather than diffed row by row.
 
 ### Delete tracking
 
@@ -538,10 +544,15 @@ OneDrive doesn't support delete tracking. Workato doesn't remove or mark rows as
 
 ## Schema and data type handling
 
-OneDrive data pipelines infer the schema from the selected CSV or Parquet file:
+OneDrive data pipelines infer the schema from the selected CSV, Parquet, or Avro file:
 
 - **CSV files**: Workato samples the file to infer column names and types. Ambiguous or unsupported values remain strings.
-- **Parquet files**: Workato reads the embedded Parquet schema directly from the file. Nested structures and repeated fields are preserved according to the shared Parquet reader, with nested structures serialized as JSON strings where required.
+- **Parquet files**: Workato reads the embedded Parquet schema directly from the file.
+- **Avro files**: Workato reads the embedded Avro schema directly from the file. The top-level schema must be a record.
+
+Parquet and Avro files can contain nested objects and repeated fields (arrays). Workato serializes these nested objects as JSON in a single column rather than flattening them into individual columns. For Avro files, this also applies to maps and to union fields that can hold more than one non-null type.
+
+Workato extracts Avro `bytes` and `fixed` values as Base64-encoded strings. Values that use the `decimal` logical type are extracted as decimals.
 
 All files matched by the same object configuration must maintain the same column structure and data format to ensure accurate schema mapping.
 
@@ -569,7 +580,7 @@ The following limitations apply when you use OneDrive as a data pipeline source:
 
 ### Supported file formats
 
-OneDrive data pipelines only support `.csv` and `.parquet` files. Other formats, including Excel, JSON, XML, PDF, images, and other binary files, aren't supported.
+OneDrive data pipelines only support `.csv`, `.parquet`, and `.avro` files. Other formats, including Excel, JSON, XML, PDF, images, and other binary files, aren't supported.
 
 ### Folder traversal
 
@@ -578,6 +589,12 @@ OneDrive data pipelines only fetch files from the direct children of the configu
 ### Maximum file size
 
 Each file must be `10` GB or smaller.
+
+### Avro compression and block size limits
+
+Avro files must be uncompressed or compressed with `deflate`, `bzip2`, or `snappy`. Files compressed with `xz` or `zstandard` fail to sync.
+
+Each data block in an Avro file must be `32` MB or smaller as stored in the file. Workato fails a file that contains a larger block. Rewrite the file with a smaller block size to sync it.
 
 ### Minimum sync frequency
 

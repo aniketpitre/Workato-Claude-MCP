@@ -3,18 +3,18 @@ url: >-
   https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-cloud.md
 description: >-
   Set up Google Cloud Storage as a data pipeline source to extract and sync
-  records from CSV and Parquet files into your destination.
+  records from CSV, Parquet, and Avro files into your destination.
 ---
 
 # Configure Google Cloud Storage as your data pipeline source
 
-Set up Google Cloud Storage as a data pipeline source to extract and sync records into your destination. This guide includes connection setup, pipeline configuration, and key behavior for working with `.csv` and `.parquet` files stored in GCS buckets.
+Set up Google Cloud Storage as a data pipeline source to extract and sync records into your destination. This guide includes connection setup, pipeline configuration, and key behavior for working with `.csv`, `.parquet`, and `.avro` files stored in GCS buckets.
 
 ## Google Cloud Storage features supported
 
 The following features are supported when using Google Cloud Storage as a data pipeline source:
 
-- Extract and sync data from `.csv` and `.parquet` files in GCS buckets
+- Extract and sync data from `.csv`, `.parquet`, and `.avro` files in GCS buckets
 - Support for full and incremental sync through file detection
 - Field‑level selection for data extraction
 - Field‑level data masking
@@ -23,7 +23,7 @@ The following features are supported when using Google Cloud Storage as a data p
 
 You must have the following configuration and access:
 
-- A Google Cloud account with access to storage buckets that contain `.csv` or `.parquet` files
+- A Google Cloud account with access to storage buckets that contain `.csv`, `.parquet`, or `.avro` files
 - A Google service account with permissions to list and read objects
 - Folder paths and file patterns for the files to sync
 
@@ -96,6 +96,7 @@ Complete the following steps to configure Google Cloud Storage as your data pipe
     
     - **CSV**: Extract data from `.csv` files. Requires additional file type settings configuration.
     - **Parquet**: Extract data from `.parquet` files. Schema and data types are inferred directly from the file.
+    - **Avro**: Extract data from `.avro` files. Schema and data types are inferred directly from the file.
 11. Define which files to fetch using a pattern in the **Filename pattern** field. Use wildcards, such as `orders_*`, to include multiple files. The file extension is appended automatically based on the **File type** you select.
     
 12. Click **Fetch matching files** to preview files matching the defined pattern.
@@ -114,6 +115,10 @@ Complete the following steps to configure Google Cloud Storage as your data pipe
     **Parquet**
     
     Parquet files include embedded schema information, so no additional file type settings are required. Workato reads the schema and data types directly from the reference file.
+    
+    **Avro**
+    
+    Avro files include embedded schema information and don't require additional file type settings. Workato reads the schema and data types directly from the reference file. The top-level Avro schema must be a record.
     
 15. Click **Fetch schema** to load and preview columns from the reference file.
     
@@ -207,8 +212,22 @@ Complete the following steps to configure Google Cloud Storage as your data pipe
 
 ## File schema and processing
 
-The Google Cloud Storage connector reads `.csv` and `.parquet` files stored in buckets you specify. These files define the structure and data the pipeline extracts and syncs to your destination.
+The Google Cloud Storage connector reads `.csv`, `.parquet`, and `.avro` files stored in buckets you specify. These files define the structure and data the pipeline extracts and syncs to your destination.
 
-Workato infers the schema and data types from the selected reference file. Workato treats date and date-time values as strings for `.csv` files. Transform these fields to the appropriate data type in the destination after the load completes.
+Workato infers the schema and data types from the selected reference file. Workato treats date and date-time values as strings for `.csv` files. Transform these fields to the appropriate data type in the destination after the load completes. Workato reads the schema and data types embedded in `.parquet` and `.avro` files, including date and timestamp types.
+
+Parquet and Avro files can contain nested objects and repeated fields (arrays). Workato serializes these nested objects as JSON in a single column rather than flattening them into individual columns. For Avro files, this also applies to maps and to union fields that can hold more than one non-null type.
+
+Workato extracts Avro `bytes` and `fixed` values as Base64-encoded strings. Values that use the `decimal` logical type are extracted as decimals.
 
 All files matched by the file pattern must maintain the same column structure and data format to ensure accurate schema mapping.
+
+## Google Cloud Storage limitations
+
+The following limitations apply when you use Google Cloud Storage as a data pipeline source:
+
+### Avro compression and block size limits
+
+Avro files must be uncompressed or compressed with `deflate`, `bzip2`, or `snappy`. Files compressed with `xz` or `zstandard` fail to sync.
+
+Each data block in an Avro file must be `32` MB or smaller as stored in the file. Workato fails a file that contains a larger block. Rewrite the file with a smaller block size to sync it.

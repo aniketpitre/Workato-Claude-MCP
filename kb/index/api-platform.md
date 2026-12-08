@@ -37,7 +37,7 @@
 
 - **Access the developer portal** - `kb/docs/en/api-mgmt/access-developer-portal.md` - Log in to the API developer portal with a magic link or Workato Identity to discover, test, and consume published APIs.
 - **Configure the developer portal** - `kb/docs/en/api-mgmt/configure-developer-portal.md` - Set up the Workato developer portal to brand your client portal, manage client access, and publish API collections.
-- **Custom domain** - `kb/docs/en/api-mgmt/custom-domain-portal.md` - Configure a custom domain to serve the Workato API developer portal under your own branded URL with automatic TLS certificates.
+- **Custom domain for the API developer portal** - `kb/docs/en/api-mgmt/custom-domain-portal.md` - Serve the API developer portal under your branded URL, with a Workato-managed or self-managed TLS certificate.
 - **JIT user settings** - `kb/docs/en/api-mgmt/developer-portal-jit.md` - Configure JIT user settings to set the authentication method and policy for API clients created when users log in to the developer portal via SSO.
 
 ## API endpoints
@@ -91,6 +91,6 @@
 - **API concurrency** - `kb/docs/en/api-mgmt/api-concurrency.md` - Configure API concurrency in Workato to set how your workspace queues or rejects requests when the simultaneous request quota is reached.
 - **Dynamic client registration** - `kb/docs/en/api-mgmt/api-dynamic-client.md` - Set up dynamic client registration so Workato can register API clients with your IdP like Okta and issue OAuth 2.0 credentials automatically.
 - **API Prefix** - `kb/docs/en/api-mgmt/api-prefix.md` - Learn how API prefixes set unique base paths per Workato account so you can separate development, testing, and production endpoints and reuse collection paths.
-- **Custom Domain** - `kb/docs/en/api-mgmt/custom-domain.md` - Configure a custom domain to route Workato API platform endpoints through your own subdomain instead of the default apim.workato.com URL.
+- **Custom domain for API endpoints** - `kb/docs/en/api-mgmt/custom-domain.md` - Add a custom domain to route Workato API platform endpoints through your subdomain, with a Workato-managed or self-managed TLS certificate.
 - **API traffic mirroring** - `kb/docs/en/api-mgmt/traffic-mirroring.md` - Configure API traffic mirroring to send Workato API request and response payloads to a SIEM provider for anomaly detection and PII monitoring.
 - **Truststore** - `kb/docs/en/api-mgmt/truststore.md` - Manage certificate bundles in the Workato Truststore to define trusted CA chains that validate client certificates during mTLS authentication.

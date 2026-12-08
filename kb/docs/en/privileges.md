@@ -877,7 +877,7 @@ _Data storage privileges_
     
     > **EDIT RECORDS WITH THE LOOKUP TABLES CONNECTOR**
     > 
-    > Collaborators can still edit records (add, update, or delete) using the [lookup tables connector](/en/features/lookup-tables#actions), but only for the lookup tables they have access to.
+    > Collaborators can still edit records (add, update, or delete) using the [lookup tables connector](/en/features/lookup-tables/lookup-tables-connector), but only for the lookup tables they have access to.
     
   - Create
     

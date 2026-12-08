@@ -21,6 +21,10 @@ See it in action
 > 
 > SQL Transformations is available on specific pricing plans. Refer to your pricing plan and contract to learn more.
 
+## Connection setup
+
+SQL Transformations is a built-in connector. It doesn't require authentication or connection setup.
+
 ## Key features
 
 - Query data coming in from any number of data sources.
@@ -97,11 +101,11 @@ These data are all automatically purged from primary and backup drives within 4 
 
 To use this connector, read the following guides:
 
-1. [Connector overview](/en/features/sql-transformations-actions)
+1. [Query data action](/en/features/sql-transformations-actions)
 2. [Set up your data source](/en/features/sql-transformations-data-source-setting)
 3. [Set up your query](/en/features/sql-transformations-query-setting)
 4. [Configure your output](/en/features/sql-transformations-output-setting)
-5. [Output fields](/en/features/sql-transformations-output-fields)
+5. [Output fields](/en/features/sql-transformations-actions#output-fields)
 
 See the following guides for usage inspiration and instructions related to your specific use case.
 

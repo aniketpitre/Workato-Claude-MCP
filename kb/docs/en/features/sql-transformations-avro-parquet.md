@@ -139,6 +139,6 @@ This transformation converts individual user events into page-level performance 
 
 1. [Set up your query](/en/features/sql-transformations-query-setting)
 2. [Configure your output](/en/features/sql-transformations-output-setting)
-3. [Output fields](/en/features/sql-transformations-output-fields)
+3. [Output fields](/en/features/sql-transformations-actions#output-fields)
 
 ---

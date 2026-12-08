@@ -41,7 +41,7 @@ With SQL Transformations, the same workflow can be achieved in few simple steps!
    
 2. When the file is available, fetch it and store it in Workato FileStorage system. This serves as a backup of the file within Workato, which you can reuse if the load fails for some reason.
    
-3. Next, we set up the **Query CSV** action from the SQL Transformations connector, which validates and filters the leads to produce the cleansed data.
+3. Next, we set up the **Query data** action from the SQL Transformations connector, which validates and filters the leads to produce the cleansed data.
    
 4. Send the data as a CSV file to Marketo.
    
@@ -50,7 +50,7 @@ With SQL Transformations, the same workflow can be achieved in few simple steps!
 
 ## How to leverage SQL Transformations for data validation and cleansing
 
-This section describes how to set up the **Query CSV** action, enabling you to leverage SQL Transformations for data validation and cleansing.
+This section describes how to set up the **Query data** action, enabling you to leverage SQL Transformations for data validation and cleansing.
 
 > **Follow along**
 > 
@@ -121,7 +121,7 @@ Set up the query that works on the data sources and produces the transformed out
 
 ### Output setup
 
-Finally, we define the format of the output. Because we plan to send the cleansed leads to Marketo, we choose the output type as **CSV contents stream**. This means that we can pass the CSV contents output datapill from Query CSV data in the file input section of the Marketo bulk action, and the contents are streamed automatically from Query CSV action to Marketo. Also, similar to data source setup, here we have the options to choose what delimiter to use in the output CSV content, and whether to include column header or not.
+Finally, we define the format of the output. Because we plan to send the cleansed leads to Marketo, we choose the output type as **CSV contents stream**. This means that we can pass the CSV contents output datapill from the **Query data** action in the file input section of the Marketo bulk action, and the contents are streamed automatically from the **Query data** action to Marketo. Also, similar to data source setup, here we have the options to choose what delimiter to use in the output CSV content, and whether to include column header or not.
 
 1. Fill in the following fields:
    

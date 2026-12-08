@@ -36,7 +36,7 @@ The **Conversation details** panel provides you with comprehensive observability
 
 ## Retention and deletion
 
-Workato will soon enforce a fixed 90-day retention policy for genie conversation data. The retention period won't be configurable. Refer to [Conversation data retention](/en/agentic/agent-studio/data#conversation-data-retention) for how the retention clock works, what's purged versus retained, and how to keep records beyond 90 days.
+Workato enforces a fixed 90-day retention policy for genie conversation data. The retention period isn't configurable. Refer to [Conversation data retention](/en/agentic/agent-studio/data#conversation-data-retention) for how the retention clock works, what's purged versus retained, and how to keep records beyond 90 days.
 
 ### Data subject rights
 

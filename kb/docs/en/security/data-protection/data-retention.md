@@ -77,7 +77,7 @@ For customers on our [usage-based pricing model](/en/pricing), the default data 
 
 > **AGENT STUDIO GENIE CONVERSATION DATA**
 > 
-> These retention periods apply to job data. Agent Studio genie conversation data will soon follow a separate, fixed 90-day retention policy that isn't configurable. Refer to [Conversation data retention](/en/agentic/agent-studio/data#conversation-data-retention) for details.
+> These retention periods apply to job data. Agent Studio genie conversation data follows a separate, fixed 90-day retention policy that isn't configurable. Refer to [Conversation data retention](/en/agentic/agent-studio/data#conversation-data-retention) for details.
 
 ### Can I customize the retention period for my workspace?
 
@@ -123,7 +123,7 @@ The following types of data are subject to your account's data retention policy:
 > - [Data tables](/en/data-tables) data, including data entered in [Workflow apps](/en/workflow-apps): Workato doesn't delete this data automatically. To delete this data, you must do so from the **Data tables** interface or programmatically.
 > - [FileStorage](/en/features/workato-filestorage) data: Workato doesn't delete FileStorage data automatically. To delete this data, you must use the FileStorage delete action. Manually deleted data is purged from all backup drives within four days.
 > - [SQL Transformations](/en/features/sql-transformations) data: Temporary contents received from different sources other than FileStorage, and the transformed output data are all automatically purged from primary and backup drives within 4 days.
-> - [Agent Studio genie conversation data](/en/agentic/agent-studio/data#conversation-data-retention): Will soon follow a fixed 90-day retention policy instead of the job-based policy on this page, and won't be configurable.
+> - [Agent Studio genie conversation data](/en/agentic/agent-studio/data#conversation-data-retention): Follows a fixed 90-day retention policy instead of the job-based policy on this page, and isn't configurable.
 
 ### What happens if I change my data retention policy?
 

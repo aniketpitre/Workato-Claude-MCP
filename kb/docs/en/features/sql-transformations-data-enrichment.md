@@ -27,14 +27,14 @@ With SQL Transformations, you can easily perform these complex processes in just
    
 3. If the data you plan to use for enrichment is available at different sources, including Google Drive, you use download actions to fetch those contents as well.
    
-4. Set up the **Query CSV** action from the SQL Transformations connector. During this step you can pipeline in the data from all the different sources and write a query that can enrich the opportunities with the additional data.
+4. Set up the **Query data** action from the SQL Transformations connector. During this step you can pipeline in the data from all the different sources and write a query that can enrich the opportunities with the additional data.
    
 5. In the final step, Workato sends the data to the destination, which is the SFTP server.
    
 
 ## How to leverage SQL Transformations for data enrichment
 
-This section describes how to set up different sections of the **Query CSV** action, enabling you to leverage SQL Transformations for data enrichment.
+This section describes how to set up different sections of the **Query data** action, enabling you to leverage SQL Transformations for data enrichment.
 
 > **Follow along**
 > 
@@ -130,7 +130,7 @@ Next, set up the query that works on the data sources and produces the transform
 
 Define the format of the output.
 
-Our example sends the enriched records file to the SFTP server. Because our example sends the enriched records file to the SFTP server, we chose the output type as **CSV contents stream**. This means that we can pass the CSV contents output datapill from **Query CSV data** action into the contents input section of the SFTP upload file action, and the contents stream automatically from **Query CSV** action to SFTP server. Also, similar to data source setup, here we have the options to choose what delimiter to use in the output CSV content, and whether to include a column header.
+Because our example sends the enriched records file to the SFTP server, we chose the output type as **CSV contents stream**. This means that we can pass the CSV contents output datapill from the **Query data** action into the contents input section of the SFTP upload file action, and the contents stream automatically from the **Query data** action to the SFTP server. Also, similar to data source setup, here we have the options to choose what delimiter to use in the output CSV content, and whether to include a column header.
 
 1. Fill in the following fields:
    
@@ -163,7 +163,7 @@ Our example sends the enriched records file to the SFTP server. Because our exam
      
    - File contents
      
-   - The file contents you plan to upload. Pass the CSV contents datapill from **Step 4 Query CSV data** action.
+   - The file contents you plan to upload. Pass the CSV contents datapill from the **Step 4 Query data** action.
      
    
    ![SFTP upload action setup](/assets/enrich-output-2.BVKlzidS.png)

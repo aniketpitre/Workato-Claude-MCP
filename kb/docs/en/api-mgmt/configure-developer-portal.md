@@ -36,7 +36,7 @@ Complete the following steps to configure your client portal's branding, URL, an
    
    > **CUSTOM DOMAIN**
    > 
-   > Refer to [Custom domain](/en/api-mgmt/custom-domain-portal) to use a branded domain instead of `portal.app.workato.com`.
+   > Refer to [Custom domain for the API developer portal](/en/api-mgmt/custom-domain-portal) to use a branded domain instead of `portal.app.workato.com`.
    
 5. Upload an image in the **Portal logo** field by dragging and dropping or selecting a file from your device. Accepted formats are PNG/JPG, with a maximum size of 10 MB.
    

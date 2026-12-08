@@ -74,11 +74,11 @@ Asynchronous calls to recipes do not wait for a response, thus there will not be
 
 ![Make async call with unique lookup id](/assets/call-with-lookup-id.DMPD8GbE.png)
 
-2. After the called recipe has finished processing, [Add an entry](/en/features/lookup-tables#add-entry-action) to the lookup table with the unique ID.
+2. After the called recipe has finished processing, [Add an entry](/en/features/lookup-tables/add-entry-action) to the lookup table with the unique ID.
 
 ![Add lookup entry after async call](/assets/add-lookup-entry.58afS55o.png)
 
-3. Next, retrieve the lookup table entry with the [Search entries](/en/features/lookup-tables#search-entries-action-batch) action using the same unique ID.
+3. Next, retrieve the lookup table entry with the [Search entries](/en/features/lookup-tables/search-entries-action) action using the same unique ID.
 
 ![Retrieve lookup value](/assets/search-with-lookup-id.DVquSYqb.png)
 

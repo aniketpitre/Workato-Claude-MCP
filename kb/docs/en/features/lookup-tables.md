@@ -46,22 +46,6 @@ The following are examples of lookup table use cases:
 
 * * *
 
-## Lookup table quotas
-
-Lookup tables have the following quotas:
-
-| Description | Quota | Notes |
-| --- | --- | --- |
-| Maximum number of lookup tables in a workspace | 100 | NA |
-| Maximum number of columns in a lookup table | 10 | NA |
-| Maximum number of rows in a lookup table | 100,000 | The Lookup tables connector **Get all entries** action retrieves only the first 10,000 entries.; Tables with more than 50,000 entries can't be downloaded as a CSV file. |
-| Maximum row size | 128 KB | NA |
-| Maximum number of rows in a lookup table in Recipe lifecycle management imports and exports | 10,000 | NA |
-| Maximum file size for a lookup table imported through Recipe lifecycle management | 10 MB | This quota applies independently of the row count quota. A lookup table can exceed 10 MB with fewer than 10,000 rows when rows contain large values. Imports that exceed this quota are blocked before the diff screen appears. |
-| Maximum batch size in lookup table connector actions | 10,000 | This quota applies to the following connector actions: **Add entries (batch)** action, **Get all entries (batch)** action |
-
-* * *
-
 ## Control Lookup table access
 
 Control access to your workspace's Lookup tables using the following methods:
@@ -213,7 +197,7 @@ Complete the following steps to edit an existing entry:
 
 ### Use recipe actions
 
-To automatically add and update entries, use the [Add entry](#add-entry-action), [Add entries](#add-entries-action-batch), and [Update entry](#update-entry-action) recipe actions from the **Lookup tables by Workato** connector.
+To automatically add and update entries, use the [Add entry](/en/features/lookup-tables/add-entry-action), [Add entries](/en/features/lookup-tables/add-entries-action), and [Update entry](/en/features/lookup-tables/update-entry-action) recipe actions from the **Lookup tables by Workato** connector.
 
 * * *
 
@@ -240,210 +224,13 @@ Complete the following steps to search Lookup tables using filters:
 
 ## Using the Lookup table connector
 
-The **Lookup tables by Workato** connector allows you to interact with Lookup tables using the following recipe actions:
-
-- [Add entry](#add-entry-action)
-- [Add entries](#add-entries-action-batch)
-- [Lookup entry](#lookup-entry-action)
-- [Search entries](#search-entries-action-batch)
-- [Get all entries](#get-all-entries-action-batch)
-- [Update entry](#update-entry-action)
-- [Delete entry](#delete-entry-action)
-- [Delete multiple entries](#delete-multiple-entries-action-batch)
-- [Truncate table](#truncate-table-action)
-
-### Add entry action
-
-The **Add entry** action adds a new entry to an existing Lookup table.
-
-#### Input
-
-| Field | Description |
-| --- | --- |
-| Lookup table | Select the Lookup table where you plan to create the entry. |
-| Entry fields | This field includes a sub-field for each column in your Lookup table. Provide the contents of your new entry for each column. |
-
-#### Output
-
-| Output | Description |
-| --- | --- |
-| Entry ID | The ID of the new entry. |
-| Entry | This object contains a string for each column of the Lookup table specifying the contents of the new entry. |
-
-### Add entries action (batch)
-
-The **Add entries** action adds new entries to a Lookup table in batches.
-
-#### Input
-
-| Field | Description |
-| --- | --- |
-| Lookup table | Select the Lookup table where you plan to create new entries. |
-| Entries source list | Provide the list datapill that you plan to create entries from. |
-| Entry fields | This field includes a sub-field for each column in your Lookup table. Specify the datapill from your list to use for each column in your new entry rows. |
-
-#### Output
-
-| Output | Description |
-| --- | --- |
-| Count | The number of new entries added to the Lookup table. |
-
-### Lookup entry action
-
-The **Lookup entry** action searches for a Lookup table entry by its column values and returns the first entry that matches the search criteria.
-
-If Workato doesn't find an entry, the recipe returns an `Unable to find an entry matching search parameters` error.
-
-Use the **Lookup entry** action when you expect only one entry to match the search criteria. To retrieve a list of matching entries or check whether specific values exist in a Lookup table, use the **[Search entries](#search-entries-action-batch)** action instead.
-
-#### Input
-
-| Field | Description |
-| --- | --- |
-| Lookup table | Select the Lookup table where you plan to look up an entry. |
-| Search by | This field includes a sub-field for each column in your Lookup table. Provide the criteria to search by in each column. |
-
-> **SEARCH BY MULTIPLE CRITERIA**
-> 
-> To search a column by multiple criteria in a single operation, switch the **Search by** field to [formula mode](/en/formulas/formula-mode) and input an array of strings in JSON format. The operation will return the first entry that matches one of the strings.
-
-#### Output
-
-| Output | Description |
-| --- | --- |
-| Entry ID | The ID of the found entry. |
-| Entry | This object contains a string for each column of the Lookup table specifying the contents of the found entry. |
-
-### Search entries action (batch)
-
-The **Search entries** action searches for Lookup table entries by their column values and returns a list of all entries that match the search criteria.
-
-Use the **Search entries** action when you expect a Lookup table to return multiple entries or need to check whether specific values exist in a Lookup table.
-
-#### Input
-
-| Field | Description |
-| --- | --- |
-| Lookup table | Select the Lookup table where you plan to search for entries. |
-| Search by | This field includes a sub-field for each column in your Lookup table. Provide the criteria to search by in each column. |
-
-> **SEARCH BY MULTIPLE CRITERIA**
-> 
-> To search a column by multiple criteria in a single operation, switch the **Search by** field to [formula mode](/en/formulas/formula-mode) and input an array of strings in JSON format. The operation will return a list of the entries that match one of the strings.
-
-#### Output
-
-| Output | Description |
-| --- | --- |
-| Entry ID | The ID of the found entry. |
-| Entry | This object contains a string for each column of the Lookup table specifying the contents of the found entry. |
-| List size | The number of entries found. |
-
-### Get all entries action (batch)
-
-The **Get all entries** action returns all entries from a Lookup table.
-
-> **LIMITATIONS**
-> 
-> The **Get all entries** action returns up to a maximum of 10,000 entries.
-
-#### Input
-
-| Field | Description |
-| --- | --- |
-| Lookup table | Select the Lookup table you plan to return all entries from. |
-
-#### Output
-
-| Output | Description |
-| --- | --- |
-| Entry ID | The ID of the entry returned from the Lookup table. |
-| Entry | This object contains a string for each column of the Lookup table specifying the contents of the returned entry. |
-| List size | The number of entries returned from the Lookup table. |
-
-### Update entry action
-
-The **Update entry** action updates the contents of an existing entry.
-
-#### Input
-
-| Field | Description |
-| --- | --- |
-| Lookup table | Select the Lookup table where you plan to update an entry. |
-| Entry ID | Specify the ID of the entry you plan to update. |
-| Ignore if not found | Select whether to stop the job with an error if an entry with the given ID is not found. |
-| Entry fields | This field includes a sub-field for each column in your Lookup table. Provide the contents of your entry for each column. |
-
-#### Output
-
-| Output | Description |
-| --- | --- |
-| Entry ID | The ID of the updated entry. |
-| Entry | This object contains a string for each column of the Lookup table specifying the contents of the updated entry. |
-
-### Delete entry action
-
-The **Delete entry** action deletes a single entry from a Lookup table.
-
-#### Input
-
-| Field | Description |
-| --- | --- |
-| Lookup table | Select the Lookup table where you plan to delete an entry. |
-| Entry ID | Specify the ID of the entry you plan to delete. |
-| Ignore if not found | Select whether to stop the job with an error if an entry with the given ID is not found. |
-
-#### Output
-
-| Output | Description |
-| --- | --- |
-| Deleted entry ID | The ID of the deleted entry. |
-
-### Delete multiple entries action (batch)
-
-The **Delete multiple entries** action deletes multiple entries from a Lookup table.
-
-#### Input
-
-| Field | Description |
-| --- | --- |
-| Lookup table | Select the Lookup table where you plan to delete multiple entries. |
-| Delete options | Select whether to delete entries by their IDs or by a search condition. |
-| List of entry IDs source list | Provide a list datapill that contains the `Entry ID`s of entries you plan to delete. |
-| Entry ID | Specify the datapills within your list that contain the `Entry ID`s of entries you plan to delete. |
-| Delete entries | This field includes a sub-field for each column in your Lookup table. Provide the criteria to delete entries by for each column. |
-
-#### Output
-
-| Output | Description |
-| --- | --- |
-| Count | The number of entries deleted from the Lookup table. |
-
-### Truncate table action
-
-The **Truncate table** action permanently deletes all of a Lookup table's entries.
-
-> **DATA DELETION IS PERMANENT**
-> 
-> Data deletion _can't be undone_, even if the action is run during a test job.
-
-#### Input
-
-| Field | Description |
-| --- | --- |
-| Lookup table | Select the Lookup table you plan to delete all entries from. |
-
-#### Output
-
-| Output | Description |
-| --- | --- |
-| Count | The number of entries deleted from the Lookup table. |
+Use the [Lookup tables by Workato connector](/en/features/lookup-tables/lookup-tables-connector) in a recipe to add, update, delete, and retrieve entry rows automatically, or to clear all entries from a table.
 
 * * *
 
 ## Using formulas to look up entries
 
-You can use the `lookup()` formula to perform the [Lookup entry action](#lookup-entry-action) within input fields.
+You can use the `lookup()` formula to perform the [Lookup entry action](/en/features/lookup-tables/lookup-entry-action) within input fields.
 
 The following template demonstrates how to use the formula:
 
@@ -460,7 +247,7 @@ In this template:
 
 > **IN-MEMORY LOOKUP TABLES**
 > 
-> Use the **Entries** object, which contains the output of actions such as [**Search entries**](#search-entries-action-batch), in place of `TABLE_NAME` to create an in-memory Lookup table. The in-memory table searches entries more quickly and only searches the reduced list of entries obtained in the initial action. This can help save time when a recipe needs to call the lookup function on the same Lookup table thousands of times.
+> Use the **Entries** object, which contains the output of actions such as [**Search entries**](/en/features/lookup-tables/search-entries-action), in place of `TABLE_NAME` to create an in-memory Lookup table. The in-memory table searches entries more quickly and only searches the reduced list of entries obtained in the initial action. This can help save time when a recipe needs to call the lookup function on the same Lookup table thousands of times.
 
 The following example uses the `Account IDs` table. It looks up the `Intacct account ID` of the first entry that matches the given `Salesforce account ID`:
 

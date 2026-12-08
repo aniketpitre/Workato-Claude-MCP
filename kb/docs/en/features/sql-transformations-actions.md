@@ -1,23 +1,27 @@
 ---
 url: 'https://docs.workato.com/en/features/sql-transformations-actions.md'
 description: >-
-  Reference for the SQL Transformations connector and its Query CSV data action
-  for joining, transforming, and formatting CSV data sources.
+  Reference for the SQL Transformations connector and its Query data action for
+  joining, transforming, and formatting data sources.
 ---
 
-# Connector overview
+# SQL Transformations - Query data action
 
-The **SQL Transformations** connector has the following single action:
+The **Query data** action allows users to:
 
-- [Query CSV data](#query-csv-data)
+- Connect multiple different types of data sources together.
+- Run transformational queries on the data sources and extract the output.
+- Set the format of the data output coming from the action.
 
-## Query CSV data action
+## Output fields
 
-The Query CSV data action allows users to:
+The **Query data** action has three output fields. You can map these fields into downstream steps by selecting their datapills from the datatree.
 
-- Connect multiple different types of CSV data sources together.
-- Run transformational queries on the data sources and extract the CSV output.
-- Set the format of CSV data output coming from the action.
+| Output field | Description |
+| --- | --- |
+| FileStorage file path | Provides the path of the output file. This field is only populated when you choose FileStorage file as the output type. |
+| CSV contents | Provides the output content reference that can be passed to downstream actions to stream the data out. It is functional only when you choose the CSV content stream option as the output type. |
+| Number of rows | Provides the number of rows in the output file. |
 
 ## Read next
 
@@ -26,7 +30,6 @@ To use this connector, read the following guides to learn how to configure the r
 1. [Set up your data source](/en/features/sql-transformations-data-source-setting)
 2. [Set up your query](/en/features/sql-transformations-query-setting)
 3. [Configure your output](/en/features/sql-transformations-output-setting)
-4. [Output fields](/en/features/sql-transformations-output-fields)
 
 > **Sample use cases**
 > 
@@ -42,9 +45,8 @@ To use this connector, read the following guides to learn how to configure the r
 url: >-
   https://docs.workato.com/en/features/sql-transformations-data-source-setting.md
 description: >-
-  Set up data sources for the SQL Transformations Query CSV data action,
-  including content stream and file inputs in CSV, Excel, JSON, Avro, and
-  Parquet.
+  Set up data sources for the SQL Transformations Query data action, including
+  content stream and file inputs in CSV, Excel, JSON, Avro, and Parquet.
 ---
 
 # Set up your data sources

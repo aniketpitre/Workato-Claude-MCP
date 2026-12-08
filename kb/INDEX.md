@@ -7,9 +7,9 @@ Search: `python3 kb/search.py "<query>"`. Read a page: open its path below.
 | Section | Pages | Index |
 | --- | ---: | --- |
 | Connectors | 3006 | [index/connectors.md](index/connectors.md) |
-| Recipe design | 195 | [index/recipe-design.md](index/recipe-design.md) |
+| Recipe design | 206 | [index/recipe-design.md](index/recipe-design.md) |
 | Other | 123 | [index/other.md](index/other.md) |
-| Data orchestration | 119 | [index/data-orchestration.md](index/data-orchestration.md) |
+| Data orchestration | 118 | [index/data-orchestration.md](index/data-orchestration.md) |
 | Prebuilt MCP servers | 94 | [index/prebuilt-mcp-servers.md](index/prebuilt-mcp-servers.md) |
 | Connector SDK | 93 | [index/connector-sdk.md](index/connector-sdk.md) |
 | Agent Studio | 78 | [index/agent-studio.md](index/agent-studio.md) |

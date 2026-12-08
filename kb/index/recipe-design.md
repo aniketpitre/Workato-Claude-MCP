@@ -1,6 +1,6 @@
 # Recipe design
 
-195 pages. Paths are relative to the repository root.
+206 pages. Paths are relative to the repository root.
 
 
 ## Recipe design
@@ -143,6 +143,17 @@
 - **Handling YAML** - `kb/docs/en/features/handling-yaml.md` - Learn how Workato handles YAML content, using YAML tools by Workato to parse files and extract structured values during recipe execution.
 - **Workato Logging Service** - `kb/docs/en/features/logging-service.md` - Workato Logging Service provides centralized storage to collect, search, and filter recipe log entries using the Logger by Workato connector.
 - **Lookup tables by Workato** - `kb/docs/en/features/lookup-tables.md` - Lookup tables let Workato recipes store, reference, and manage frequently used data in a table of entry rows and value columns, like a cross-reference.
+- **Workato connectors - Lookup tables - Add entries action (Batch)** - `kb/docs/en/features/lookup-tables/add-entries-action.md` - Use the Add entries batch action in the Lookup tables by Workato connector to add new entries to a Lookup table in batches.
+- **Workato connectors - Lookup tables - Add entry action** - `kb/docs/en/features/lookup-tables/add-entry-action.md` - Use the Add entry action in the Lookup tables by Workato connector to add a new entry to an existing Lookup table.
+- **Workato connectors - Lookup tables - Delete entry action** - `kb/docs/en/features/lookup-tables/delete-entry-action.md` - Use the Delete entry action in the Lookup tables by Workato connector to delete a single entry from a Lookup table.
+- **Workato connectors - Lookup tables - Delete multiple entries action (Batch)** - `kb/docs/en/features/lookup-tables/delete-multiple-entries-action.md` - Use the Delete multiple entries batch action in the Lookup tables by Workato connector to delete multiple entries from a Lookup table.
+- **Workato connectors - Lookup tables - Get all entries action (Batch)** - `kb/docs/en/features/lookup-tables/get-all-entries-action.md` - Use the Get all entries batch action in the Lookup tables by Workato connector to return all entries from a Lookup table.
+- **Workato connectors - Lookup tables - Lookup entry action** - `kb/docs/en/features/lookup-tables/lookup-entry-action.md` - Use the Lookup entry action in the Lookup tables by Workato connector to search for a Lookup table entry by its column values and return the first entry that matches the search criteria.
+- **Workato connectors - Lookup tables - Lookup table quotas** - `kb/docs/en/features/lookup-tables/lookup-table-quotas.md` - Reference the Lookup table quotas page to review the platform quotas that apply to Lookup tables and the Lookup tables by Workato connector.
+- **Workato connectors - Lookup tables by Workato** - `kb/docs/en/features/lookup-tables/lookup-tables-connector.md` - Use the Lookup tables by Workato connector to read from and write to Lookup tables at runtime inside your recipes.
+- **Workato connectors - Lookup tables - Search entries action (Batch)** - `kb/docs/en/features/lookup-tables/search-entries-action.md` - Use the Search entries batch action in the Lookup tables by Workato connector to search for Lookup table entries by their column values and return a list of all entries that match the search criteria.
+- **Workato connectors - Lookup tables - Truncate table action** - `kb/docs/en/features/lookup-tables/truncate-table-action.md` - Use the Truncate table action in the Lookup tables by Workato connector to permanently delete all of a Lookup table's entries.
+- **Workato connectors - Lookup tables - Update entry action** - `kb/docs/en/features/lookup-tables/update-entry-action.md` - Use the Update entry action in the Lookup tables by Workato connector to update the contents of an existing entry.
 - **Message template by Workato** - `kb/docs/en/features/message-template.md` - Message template by Workato lets you build reusable Mustache templates that generate HTML, text, JSON, and XML messages for your recipes.
 - **XML tools by Workato - Parse XML document (Deprecated) action** - `kb/docs/en/features/parse-xml-action.md` - This action extracts data from XML and converts it into datapills for use in recipes. This action is deprecated.
 - **XML tools by Workato - Parse XML document action** - `kb/docs/en/features/parse-xml-document.md` - This action converts an XML document into structured output for use in recipes, with optional streaming for large payloads.

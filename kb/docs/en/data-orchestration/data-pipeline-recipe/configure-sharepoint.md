@@ -405,7 +405,7 @@ The following considerations apply to schema and data types when you sync data f
 
 ### Nested data
 
-Parquet and Avro files can contain nested objects and repeated fields (arrays). Workato serializes these as JSON in a single column rather than flattening them into individual columns. For Avro files, this also applies to maps and to union fields that can hold more than one non-null type.
+Parquet and Avro files can contain nested objects and repeated fields (arrays). Workato serializes these nested objects as JSON in a single column rather than flattening them into individual columns. For Avro files, this also applies to maps and to union fields that can hold more than one non-null type.
 
 Workato extracts Avro `bytes` and `fixed` values as Base64-encoded strings. Values that use the `decimal` logical type are extracted as decimals.
 
@@ -450,6 +450,12 @@ Data pipelines read files from SharePoint Online document libraries only. Struct
 ### One site and document library for each pipeline
 
 Each pipeline reads from the single site and document library you select. The pipeline doesn't aggregate files across multiple sites or enumerate every file in your tenant.
+
+### Avro compression and block size limits
+
+Avro files must be uncompressed or compressed with `deflate`, `bzip2`, or `snappy`. Files compressed with `xz` or `zstandard` fail to sync.
+
+Each data block in an Avro file must be `32` MB or smaller as stored in the file. Workato fails a file that contains a larger block. Rewrite the file with a smaller block size to sync it.
 
 ### Minimum sync frequency
 

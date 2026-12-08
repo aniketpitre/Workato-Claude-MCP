@@ -1,5 +1,56 @@
 # Workato docs knowledge base - change log
 
+## 2026-12-08T14:35:12+00:00 (incremental)
+
+- Pages: 4607 | added 11 | changed 32 | removed 1
+- Added:
+  - https://docs.workato.com/en/features/lookup-tables/add-entries-action.md
+  - https://docs.workato.com/en/features/lookup-tables/add-entry-action.md
+  - https://docs.workato.com/en/features/lookup-tables/delete-entry-action.md
+  - https://docs.workato.com/en/features/lookup-tables/delete-multiple-entries-action.md
+  - https://docs.workato.com/en/features/lookup-tables/get-all-entries-action.md
+  - https://docs.workato.com/en/features/lookup-tables/lookup-entry-action.md
+  - https://docs.workato.com/en/features/lookup-tables/lookup-table-quotas.md
+  - https://docs.workato.com/en/features/lookup-tables/lookup-tables-connector.md
+  - https://docs.workato.com/en/features/lookup-tables/search-entries-action.md
+  - https://docs.workato.com/en/features/lookup-tables/truncate-table-action.md
+  - https://docs.workato.com/en/features/lookup-tables/update-entry-action.md
+- Changed:
+  - https://docs.workato.com/en/agentic/agent-studio/conversations.md
+  - https://docs.workato.com/en/api-mgmt/api-developer-portal.md
+  - https://docs.workato.com/en/api-mgmt/configure-developer-portal.md
+  - https://docs.workato.com/en/api-mgmt/custom-domain-portal.md
+  - https://docs.workato.com/en/api-mgmt/custom-domain.md
+  - https://docs.workato.com/en/connectors/recipe-functions/actions/call-recipe-function-asynchronously.md
+  - https://docs.workato.com/en/connectors/recipe-functions/guides/walkthrough.md
+  - https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-blob.md
+  - https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-cloud.md
+  - https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-drive.md
+  - https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-onedrive.md
+  - https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-s3.md
+  - https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-sftp.md
+  - https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-sharepoint.md
+  - https://docs.workato.com/en/data-tables/connector/search-records-action.md
+  - https://docs.workato.com/en/data-tables/data-table-connector.md
+  - https://docs.workato.com/en/features/callable-recipes/wait-for-async-action.md
+  - https://docs.workato.com/en/features/json-transformation-action.md
+  - https://docs.workato.com/en/features/json-transformations.md
+  - https://docs.workato.com/en/features/lookup-tables.md
+  - https://docs.workato.com/en/features/sql-transformations-actions.md
+  - https://docs.workato.com/en/features/sql-transformations-avro-parquet.md
+  - https://docs.workato.com/en/features/sql-transformations-cdc.md
+  - https://docs.workato.com/en/features/sql-transformations-data-enrichment.md
+  - https://docs.workato.com/en/features/sql-transformations-data-source-setting.md
+  - https://docs.workato.com/en/features/sql-transformations-data-validation-cleansing.md
+  - https://docs.workato.com/en/features/sql-transformations-output-setting.md
+  - https://docs.workato.com/en/features/sql-transformations-query-setting.md
+  - https://docs.workato.com/en/features/sql-transformations.md
+  - https://docs.workato.com/en/privileges.md
+  - https://docs.workato.com/en/recipes/long-actions.md
+  - https://docs.workato.com/en/security/data-protection/data-retention.md
+- Removed:
+  - https://docs.workato.com/en/features/sql-transformations-output-fields.md
+
 ## 2026-12-07T13:40:54+00:00 (incremental)
 
 - Pages: 4597 | added 0 | changed 4 | removed 0

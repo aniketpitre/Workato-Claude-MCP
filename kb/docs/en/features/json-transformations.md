@@ -9,7 +9,9 @@ description: >-
 
 The **JSON Transformations by Workato** connector allows you to transform JSON data from one or more sources using jq, a lightweight query language that filters, extracts, and reshapes JSON data. You can choose a data source, define a jq expression, and format the output for downstream steps.
 
-This connector doesn't require authentication or a connection setup.
+## Connection setup
+
+JSON Transformations by Workato is a built-in connector. It doesn't require authentication or connection setup.
 
 ## Key capabilities
 
@@ -23,6 +25,6 @@ You can use this connector to perform the following tasks:
 
 This connector supports the following action:
 
-- [JSON transformation action](/en/features/json-transformation-action)
+- [Transform JSON data action](/en/features/json-transformation-action)
 
 ---

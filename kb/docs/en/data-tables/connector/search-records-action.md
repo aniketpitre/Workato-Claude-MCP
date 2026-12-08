@@ -30,7 +30,7 @@ The **Search records** batch action retrieves a list of entries that match the s
 
 ## Recreate Lookup table behavior
 
-The **Data tables** connector doesn't include the [Get all entries](/en/features/lookup-tables#get-all-entries-action-batch) or [Lookup entry](/en/features/lookup-tables#lookup-entry-action) actions from the **Lookup tables** connector.
+The **Data tables** connector doesn't include the [Get all entries](/en/features/lookup-tables/get-all-entries-action) or [Lookup entry](/en/features/lookup-tables/lookup-entry-action) actions from the **Lookup tables** connector.
 
 You can recreate similar behavior using the **Search records** action, though the results and structure may differ:
 

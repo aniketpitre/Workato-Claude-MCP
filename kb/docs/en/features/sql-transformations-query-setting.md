@@ -537,7 +537,7 @@ Other functions
 ## Read next
 
 1. [Configure your output](/en/features/sql-transformations-output-setting)
-2. [Output fields](/en/features/sql-transformations-output-fields)
+2. [Output fields](/en/features/sql-transformations-actions#output-fields)
 
 > **SAMPLE USE CASES**
 > 

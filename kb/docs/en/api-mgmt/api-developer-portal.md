@@ -21,7 +21,7 @@ The portal supports two authentication modes:
 Administrators configure branding, manage client access, and set up authentication. Refer to the following guides:
 
 - [Configure the developer portal](/en/api-mgmt/configure-developer-portal)
-- [Custom domain](/en/api-mgmt/custom-domain-portal)
+- [Custom domain for the API developer portal](/en/api-mgmt/custom-domain-portal)
 - [JIT user settings](/en/api-mgmt/developer-portal-jit)
 
 ## For clients

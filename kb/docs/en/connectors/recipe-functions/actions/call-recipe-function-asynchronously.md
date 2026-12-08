@@ -39,7 +39,7 @@ When using this action, note that:
      - Data to pass back to the parent recipe
   2. In the **recipe function**:
      
-     1. Add a [Add a lookup table entry action](/en/features/lookup-tables#add-entry-action) step.
+     1. Add a [Add a lookup table entry action](/en/features/lookup-tables/add-entry-action) step.
         
      2. Select the lookup table you created in step 1.
         
@@ -56,7 +56,7 @@ When using this action, note that:
         
      2. Add a [Wait for async calls action](/en/connectors/recipe-functions/actions/wait-for-async-calls) step and configure it to wait for the recipe function to finish.
         
-     3. Add a [Search for lookup table entries action](/en/features/lookup-tables#search-entries-action-batch) step and configure it to retrieve the entry added by the recipe function.
+     3. Add a [Search for lookup table entries action](/en/features/lookup-tables/search-entries-action) step and configure it to retrieve the entry added by the recipe function.
         
      
      The parent recipe should look similar to this:

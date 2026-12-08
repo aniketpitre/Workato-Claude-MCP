@@ -113,7 +113,7 @@ In this example, the query output is stored in Workato FileStorage with the file
 
 ## Read next
 
-1. [Output fields](/en/features/sql-transformations-output-fields)
+1. [Output fields](/en/features/sql-transformations-actions#output-fields)
 
 > **SAMPLE USE CASES**
 > 
