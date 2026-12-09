@@ -1,6 +1,6 @@
 # Developer API
 
-42 pages. Paths are relative to the repository root.
+43 pages. Paths are relative to the repository root.
 
 
 ## Developer API
@@ -49,4 +49,5 @@
 - **Developer API - Workspace collaborators** - `kb/docs/en/workato-api/team.md` - Reference for the Workato workspace collaborators API to invite, list, update, and delete collaborators and manage their roles.
 - **Developer API - Test Automation** - `kb/docs/en/workato-api/test-automation.md` - Reference for the Workato Test Automation API to run recipe test cases and poll run requests by manifest, project, folder, or recipe.
 - **Developer API - Workspace details** - `kb/docs/en/workato-api/users.md` - Reference for the Developer API workspace details resource, with the GET /api/users/me endpoint that returns details about your workspace.
+- **Developer API - Workspace web search** - `kb/docs/en/workato-api/workspace-web-search.md` - Workspace web search API endpoints to get, enable, and disable web search for Agent Studio genies.
 - **Developer API - XChange** - `kb/docs/en/workato-api/xchange.md` - Reference for the Workato XChange API to browse and create packages, review and approve versions, publish to the private library, distribute packages, manage sharing links, and view installation analy

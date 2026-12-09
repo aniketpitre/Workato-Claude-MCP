@@ -238,6 +238,7 @@ POST https://YOUR_DATA_CENTER/api/agentic/genies
 | response\_mode | **string** _optional_ | Controls how the genie is triggered in a channel. Accepted values are `on_mention` or `helpdesk`. Defaults to `on_mention`. Deprecated in favor of `triggers[]`. Ignored when you send `triggers[]`. |
 | channel\_whitelist | **string\[\]** _optional_ | An array of Slack channel IDs the genie is permitted to respond in. Only applies when `channel_scope` is `specific`. Defaults to `[]`. Deprecated in favor of `triggers[]`. Ignored when you send `triggers[]`. |
 | triggers | **array of object** _optional_ | The chat triggers of the genie. The server generates an `id` for each entry. Refer to [Genie triggers](#genie-triggers) for the schema, validation rules, and legacy field behavior. |
+| web\_search\_enabled | **boolean** _optional_ | Enables or disables web search for the genie. The genie searches the web only when this setting and the [workspace setting](/en/workato-api/workspace-web-search#update-the-workspace-web-search-setting) are both enabled. Setting this to `true` when web search isn't enabled for the workspace returns `403` with the message "Web search is not enabled for this workspace". Defaults to `false`. |
 
 ##### Code Interpreter behavior
 
@@ -367,6 +368,7 @@ PUT https://YOUR_DATA_CENTER/api/agentic/genies/:id
 | response\_mode | **string** _optional_ | Controls how the genie is triggered in a channel. Accepted values are `on_mention` or `helpdesk`. Deprecated in favor of `triggers[]`. Ignored when you send `triggers[]`. |
 | channel\_whitelist | **string\[\]** _optional_ | An array of Slack channel IDs the genie is permitted to respond in. Only applies when `channel_scope` is `specific`. Pass an empty array to clear the list. Deprecated in favor of `triggers[]`. Ignored when you send `triggers[]`. |
 | triggers | **array of object** _optional_ | The complete list of chat triggers for the genie. This replaces all existing triggers atomically. Refer to [Genie triggers](#genie-triggers) for the replacement semantics, validation rules, and legacy field behavior. |
+| web\_search\_enabled | **boolean** _optional_ | Enables or disables web search for the genie. The genie searches the web only when this setting and the [workspace setting](/en/workato-api/workspace-web-search#update-the-workspace-web-search-setting) are both enabled. Setting this to `true` when web search isn't enabled for the workspace returns `403` with the message "Web search is not enabled for this workspace". |
 
 ##### Code Interpreter behavior
 
@@ -497,6 +499,8 @@ Channel configuration fields are returned with the default values when no explic
 
 The response includes a `Deprecation: true` header. The top-level `connection_id`, `custom_oauth_key_id`, and channel fields are deprecated. Use `triggers[]` instead.
 
+`web_search_enabled` shows the genie's web search setting. `web_search_available` shows whether web search is enabled for the workspace.
+
 ```json
 {
   "id": "gin-ZWSMPR4a-TaG7S9",
@@ -534,6 +538,8 @@ The response includes a `Deprecation: true` header. The top-level `connection_id
   "active_recipes_count": 0,
   "inactive_skills_count": 5,
   "code_interpreter_enabled": true,
+  "web_search_enabled": false,
+  "web_search_available": true,
   "custom_oauth_key_id": 5678,
   "connection_id": null,
   "folders": [

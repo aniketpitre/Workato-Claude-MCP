@@ -19,7 +19,7 @@ Complete the following steps to create a route. The fields depend on the route t
 
 > **ROUTE ID NAMING FOR CLAUDE DESKTOP**
 > 
-> Claude Desktop only accepts route IDs that resemble Claude model IDs, such as `claude-sonnet-4-5` or the generic `anthropic/claude`. Model Gateway generates the route ID from the route name, so name the route after the models it uses if you plan to connect Claude Desktop. Refer to [Connect Anthropic-compatible clients](/en/ai-gateway/connect-clients#connect-anthropic-compatible-clients) for more information.
+> Claude Desktop only accepts route IDs that resemble Claude model IDs, such as `claude-sonnet-4-5` or the generic `anthropic/claude`. Model Gateway generates the route ID from the route name. [Change the route ID](#change-the-route-id) if the route ID doesn't resemble a Claude model ID. Refer to [Connect Anthropic-compatible clients](/en/ai-gateway/connect-clients#connect-anthropic-compatible-clients) for more information.
 
 **Direct**
 
@@ -125,7 +125,28 @@ Click a route in the **Routes** list to open its details page. The details panel
 - **Description**: An optional description for the route. Click **Edit** to add or change it.
 - **Created**: The date and time the route was created.
 
-Click the edit icon next to the route name to rename the route.
+Click the edit icon next to the route name to rename the route. Renaming a route doesn't change its route ID, so applications that call the route keep working.
+
+Click **View example request** to view a sample request for the route in cURL or Python. Refer to [Copy an example request](/en/ai-gateway/test-route#copy-an-example-request).
+
+### Change the route ID
+
+Applications call a route by its route ID.
+
+> **REQUESTS WITH THE PREVIOUS ROUTE ID FAIL**
+> 
+> Requests that still use the current route ID fail after you change it. Update those clients to use the changed route ID, including client settings that store it, such as `ANTHROPIC_MODEL` for Claude Code. Refer to [Connect clients](/en/ai-gateway/connect-clients) for more information.
+
+Complete the following steps to change the route ID:
+
+1. Go to **Model Gateway > Routes** and click the route you plan to update.
+   
+2. Click **Rename** under the route ID.
+   
+3. Enter the new ID in the **Route ID** field.
+   
+4. Click **Rename**.
+   
 
 ## Edit a route
 

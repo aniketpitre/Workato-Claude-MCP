@@ -62,7 +62,9 @@ Complete the following steps to publish or unpublish an asset from the registry:
 
 ## Registry access
 
-Control plane AI registry provides access control through a **User portal** and **Registry MCP**. The **User portal** enables you to configure a portal name and URL for the Control plane AI registry. The **Registry MCP** enables you to connect MCP-compatible clients and agents to your registry.
+Control plane AI registry provides access control through a **User portal** and **Registry MCP**. The **User portal** enables you to configure the portal name and URL. The **Registry MCP** enables you to connect MCP-compatible clients and agents to your registry.
+
+End users sign in to the User portal through the authentication configured in **End user access > SAML-based SSO authentication**. Refer to [User group authentication](/en/control-plane/user-groups#user-group-authentication) for more information.
 
 ### Configure User portal settings
 
@@ -80,14 +82,16 @@ Complete the following steps to access the **User portal** settings:
    
 6. Click **User portal**.
    
-7. Provide a name for the portal in the **Portal name** field. This is displayed as the header name in your portal.
+7. Provide a name for the portal in the **Portal name** field of the **General** section. This is displayed as the header name in your portal.
    
-   ![Configure User portal settings](/assets/user-portal.DF9o4TBW.png)_Configure **User portal** settings_
+   ![Configure User portal settings](/assets/user-portal.CRRCqZKt.png)_Configure **User portal** settings_
    
-8. Enter the URL you plan to use in the **Portal URL** field. This is the URL used to access your portal.
+8. Enter a subdomain in the **Portal URL** field. Users access your portal at `https://<subdomain>.registry.workato.ai`. Click **Copy** to copy the full URL.
    
 9. Click **Save changes**.
    
+10. Optional. Click **Go to portal** to open the portal in a new tab.
+    
 
 ### Access Registry MCP
 

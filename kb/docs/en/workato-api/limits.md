@@ -83,6 +83,7 @@ In addition, Developer API resources have the following rate and payload quotas:
 | **Workspace collaborators** | POST | Invite a collaborator: [/api/member\_invitations](/en/workato-api/team.html#invite-collaborator) | 60 requests per minute Additionally, you can send one request per user and workspace ID every 20 minutes to this endpoint. |
 | **Workspace collaborators** | All | All other Workspace collaborators endpoints | 60 requests per minute |
 | **Workspace details** | All | All [Workspace details](/en/workato-api/users.html) endpoints | 60 requests per minute |
+| **Workspace details** | All | All [Workspace web search](/en/workato-api/workspace-web-search.html) endpoints | 10 requests per second |
 | **Workato Identity IAM** | All | All [Workato Identity IAM](/en/workato-api/workato-identity-iam.html) endpoints | 60 requests per minute |
 | **Cross-workspace sharing** | Read | All read [Cross-workspace sharing](/en/workato-api/cross-workspace-sharing.html) endpoints | 600 requests per minute |
 | **Cross-workspace sharing** | Write | All write [Cross-workspace sharing](/en/workato-api/cross-workspace-sharing.html) endpoints | 60 requests per minute |

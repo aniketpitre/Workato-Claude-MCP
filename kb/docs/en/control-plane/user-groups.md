@@ -44,17 +44,21 @@ End users sign in with their email address and password by default. You can defi
 
 Complete the following steps to define user group authentication settings for a Control plane environment:
 
-1. Go to **End user access > SAML identity providers**.
+1. Go to **End user access > SAML-based SSO authentication**.
    
-2. Click **\+ Set up new provider**.
+2. Enable the **SAML-based SSO authentication** toggle.
    
-3. Go to the **Enforce SAML authentication for** section and select either **All domains** or **Selected domains**. You must enter multiple domains separated by commas in the **Specify domains** field if you choose **Selected domains**.
+3. Click **\+ Set up identity provider**.
    
-4. Go to the **SP Entity ID** field and click **Copy**. You must add this value to your IdP to configure SAML SSO.
+4. Enter a name to identify the IdP in the **Identity provider (IdP) name** field.
    
-5. Go to the **ACS (Reply) URL** field and click **Copy**. You must add this value to your IdP to configure SAML SSO.
+5. Go to the **Enforce SAML authentication for** section and select either **All domains** or **Selected domains**. You must enter multiple domains separated by commas in the **Specify domains** field if you choose **Selected domains**.
    
-6. Go to the **Do you have your identity provider metadata URL?** section and select the option that applies to you.
+6. Go to the **SP Entity ID** field and click **Copy**. You must add this value to your IdP to configure SAML SSO.
+   
+7. Go to the **ACS (Reply) URL** field and click **Copy**. You must add this value to your IdP to configure SAML SSO.
+   
+8. Go to the **Do you have your identity provider metadata URL?** section and select the option that applies to you.
    
    **Yes: You have your identity provider metadata URL**
    
@@ -90,6 +94,6 @@ Complete the following steps to define user group authentication settings for a 
       - **Okta**: Go to your Okta app's **Sign On** tab and scroll to **SAML Signing Certificates**. Click **Actions** next to the active certificate and click **Download certificate**. Open the downloaded `.cer` or `.pem` file in your text editor to copy the certificate.
       - **OneLogin**: Go to the **SSO** section and click **More Actions**. Right-click **SAML Metadata** and select **Copy link address**.
    
-7. Click **Setup**.
+9. Click **Setup**.
 
 ---

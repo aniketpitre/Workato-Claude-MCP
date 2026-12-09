@@ -12,14 +12,14 @@ Search: `python3 kb/search.py "<query>"`. Read a page: open its path below.
 | Data orchestration | 118 | [index/data-orchestration.md](index/data-orchestration.md) |
 | Prebuilt MCP servers | 94 | [index/prebuilt-mcp-servers.md](index/prebuilt-mcp-servers.md) |
 | Connector SDK | 93 | [index/connector-sdk.md](index/connector-sdk.md) |
-| Agent Studio | 78 | [index/agent-studio.md](index/agent-studio.md) |
+| Agent Studio | 79 | [index/agent-studio.md](index/agent-studio.md) |
 | Workflow apps | 76 | [index/workflow-apps.md](index/workflow-apps.md) |
 | API platform | 68 | [index/api-platform.md](index/api-platform.md) |
 | Organization & workspaces | 54 | [index/organization-workspaces.md](index/organization-workspaces.md) |
 | Workbot | 43 | [index/workbot.md](index/workbot.md) |
+| Developer API | 43 | [index/developer-api.md](index/developer-api.md) |
 | Embedded API | 42 | [index/embedded-api.md](index/embedded-api.md) |
 | On-prem | 42 | [index/on-prem.md](index/on-prem.md) |
-| Developer API | 42 | [index/developer-api.md](index/developer-api.md) |
 | Security and governance | 41 | [index/security-and-governance.md](index/security-and-governance.md) |
 | Accelerators | 38 | [index/accelerators.md](index/accelerators.md) |
 | AgentX Support | 36 | [index/agentx-support.md](index/agentx-support.md) |

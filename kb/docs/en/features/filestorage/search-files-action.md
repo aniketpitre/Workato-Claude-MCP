@@ -5,13 +5,13 @@ description: >-
   directories and subdirectories in Workato FileStorage.
 ---
 
-# Workato FileStorage - Search files action
+# Workato FileStorage - Search files action (Batch)
 
 This action searches directories and subdirectories in [Workato FileStorage](/en/features/workato-filestorage) and returns a list of files with names that match a specified condition. This is useful for grouping and processing files. The action supports pagination to retrieve large lists of files.
 
 If you select a directory but do not specify a condition to match, the action lists all files under a directory and its subdirectories.
 
-![Search files in FileStorage action](/assets/filestorage-search-files.2qxRBLRb.png) _Search files in FileStorage action_
+![Search files in FileStorage action](/assets/filestorage-search-files.CB3SeN69.png) _Search files in FileStorage action_
 
 > **FILE AND DIRECTORY ACCESS**
 > 

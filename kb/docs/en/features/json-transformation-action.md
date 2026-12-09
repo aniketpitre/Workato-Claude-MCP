@@ -18520,7 +18520,7 @@ Complete the following requirements before you configure SAP Concur as a data pi
 - Credentials for your chosen authentication method:
   - **Authorization code grant**: A SAP Concur user who can authorize the connection through the browser sign-in flow, plus a custom OAuth profile in Workato that stores your client ID and client secret.
   - **Password grant**: Your SAP Concur username and password, plus the client ID and client secret from your OAuth application.
-  - **Refresh token grant**: A refresh token generated from a company request token, plus the client ID and client secret from your OAuth application.
+  - **Refresh token grant**: A company UUID and company request token, or a refresh token generated from them, plus the client ID and client secret from your OAuth application.
 
 > **CONNECTION TYPE DETERMINES OBJECT AVAILABILITY**
 > 
@@ -18532,7 +18532,7 @@ SAP Concur data pipelines support OAuth 2.0 authentication through the following
 
 - **Authorization code grant**: Authorizes the connection through the SAP Concur browser sign-in flow. Select this method to authenticate as the signing-in user without storing a username and password in Workato.
 - **Password grant**: Authenticates with your SAP Concur username and password, plus your OAuth application's client ID and client secret. A password grant connection is user-typed. Use this method to sync the `payment_type` object.
-- **Refresh token grant**: Authenticates with a refresh token generated from a company request token, plus your OAuth application's client ID and client secret. A refresh token grant connection is company-typed. Use this method to sync the `user` object.
+- **Refresh token grant**: Authenticates with a refresh token, or with a company UUID and company request token that Workato exchanges for a refresh token, plus your OAuth application's client ID and client secret. A refresh token grant connection is company-typed. Use this method to sync the `user` object.
 
 The connection's token type determines which objects it can sync. No single connection syncs both `user` and `payment_type`. Refer to [Connection type determines object availability](#connection-type-determines-object-availability) for more information.
 
@@ -18624,15 +18624,20 @@ All authentication methods require an OAuth 2.0 application in your SAP Concur i
 
 ### Refresh token grant
 
-Use the refresh token grant authentication method for production instances. Contact your Concur account manager to receive refresh token credentials.
+Use the refresh token grant authentication method for production instances. Refresh token grant supports the following methods to supply a refresh token:
+
+- **Enter refresh token**: Enter a refresh token you [obtained](#obtain-a-refresh-token) from SAP Concur using an API client, such as Postman or cURL.
+- **Exchange company request token**: Enter your company UUID and company request token. Workato exchanges these values with SAP Concur for an access token and refresh token when you connect.
+
+Both methods require a [company request token](#generate-a-company-request-token).
 
 #### Generate a company request token
 
-A company request token is a temporary, one-time authentication password used by administrators to connect external apps to the SAP Concur.
+A company request token is a temporary authentication password used by administrators to connect external apps to SAP Concur.
 
 Complete the following steps to generate a company request token:
 
-1. Go to the SAP Concur admin panel, and click **Administration > Company > Authentication Admin**.
+1. Go to the SAP Concur admin panel and click **Administration > Company > Authentication Admin**.
    
 2. Select **Company Request Token** from the menu.
    
@@ -18647,12 +18652,14 @@ Complete the following steps to generate a company request token:
    
    > **TOKEN EXPIRATION**
    > 
-   > The company request token expires after 24 hours. You must regenerate the token if you don't complete the next steps within 24 hours.
+   > The company request token expires after 24 hours. You must regenerate the token if you don't connect to Workato or obtain a refresh token within 24 hours.
    
 6. Click **OK** to close the dialog.
    
 
 #### Obtain a refresh token
+
+Complete the steps in this section only if you plan to use the **Enter refresh token** method. Skip to [Connect to SAP Concur using refresh token grant](#refresh-token-grant-connect) if you plan to use **Exchange company request token**.
 
 Complete the following steps to obtain a refresh token using your company request token:
 
@@ -18694,20 +18701,39 @@ Complete the following steps to connect to SAP Concur using refresh token grant 
    
 4. Use the first **Location** drop-down menu to select the project or folder to store your connection.
    
-5. Use the **Implementation instance** drop-down menu to select whether you're connecting to a Concur implementation server. Select **Yes** if connecting to an implementation server. Defaults to **No** for existing connections.
+5. Use the **Connection type** drop-down menu to specify whether this is a cloud or on-prem connection.
    
-6. Use the **Authentication type** drop-down menu to select **Refresh token grant**.
+6. Use the **Implementation instance** drop-down menu to select whether you're connecting to a Concur implementation server. Select **Yes** if connecting to an implementation server. Defaults to **No** for existing connections.
    
-7. Use the second **Location** drop-down menu to select the location of your Concur implementation server.
+7. Use the **Authentication type** drop-down menu to select **Refresh token grant**.
    
-8. Enter the [client ID](#create-an-oauth-2-0-application) from your application in the **Client ID** field.
+8. Use the **Refresh token source** drop-down menu to select **Enter refresh token** or **Exchange company request token**.
    
-9. Enter the [client secret](#create-an-oauth-2-0-application) from your application in the **Client secret** field.
+9. Use the second **Location** drop-down menu to select the location of your Concur implementation server.
    
-10. Enter the [refresh token](#obtain-a-refresh-token) from your application in the **Refresh token** field.
+10. Enter the [client ID](#create-an-oauth-2-0-application) from your application in the **Client ID** field.
     
-11. Click **Connect**.
+11. Enter the [client secret](#create-an-oauth-2-0-application) from your application in the **Client secret** field.
     
+12. Enter the credentials for the refresh token source you selected:
+    
+    - **Enter refresh token**: Enter the [refresh token](#obtain-a-refresh-token) in the **Refresh token** field.
+    - **Exchange company request token**: Enter the [company UUID](#generate-a-company-request-token) in the **Company UUID** field and the [company request token](#generate-a-company-request-token) in the **Company request token** field.
+13. Click **Connect**.
+    
+
+#### Token refresh and expiration
+
+Workato refreshes the access token automatically when it expires and stores the refresh token SAP Concur returns. If you use **Exchange company request token**, Workato clears the company request token from the connection after the exchange.
+
+SAP Concur refresh tokens are valid for six months. Complete the following steps to reconnect if the refresh token expires:
+
+1. Sign in to SAP Concur and [generate a new company request token](#generate-a-company-request-token).
+   
+2. Edit the SAP Concur connection in Workato and enter the new values in the **Company UUID** and **Company request token** fields. Alternatively, [obtain a new refresh token](#obtain-a-refresh-token) and enter it in the **Refresh token** field.
+   
+3. Click **Connect**.
+   
 
 ### Password grant
 
@@ -18727,21 +18753,23 @@ Complete the following steps to connect to SAP Concur using password grant authe
    
 4. Use the first **Location** drop-down menu to select the project or folder to store your connection.
    
-5. Use the **Implementation instance** drop-down menu to select whether you're connecting to a Concur implementation server. Select **Yes** if connecting to an implementation server. Defaults to **No** for existing connections.
+5. Use the **Connection type** drop-down menu to specify whether this is a cloud or on-prem connection.
    
-6. Use the **Authentication type** drop-down menu to select **Password grant**.
+6. Use the **Implementation instance** drop-down menu to select whether you're connecting to a Concur implementation server. Select **Yes** if connecting to an implementation server. Defaults to **No** for existing connections.
    
-7. Enter your SAP Concur **Username**.
+7. Use the **Authentication type** drop-down menu to select **Password grant**.
    
-8. Enter your SAP Concur **Password**.
+8. Enter your SAP Concur **Username**.
    
-9. Use the second **Location** drop-down menu to select the location of your Concur implementation server.
+9. Enter your SAP Concur **Password**.
    
-10. Enter the **Client ID** from your application.
+10. Use the second **Location** drop-down menu to select the location of your Concur implementation server.
     
-11. Enter the **Client secret** from your application.
+11. Enter the **Client ID** from your application.
     
-12. Click **Connect**.
+12. Enter the **Client secret** from your application.
+    
+13. Click **Connect**.
     
 
 ### Authorization code grant

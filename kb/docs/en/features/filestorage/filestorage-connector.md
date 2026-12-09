@@ -13,13 +13,17 @@ The FileStorage connector enables you to store, manage, and process files direct
 > 
 > Currently, all users in a workspace can access all FileStorage files and directories in the workspace when they use the [FileStorage connector](/en/features/filestorage/filestorage-connector). Workato does not restrict access based on role unless the files are accessed from the [FileStorage UI](/en/features/filestorage/filestorage-console#rbac).
 
+## Connection setup
+
+Workato FileStorage is a built-in connector. It doesn't require authentication or connection setup.
+
 ## Triggers
 
 The **Workato FileStorage** connector allows you to work with files stored using the following recipe triggers:
 
-- [New CSV file (batch)](/en/features/filestorage/new-csv-file-trigger)
-- [New lines in CSV file (batch)](/en/features/filestorage/new-csv-lines-in-file-trigger)
-- [New file](/en/features/filestorage/new-file-trigger)
+- [New CSV file (Batch)](/en/features/filestorage/new-csv-file-trigger)
+- [New file (Real-time)](/en/features/filestorage/new-file-trigger)
+- [New lines in CSV file (Batch)](/en/features/filestorage/new-csv-lines-in-file-trigger)
 
 ## Actions
 
@@ -32,8 +36,9 @@ The **Workato FileStorage** connector allows you to work with the file storage e
 - [Delete file](/en/features/filestorage/delete-file-action)
 - [Generate shareable file link](/en/features/filestorage/generate-shareable-link-action)
 - [Get file contents](/en/features/filestorage/get-file-contents-action)
+- [Get lines from CSV file (Batch)](/en/features/filestorage/get-lines-csv-action)
 - [Rename/move file](/en/features/filestorage/rename-move-file-action)
-- [Search files](/en/features/filestorage/search-files-action)
+- [Search files (Batch)](/en/features/filestorage/search-files-action)
 
 ## Working with CSV files
 

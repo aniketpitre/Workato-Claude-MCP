@@ -1,6 +1,6 @@
 # Agent Studio
 
-78 pages. Paths are relative to the repository root.
+79 pages. Paths are relative to the repository root.
 
 
 ## Agent Studio
@@ -74,6 +74,7 @@
 - **Knowledge bases** - `kb/docs/en/agentic/agent-studio/knowledge-bases/knowledge-bases.md` - Learn how knowledge bases serve as a genie's memory, storing policies, documentation, and conversation history for grounded responses.
 - **Knowledge base retrieval prompting** - `kb/docs/en/agentic/agent-studio/knowledge-bases/retrieval-prompting.md` - Learn how to write retrieval instructions that tell a genie which knowledge base to search and prevent loops and wasted context tokens.
 - **Plan your genie scope** - `kb/docs/en/agentic/agent-studio/plan-genie-scope.md` - Learn how to scope a genie for reliability in Agent Studio by defining subdomains, designing for a user persona, and writing a focused job description.
+- **Agent Studio - Web search** - `kb/docs/en/agentic/agent-studio/web-search.md` - Give genies a built-in web search tool for real-time web information, with workspace and per-genie controls, citations, and a data residency acknowledgment.
 - **Skills** - `kb/docs/en/agentic/skills.md` - Learn how skills define workflows that AI agents invoke, letting genies and MCP servers take action and respond to end users in Workato.
 - **Design skills for databases** - `kb/docs/en/agentic/skills/design-skills-for-databases.md` - Design database skills by mapping how users naturally ask questions to the filters and parameters your data source uses to retrieve data.
 - **MCP server skills** - `kb/docs/en/agentic/skills/mcp-server-skills.md` - Add MCP server skills to a genie so it can call custom and common provider MCP servers and access external APIs without custom skill logic.

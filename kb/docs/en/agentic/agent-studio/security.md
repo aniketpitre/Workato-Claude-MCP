@@ -701,7 +701,7 @@ PII anonymization in genie workflows has three potential intervention points. Ea
 - **Layer 2**: Skills retrieve and anonymize data from external systems before the **Return response** step sends the result to the genie. The LLM receives anonymized data and reasons about it without seeing the original PII.
 - **Layer 3**: The LLM is instructed through the genie's job description to remove PII from user input or retrieved data before passing it to a skill or storing it. This is the most flexible layer but also the least reliable. It depends on LLM instruction-following rather than deterministic processing.
 
-Guardrails PII detection works with these layers. Guardrails are a genie-level control that detect PII in user input, tool input and output, and genie output. Guardrails block, redact, or tokenize detected PII based on the handling mode you select. Refer to [Guardrails](/en/agentic/agent-studio/guardrails/guardrails) for more information, and to [Combine Guardrails and genie workflow anonymization](#combine-guardrails-and-genie-workflow-anonymization) for how Guardrails and the layers apply to a genie workflow.
+Guardrails PII detection works with these layers. Guardrails are a genie-level control that detect PII in user input, tool input and output, and genie output. Guardrails refuse the request, redact the PII, or tokenize it based on the handling mode you select. Refer to [Guardrails](/en/agentic/agent-studio/guardrails/guardrails) for more information, and to [Combine Guardrails and genie workflow anonymization](#combine-guardrails-and-genie-workflow-anonymization) for how Guardrails and the layers apply to a genie workflow.
 
 ## Layer 1: Anonymization before knowledge base ingestion
 
@@ -852,7 +852,7 @@ Each PII type you detect uses one of the following handling modes. Choose the mo
 
 | Guardrails mode | Use case |
 | --- | --- |
-| [Block](/en/agentic/agent-studio/guardrails/guardrails#handling-modes) | The genie doesn't need the value. The genie refuses the request and the user must remove the PII. |
+| [Refuse](/en/agentic/agent-studio/guardrails/guardrails#handling-modes) | The genie doesn't need the value. The genie refuses the request and the user must remove the PII. |
 | [Redact](/en/agentic/agent-studio/guardrails/guardrails#handling-modes) | The genie requires the surrounding context but not the value. |
 | [Tokenize](/en/agentic/agent-studio/guardrails/guardrails#tokenization-behavior) | The genie must reason about or return the value, such as referencing a customer's email in a reply. |
 | [Log Only](/en/agentic/agent-studio/guardrails/guardrails#handling-modes) | Measure detection in the debug trace before you enforce a stricter mode. |
@@ -863,7 +863,7 @@ A support genie answers questions using closed tickets and looks up open tickets
 
 - **Knowledge ingestion with Layer 1**: Add a formula step that masks email addresses in the ticket body before the knowledge base step. For example, `description.gsub(/[\w.+-]+@[\w-]+\.[\w.]+/, "[EMAIL_REDACTED]")`, where `description` is the ticket body datapill.
 - **Ticket lookup skill with Layer 2**: Return only `subject`, `description`, and `status` in the **Return response** schema. Exclude `customer_name`, `email`, and `phone`.
-- **Guardrails**: Keep the default high-risk PII types, such as Social Security numbers and credit card numbers, set to **Block**. Turn on **Email addresses** and set it to **Tokenize** to allow users to paste an email into the chat for the genie to use in a reply without the LLM seeing the address.
+- **Guardrails**: Keep the default high-risk PII types, such as Social Security numbers and credit card numbers, set to **Refuse**. Turn on **Email addresses** and set it to **Tokenize** to allow users to paste an email into the chat for the genie to use in a reply without the LLM seeing the address.
 - **Job description with Layer 3**: Add the PII handling instructions from [How to implement Layer 3](#how-to-implement-layer-3) as a supplement for identifiers that Guardrails don’t cover, such as names if you haven’t enabled that PII type, or organization-specific data not matched by a [custom regex pattern](/en/agentic/agent-studio/guardrails/guardrails#custom-regex-patterns).
 
 Review the **Input Guardrails** and **Output Guardrails** steps in the debug trace to confirm which PII was detected and how it was handled. Review the job details for the skill recipe to confirm the **Return response** output.

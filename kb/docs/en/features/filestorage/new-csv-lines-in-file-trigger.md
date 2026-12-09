@@ -6,7 +6,7 @@ description: >-
   Workato FileStorage, returning the rows in batches.
 ---
 
-# Workato FileStorage - New lines in CSV file trigger (batch)
+# Workato FileStorage - New lines in CSV file trigger (Batch)
 
 This trigger is initiated immediately, in real time, when new lines are added to an existing CSV file in [Workato FileStorage](/en/features/workato-filestorage). The trigger returns rows and columns from the CSV file in [batches](/en/features/batch-processing).
 

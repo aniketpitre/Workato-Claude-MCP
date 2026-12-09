@@ -573,6 +573,13 @@ Base URL: `https://data-tables.workato.com`, except [Upload file](/en/workato-ap
 | --- | --- | --- |
 | GET | [/api/users/me](/en/workato-api/users#auth-user-details-get) | Get details. |
 
+### Workspace web search
+
+| Type | Resource | Description |
+| --- | --- | --- |
+| GET | [/api/agentic/workspace\_web\_search](/en/workato-api/workspace-web-search#get-the-workspace-web-search-setting) | Returns the workspace web search setting. |
+| PUT | [/api/agentic/workspace\_web\_search](/en/workato-api/workspace-web-search#update-the-workspace-web-search-setting) | Enables or disables web search for the workspace. |
+
 ### Workato Identity IAM
 
 | Type | Resource | Description |

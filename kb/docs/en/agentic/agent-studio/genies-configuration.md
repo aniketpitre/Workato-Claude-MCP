@@ -42,6 +42,7 @@ You can add additional components to further customize your genie for specific u
 | [Business approvals](/en/agentic/agent-studio/business-approvals) | Build skills with approval workflows to ensure that operations, such as provisioning access to an application, are reviewed by a designated approver before execution. | [Get started with Business approvals](/en/agentic/agent-studio/business-approvals#create-approval-request-action) |
 | [Agent orchestration](/en/agentic/agent-studio/agent-orchestration#agent-orchestration) | Enable your genies to work autonomously within recipes with assigned tasks. | [Get started with Agent orchestration](/en/agentic/agent-studio/agent-orchestration#assign-task-action) |
 | [Action board](/en/agentic/agent-studio/action-board) | Build a dashboard of KPI metrics for your genie. Action board is only available for genies using Workato GO as the chat interface. | [Get started with Action board](/en/agentic/agent-studio/action-board#create-a-kpi) |
+| [Web search](/en/agentic/agent-studio/web-search) | Give your genie a built-in tool to retrieve real-time information from the public web, with citations. | [Get started with Web search](/en/agentic/agent-studio/web-search#enable-for-genie) |
 
 ## Learn about genie performance
 

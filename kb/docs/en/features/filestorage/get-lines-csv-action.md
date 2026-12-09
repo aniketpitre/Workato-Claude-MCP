@@ -5,7 +5,7 @@ description: >-
   lines from a file in Workato FileStorage.
 ---
 
-# Workato FileStorage - Get lines from CSV file action (batch)
+# Workato FileStorage - Get lines from CSV file action (Batch)
 
 The **Get lines from CSV file** batch action allows you to retrieve a batch of lines from a CSV file in [Workato FileStorage](/en/features/workato-filestorage). This action returns 1,000 CSV lines by default and can fetch up to 50,000 records. Only files stored with a CSV column schema can be fetched.
 

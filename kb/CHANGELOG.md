@@ -1,5 +1,35 @@
 # Workato docs knowledge base - change log
 
+## 2026-12-09T16:55:33+00:00 (incremental)
+
+- Pages: 4609 | added 2 | changed 22 | removed 0
+- Added:
+  - https://docs.workato.com/en/agentic/agent-studio/web-search.md
+  - https://docs.workato.com/en/workato-api/workspace-web-search.md
+- Changed:
+  - https://docs.workato.com/en/agentic/agent-studio/genie-governance/pii-anonymization-patterns.md
+  - https://docs.workato.com/en/agentic/agent-studio/genies-configuration.md
+  - https://docs.workato.com/en/agentic/agent-studio/guardrails/guardrails.md
+  - https://docs.workato.com/en/agentic/agent-studio/security.md
+  - https://docs.workato.com/en/ai-gateway/connect-clients.md
+  - https://docs.workato.com/en/ai-gateway/routes.md
+  - https://docs.workato.com/en/ai-gateway/test-route.md
+  - https://docs.workato.com/en/connectors/concur.md
+  - https://docs.workato.com/en/control-plane/ai-registry.md
+  - https://docs.workato.com/en/control-plane/user-groups.md
+  - https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-sap-concur.md
+  - https://docs.workato.com/en/features/filestorage/filestorage-connector.md
+  - https://docs.workato.com/en/features/filestorage/get-lines-csv-action.md
+  - https://docs.workato.com/en/features/filestorage/new-csv-file-trigger.md
+  - https://docs.workato.com/en/features/filestorage/new-csv-lines-in-file-trigger.md
+  - https://docs.workato.com/en/features/filestorage/new-file-trigger.md
+  - https://docs.workato.com/en/features/filestorage/search-files-action.md
+  - https://docs.workato.com/en/features/json-transformation-action.md
+  - https://docs.workato.com/en/limits.md
+  - https://docs.workato.com/en/workato-api/agent-studio.md
+  - https://docs.workato.com/en/workato-api/limits.md
+  - https://docs.workato.com/en/workato-api/resources.md
+
 ## 2026-12-08T14:35:12+00:00 (incremental)
 
 - Pages: 4607 | added 11 | changed 32 | removed 1

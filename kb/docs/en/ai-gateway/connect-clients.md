@@ -19,39 +19,41 @@ Replace `<model-gateway-host>` with the host from the URL shown in the **Access 
 
 > **ROUTE ID NAMING**
 > 
-> Claude Desktop only accepts route IDs that resemble Claude model IDs, such as `claude-sonnet-4-5` or the generic `anthropic/claude`. A route ID like `gateways-test` fails. Model Gateway generates the route ID from the route name, so the route must be named after the models it uses.
+> Claude Desktop only accepts route IDs that resemble Claude model IDs, such as `claude-sonnet-4-5` or the generic `anthropic/claude`. A route ID like `gateways-test` fails. Model Gateway generates the route ID from the route name. [Change the route ID](/en/ai-gateway/routes#change-the-route-id) if the route ID doesn't resemble a Claude model ID.
 
 Complete the following steps to connect Claude Desktop to Model Gateway:
 
-1. [Create a route](/en/ai-gateway/routes#create-a-route) and enter a route name that generates a route ID resembling a Claude model ID, for example `anthropic/claude`. Check the **Route ID** field before you click **Create**. Then [create an access key](/en/ai-gateway/access-keys#create-an-access-key) that includes the route.
+1. [Create a route](/en/ai-gateway/routes#create-a-route) and enter a route name that generates a route ID resembling a Claude model ID, for example `anthropic/claude`. Check the **Route ID** field before you click **Create**, or [change the route ID](/en/ai-gateway/routes#change-the-route-id) of an existing route.
    
-2. Open Claude Desktop without signing in.
+2. [Create an access key](/en/ai-gateway/access-keys#create-an-access-key) that includes the route.
    
-3. Select **Help > Troubleshooting > Enable Developer Mode** from the menu bar.
+3. Open Claude Desktop without signing in.
    
-4. Select **Developer > Configure Third-Party Inference** from the menu bar.
+4. Select **Help > Troubleshooting > Enable Developer Mode** from the menu bar.
+   
+5. Select **Developer > Configure Third-Party Inference** from the menu bar.
    
    ![Developer menu](/assets/claude-desktop-developer-menu.DcrCq3y8.png)_Developer menu_
    
-5. Use the **Connection** drop-down menu to select **Gateway**.
+6. Use the **Connection** drop-down menu to select **Gateway**.
    
    ![Configure third-party inference](/assets/claude-desktop-gateway.D2Y5t4zj.png)_Configure third-party inference_
    
-6. Use the **Credential kind** drop-down menu under **Gateway credentials** to select **Static API key**.
+7. Use the **Credential kind** drop-down menu under **Gateway credentials** to select **Static API key**.
    
-7. Enter `<model-gateway-host>/anthropic` in the **Gateway base URL** field. Replace `<model-gateway-host>` with the host from the example request URL shown in the **Access key generated** dialog. For example, if the dialog displays `https://ai.workato.com/v1/chat/completions`, enter `https://ai.workato.com/anthropic`.
+8. Enter `<model-gateway-host>/anthropic` in the **Gateway base URL** field. Replace `<model-gateway-host>` with the host from the example request URL shown in the **Access key generated** dialog. For example, if the dialog displays `https://ai.workato.com/v1/chat/completions`, enter `https://ai.workato.com/anthropic`.
    
-8. Enter your access key in the **Gateway API key** field.
+9. Enter your access key in the **Gateway API key** field.
    
-9. Use the **Auth scheme** drop-down menu to select **Bearer**. The **Bearer** authentication scheme sends the access key as a bearer token in the `Authorization` header.
-   
-10. Enter the route ID in the **Model ID** field under **Model list**.
+10. Use the **Auth scheme** drop-down menu to select **Bearer**. The **Bearer** authentication scheme sends the access key as a bearer token in the `Authorization` header.
+    
+11. Enter the route ID in the **Model ID** field under **Model list**.
     
     ![Model list](/assets/claude-desktop-model-list.C9U7vUCZ.png)_Model list_
     
-11. Optional. Enter a name in the **Display name** field. Claude Desktop shows this name in the model picker. Leave this field blank to generate the name from the route ID.
+12. Optional. Enter a name in the **Display name** field. Claude Desktop shows this name in the model picker. Leave this field blank to generate the name from the route ID.
     
-12. Click **Apply Changes** and restart Claude Desktop if prompted.
+13. Click **Apply Changes** and restart Claude Desktop if prompted.
     
 
 **Claude Code**
