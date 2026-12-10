@@ -18,6 +18,10 @@ For workflows that do not rely on events from other applications, Scheduler by W
 > 
 > If your recipe has a long action step and job, note that [when the action is put on hold](/en/recipes/long-actions#how-does-this-work), Workato automatically disregards the job sequence. The next job begins to process even if the previous job is not finished and the recipe concurrency is set to `1`.
 
+## Connection setup
+
+Scheduler by Workato is a built-in connector. It doesn't require authentication or connection setup.
+
 ## Triggers
 
 - [New recurring event](/en/features/scheduler/triggers/new-recurring-event)
@@ -40,8 +44,8 @@ For workflows that do not rely on events from other applications, Scheduler by W
 The following actions are supported:
 
 - [Get current time](/en/features/scheduler/actions/get-current-time)
-- [Wait time duration](/en/features/scheduler/actions/wait-for-time-duration)
-- [Wait until the specified time](/en/features/scheduler/actions/wait-until-specified-time)
+- [Wait for time duration](/en/features/scheduler/actions/wait-for-time-duration)
+- [Wait until specified time](/en/features/scheduler/actions/wait-until-specified-time)
 
 ## Supported datetime formats
 

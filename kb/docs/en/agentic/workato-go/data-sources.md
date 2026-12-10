@@ -62,10 +62,20 @@ Complete the following steps to allowlist your web crawler IP address:
    Allow: /
    ```
    
-2. Add the IP address to your firewall allowlist or Web Application Firewall (WAF) rules to allow crawler access. IP addresses vary based on your environment:
+2. Add the IP address for your [data center](/en/datacenter/datacenter-overview) to your firewall allowlist or Web Application Firewall (WAF) rules to allow crawler access:
    
-   - **US data center**: `52.23.129.137`
-   - **US trial data center**: `35.173.97.122`
+   | Data center | IP address |
+   | --- | --- |
+   | US | `52.23.129.137` |
+   | US trial | `35.173.97.122` |
+   | EU | `3.75.106.6` |
+   | JP | `13.114.14.78` |
+   | SG | `18.142.34.172` |
+   | AU | `15.134.76.63` |
+   | IL | `16.164.17.176` |
+   | KR | `15.165.73.200` |
+   | UK | `35.179.4.243`, `35.179.240.64`, `16.60.82.97` |
+   
 
 ### Add your web crawler
 

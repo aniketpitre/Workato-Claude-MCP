@@ -1,6 +1,6 @@
 # Data orchestration
 
-118 pages. Paths are relative to the repository root.
+120 pages. Paths are relative to the repository root.
 
 
 ## Data orchestration
@@ -24,6 +24,7 @@
 - **Configure Apollo.io as your data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-apollo.md` - Configure Apollo.io as a data pipeline source to extract and sync contact, account, deal, and sales engagement records to your destination.
 - **Configure Asana as a data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-asana.md` - Set up Asana as a data pipeline source to extract work-management data, such as tasks, projects, portfolios, goals, and their related records, from the Asana REST API and sync it to your destination.
 - **Configure BambooHR as your data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-bamboo-hr.md` - Configure BambooHR as a data pipeline source to extract employee records, job and compensation history, time off, and custom table data into your destination.
+- **Configure BigCommerce as your data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-bigcommerce.md` - Configure BigCommerce as a data pipeline source to extract and sync catalog, order, customer, pricing, and store records to your destination.
 - **Configure Azure Blob Storage as your data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-blob.md` - Set up Azure Blob Storage as a data pipeline source to extract and sync records from CSV, Parquet, and Avro files into your destination.
 - **Configure Braintree as a data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-braintree.md` - Set up Braintree as a data pipeline source to extract and sync payment, subscription, dispute, and customer records to your destination.
 - **Configure Microsoft Dynamics Business Central as your data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-business-central.md` - Configure Microsoft Dynamics Business Central as a data pipeline source to extract finance, sales, purchasing, and master data records and sync them to your destination.
@@ -92,6 +93,7 @@
 - **Configure UKG Pro as a data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-ukg-pro.md` - Set up UKG Pro as a data pipeline source to extract and sync employee, payroll, benefits, and company configuration data to your destination.
 - **Configure Workday RaaS as your data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-workday-raas.md` - Configure Workday RaaS as a data pipeline source to extract custom report data from your tenant and sync it to your destination.
 - **Configure Workday as your data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-workday.md` - Configure Workday as a data pipeline source to extract business object records from your tenant and sync them to your destination.
+- **Configure Workfront as your data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-workfront.md` - Configure Adobe Workfront as a data pipeline source to extract and sync project, task, time, resource, and custom form records to your destination.
 - **Configure X as a data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-x.md` - Set up X as a data pipeline source to extract and sync ad account, campaign, and analytics data from the X Ads API to your destination.
 - **Configure Xero as a data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-xero.md` - Set up Xero as a data pipeline source to extract accounting data, such as invoices, contacts, payments, and chart-of-accounts records, from the Xero Accounting API and sync it to your destination.
 - **Configure Zendesk as your data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-zendesk.md` - Configure Zendesk as a data pipeline source to extract tickets, users, organizations, and related support data into your destination.

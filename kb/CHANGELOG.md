@@ -1,5 +1,33 @@
 # Workato docs knowledge base - change log
 
+## 2026-12-10T18:26:11+00:00 (incremental)
+
+- Pages: 4611 | added 2 | changed 20 | removed 0
+- Added:
+  - https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-bigcommerce.md
+  - https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-workfront.md
+- Changed:
+  - https://docs.workato.com/en/agentic/workato-go/data-sources.md
+  - https://docs.workato.com/en/connectors/airwallex.md
+  - https://docs.workato.com/en/connectors/amplify.md
+  - https://docs.workato.com/en/connectors/authhub.md
+  - https://docs.workato.com/en/connectors/aws-glue.md
+  - https://docs.workato.com/en/connectors/aws-inspector-2.md
+  - https://docs.workato.com/en/connectors/azure-ad.md
+  - https://docs.workato.com/en/connectors/azure-file-storage.md
+  - https://docs.workato.com/en/connectors/calendly.md
+  - https://docs.workato.com/en/connectors/clarity.md
+  - https://docs.workato.com/en/connectors/clickup.md
+  - https://docs.workato.com/en/connectors/walmart-seller-center.md
+  - https://docs.workato.com/en/connectors/wiz.md
+  - https://docs.workato.com/en/connectors/zoho-desk.md
+  - https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-pipeline-sources.md
+  - https://docs.workato.com/en/features/callable-recipes/call-recipe-action.md
+  - https://docs.workato.com/en/features/callable-recipes/new-call-trigger.md
+  - https://docs.workato.com/en/features/edi/edi-by-workato.md
+  - https://docs.workato.com/en/features/json-transformation-action.md
+  - https://docs.workato.com/en/features/scheduler.md
+
 ## 2026-12-09T16:55:33+00:00 (incremental)
 
 - Pages: 4609 | added 2 | changed 22 | removed 0

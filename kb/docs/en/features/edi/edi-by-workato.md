@@ -21,7 +21,15 @@ If your use case requires more than generating and processing EDI documents, Wor
 
 ## How to use EDI tools by Workato
 
-You can access EDI tools by Workato from the recipe builder. It is a utility app, so you are not required to set up any connection to use it.
+You can access EDI tools by Workato from the recipe builder.
+
+### Connection setup
+
+EDI tools by Workato is a built-in connector. It doesn't require authentication or connection setup.
+
+### Add an action
+
+Complete the following steps to add an EDI action to your recipe:
 
 1. Select **EDI tools by Workato** in the actions application selector.
    

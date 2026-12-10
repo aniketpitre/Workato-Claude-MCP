@@ -103,6 +103,7 @@ Marketing and advertising sources contain campaigns, ad performance, audiences, 
 Payments and commerce sources contain transactions, orders, customers, subscriptions, refunds, and disputes. Sync this data to report on revenue, subscription changes, and order fulfillment.
 
 - [Stripe](/en/data-orchestration/data-pipeline-recipe/configure-stripe)
+- [BigCommerce](/en/data-orchestration/data-pipeline-recipe/configure-bigcommerce)
 - [Braintree](/en/data-orchestration/data-pipeline-recipe/configure-braintree)
 - [Chargebee](/en/data-orchestration/data-pipeline-recipe/configure-chargebee)
 - [Shopify](/en/data-orchestration/data-pipeline-recipe/configure-shopify)
@@ -122,6 +123,7 @@ Productivity and collaboration sources contain projects, tasks, issues, pull req
 - [Looker](/en/data-orchestration/data-pipeline-recipe/configure-looker)
 - [Monday.com](/en/data-orchestration/data-pipeline-recipe/configure-monday)
 - [Trello](/en/data-orchestration/data-pipeline-recipe/configure-trello)
+- [Workfront](/en/data-orchestration/data-pipeline-recipe/configure-workfront)
 
 ## Support & service
 
