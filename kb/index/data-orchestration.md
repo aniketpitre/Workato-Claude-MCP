@@ -1,6 +1,6 @@
 # Data orchestration
 
-120 pages. Paths are relative to the repository root.
+121 pages. Paths are relative to the repository root.
 
 
 ## Data orchestration
@@ -57,6 +57,7 @@
 - **Configure Monday.com as a data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-monday.md` - Set up Monday.com as a data pipeline source to extract and sync boards, items, subitems, users, teams, tags, workspaces, updates, and activity logs to your destination.
 - **Configure MySQL as your data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-mysql-source.md` - Configure MySQL as a data pipeline source to extract table records and sync them with your destination.
 - **Configure NetSuite2 as your data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-netsuite2.md` - Configure NetSuite2 as a data pipeline source to extract records through SuiteAnalytics Connect and sync them to your destination.
+- **Configure Notion as a data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-notion.md` - Set up Notion as a data pipeline source to extract pages, data sources, blocks, comments, and users from the Notion REST API and sync them to your destination.
 - **Configure OneDrive as your data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-onedrive.md` - Set up OneDrive as a data pipeline source to extract and sync records from CSV, Parquet, and Avro files into your destination.
 - **Configure Oracle E-Business Suite as your data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-oracle-ebs.md` - Configure Oracle E-Business Suite as a data pipeline source to extract and sync EBS database table records through an on-prem agent with full or incremental sync.
 - **Configure Oracle as your data pipeline source** - `kb/docs/en/data-orchestration/data-pipeline-recipe/configure-oracle-fusion.md` - Configure Oracle Fusion Cloud as a data pipeline source to extract data in bulk through BICC and sync it to your destination.

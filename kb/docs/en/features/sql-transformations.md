@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/features/sql-transformations.md'
+url: https://docs.workato.com/en/features/sql-transformations.md
 description: >-
   SQL Transformations lets you transform large volumes of data from multiple
   sources using SQL SELECT statements with joins and other functions.
@@ -65,6 +65,10 @@ SQL Transformations utilizes the Workato FileStorage system under the hood for t
 
 Once the connector is provisioned, it is available to all roles within the same workspace. Do note that at present, all files that are queried from, or created from the query output and stored within Workato FileStorage at a workspace level, can be accessed by all roles within the specific workspace/tenant as well.
 
+> **FILESTORAGE IS MOVING TO PROJECT-SCOPED BUCKETS**
+> 
+> Access control for FileStorage is transitioning from the environment level to the project level using bucket assets. Refer to [FileStorage bucket assets](/en/features/workato-filestorage#filestorage-bucket-assets) for more information.
+
 > **Feature availability**
 > 
 > SQL Transformations is generally available. Contact your Customer Success Manager to enable it in your workspace.
@@ -113,5 +117,3 @@ See the following guides for usage inspiration and instructions related to your 
 - [Change data capture](/en/features/sql-transformations-cdc)
 - [Data validation and cleansing](/en/features/sql-transformations-data-validation-cleansing)
 - [Data enrichment](/en/features/sql-transformations-data-enrichment)
-
----

@@ -1,6 +1,5 @@
 ---
-url: >-
-  https://docs.workato.com/en/user-accounts-and-teams/role-based-access/new-model/system-project-roles.md
+url: https://docs.workato.com/en/user-accounts-and-teams/role-based-access/new-model/system-project-roles.md
 description: >-
   Reference for Workato project roles, including Project admin, Advanced
   builder, Builder, and Project operator, and the access each provides.
@@ -45,18 +44,23 @@ The following tables list the full set of privileges included in the **Project a
 
 The following privileges control access to recipe-building features and shared project resources:
 
-| Privilege | Full access | View | Edit | Edit records | Create | Delete | Test/ Start/Stop | Job history | Modify structure | View history |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Connections | ✔ | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |
-| Recipes | ✔ | ✔ | ✔ |  | ✔ | ✔ | ✔ | ✔ |  |  |
-| Decision models | ✔ | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |
-| Data Pipelines | ✔ | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  |  |
-| Event streams | ✔ | ✔ | ✔ |  | ✔ | ✔ |  |  |  | ✔ |
-| Common data models | ✔ | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |
-| Data tables | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  | ✔ |  |
-| Folders | ✔ | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |
-| Blueprints | ✔ | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |
-| Resources | ✔ | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |
+> **FILESTORAGE RBAC TRANSITION**
+> 
+> The **FileStorage buckets** privilege only appears after a workspace transitions to [FileStorage bucket assets](/en/features/workato-filestorage#access-control).
+
+| Privilege | Full access | View | Edit | Edit records | Manage buckets | Create | Delete | Test/ Start/Stop | Job history | Modify structure | View history |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Connections | ✔ | ✔ | ✔ |  |  | ✔ | ✔ |  |  |  |  |
+| Recipes | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ | ✔ |  |  |
+| Decision models | ✔ | ✔ | ✔ |  |  | ✔ | ✔ |  |  |  |  |
+| Data Pipelines | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ |  |  |  |
+| Event streams | ✔ | ✔ | ✔ |  |  | ✔ | ✔ |  |  |  | ✔ |
+| Common data models | ✔ | ✔ | ✔ |  |  | ✔ | ✔ |  |  |  |  |
+| Data tables | ✔ | ✔ |  | ✔ |  | ✔ | ✔ |  |  | ✔ |  |
+| Folders | ✔ | ✔ | ✔ |  |  | ✔ | ✔ |  |  |  |  |
+| Blueprints | ✔ | ✔ | ✔ |  |  | ✔ | ✔ |  |  |  |  |
+| Resources | ✔ | ✔ | ✔ |  |  | ✔ | ✔ |  |  |  |  |
+| FileStorage buckets | ✔ | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  |  |  |
 
 #### MCP servers
 
@@ -156,18 +160,23 @@ The following tables list the full set of privileges included in the **Advanced 
 
 The following privileges control access to recipe-building features and shared project resources:
 
-| Privilege | Full access | View | Edit | Edit records | Create | Delete | Test/ Start/Stop | Job history | Modify structure | View history |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Connections | ✔ | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |
-| Recipes | ✔ | ✔ | ✔ |  | ✔ | ✔ | ✔ | ✔ |  |  |
-| Decision models | ✔ | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |
-| Data Pipelines | ✔ | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  |  |
-| Event streams | ✔ | ✔ | ✔ |  | ✔ | ✔ |  |  |  | ✔ |
-| Common data models | ✔ | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |
-| Data tables | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  | ✔ |  |
-| Folders | ✔ | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |
-| Blueprints | ✔ | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |
-| Resources | ✔ | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |
+> **FILESTORAGE RBAC TRANSITION**
+> 
+> The **FileStorage buckets** privilege only appears after a workspace transitions to [FileStorage bucket assets](/en/features/workato-filestorage#access-control).
+
+| Privilege | Full access | View | Edit | Edit records | Manage buckets | Create | Delete | Test/ Start/Stop | Job history | Modify structure | View history |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Connections | ✔ | ✔ | ✔ |  |  | ✔ | ✔ |  |  |  |  |
+| Recipes | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ | ✔ |  |  |
+| Decision models | ✔ | ✔ | ✔ |  |  | ✔ | ✔ |  |  |  |  |
+| Data Pipelines | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ |  |  |  |
+| Event streams | ✔ | ✔ | ✔ |  |  | ✔ | ✔ |  |  |  | ✔ |
+| Common data models | ✔ | ✔ | ✔ |  |  | ✔ | ✔ |  |  |  |  |
+| Data tables | ✔ | ✔ |  | ✔ |  | ✔ | ✔ |  |  | ✔ |  |
+| Folders | ✔ | ✔ | ✔ |  |  | ✔ | ✔ |  |  |  |  |
+| Blueprints | ✔ | ✔ | ✔ |  |  | ✔ | ✔ |  |  |  |  |
+| Resources | ✔ | ✔ | ✔ |  |  | ✔ | ✔ |  |  |  |  |
+| FileStorage buckets | ✔ | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  |  |  |
 
 #### MCP servers
 
@@ -267,19 +276,24 @@ The following tables list the full set of privileges included in the **Builder**
 
 The following privileges control access to recipe-building features and shared project resources:
 
-| Privilege | Full access | View | Edit | Edit records | Create | Delete | Test/ Start/Stop | Job history | Modify structure | View history |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Connections | ❌ | ✔ | ❌ |  | ❌ | ❌ |  |  |  |  |
-| Recipes | ✔ | ✔ | ✔ |  | ✔ | ✔ | ✔ | ✔ |  |  |
-| Decision models | ✔ | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |
-| Data Pipelines | ❌ | ❌ | ❌ |  | ❌ | ❌ | ❌ |  |  |  |
-| Event streams | ❌ | ✔ | ✔ |  | ✔ | ❌ |  |  |  | ✔ |
-| Common data models | ❌ | ✔ | ✔ |  | ✔ | ❌ |  |  |  |  |
-| Data tables | ✔ | ✔ |  | ✔ | ✔ | ✔ |  |  | ✔ |  |
-| Folders | ✔ | ✔ | ✔ |  | ✔ | ✔ |  |  |  |  |
-| Blueprints | ❌ | ❌ | ❌ |  | ❌ | ❌ |  |  |  |  |
-| Resources | ❌ | ❌ | ❌ |  | ❌ | ❌ |  |  |  |  |
-|  |  |  |  |  |  |  |  |  |  |  |
+> **FILESTORAGE RBAC TRANSITION**
+> 
+> The **FileStorage buckets** privilege only appears after a workspace transitions to [FileStorage bucket assets](/en/features/workato-filestorage#access-control).
+
+| Privilege | Full access | View | Edit | Edit records | Manage buckets | Create | Delete | Test/ Start/Stop | Job history | Modify structure | View history |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Connections | ❌ | ✔ | ❌ |  |  | ❌ | ❌ |  |  |  |  |
+| Recipes | ✔ | ✔ | ✔ |  |  | ✔ | ✔ | ✔ | ✔ |  |  |
+| Decision models | ✔ | ✔ | ✔ |  |  | ✔ | ✔ |  |  |  |  |
+| Data Pipelines | ❌ | ❌ | ❌ |  |  | ❌ | ❌ | ❌ |  |  |  |
+| Event streams | ❌ | ✔ | ✔ |  |  | ✔ | ❌ |  |  |  | ✔ |
+| Common data models | ❌ | ✔ | ✔ |  |  | ✔ | ❌ |  |  |  |  |
+| Data tables | ✔ | ✔ |  | ✔ |  | ✔ | ✔ |  |  | ✔ |  |
+| Folders | ✔ | ✔ | ✔ |  |  | ✔ | ✔ |  |  |  |  |
+| Blueprints | ❌ | ❌ | ❌ |  |  | ❌ | ❌ |  |  |  |  |
+| Resources | ❌ | ❌ | ❌ |  |  | ❌ | ❌ |  |  |  |  |
+| FileStorage buckets | ❌ | ❌ | ❌ |  | ❌ | ❌ | ❌ |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |
 
 #### MCP servers
 
@@ -379,18 +393,23 @@ The following tables list the full set of privileges included in the **Project o
 
 The following privileges control access to recipe-building features and shared project resources:
 
-| Privilege | Full access | View | Edit | Edit records | Create | Delete | Test/ Start/Stop | Job history | Modify structure | View history |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Connections | ❌ | ❌ | ❌ |  | ❌ | ❌ |  |  |  |  |
-| Recipes | ❌ | ✔ | ❌ |  | ❌ | ❌ | ✔ | ✔ |  |  |
-| Decision models | ❌ | ✔ | ❌ |  | ❌ | ❌ |  |  |  |  |
-| Data Pipelines | ❌ | ✔ | ❌ |  | ❌ | ❌ | ❌ |  |  |  |
-| Event streams | ❌ | ✔ | ❌ |  | ❌ | ❌ |  |  |  | ✔ |
-| Common data models | ❌ | ✔ | ❌ |  | ❌ | ❌ |  |  |  |  |
-| Data tables | ❌ | ❌ |  | ❌ | ❌ | ❌ |  |  | ❌ |  |
-| Folders | ❌ | ✔ | ❌ |  | ❌ | ❌ |  |  |  |  |
-| Blueprints | ❌ | ❌ | ❌ |  | ❌ | ❌ |  |  |  |  |
-| Resources | ❌ | ❌ | ❌ |  | ❌ | ❌ |  |  |  |  |
+> **FILESTORAGE RBAC TRANSITION**
+> 
+> The **FileStorage buckets** privilege only appears after a workspace transitions to [FileStorage bucket assets](/en/features/workato-filestorage#access-control).
+
+| Privilege | Full access | View | Edit | Edit records | Manage buckets | Create | Delete | Test/ Start/Stop | Job history | Modify structure | View history |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Connections | ❌ | ❌ | ❌ |  |  | ❌ | ❌ |  |  |  |  |
+| Recipes | ❌ | ✔ | ❌ |  |  | ❌ | ❌ | ✔ | ✔ |  |  |
+| Decision models | ❌ | ✔ | ❌ |  |  | ❌ | ❌ |  |  |  |  |
+| Data Pipelines | ❌ | ✔ | ❌ |  |  | ❌ | ❌ | ❌ |  |  |  |
+| Event streams | ❌ | ✔ | ❌ |  |  | ❌ | ❌ |  |  |  | ✔ |
+| Common data models | ❌ | ✔ | ❌ |  |  | ❌ | ❌ |  |  |  |  |
+| Data tables | ❌ | ❌ |  | ❌ |  | ❌ | ❌ |  |  | ❌ |  |
+| Folders | ❌ | ✔ | ❌ |  |  | ❌ | ❌ |  |  |  |  |
+| Blueprints | ❌ | ❌ | ❌ |  |  | ❌ | ❌ |  |  |  |  |
+| Resources | ❌ | ❌ | ❌ |  |  | ❌ | ❌ |  |  |  |  |
+| FileStorage buckets | ❌ | ❌ | ❌ |  | ❌ | ❌ | ❌ |  |  |  |  |
 
 #### MCP servers
 

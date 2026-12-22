@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/managed-file-transfer/file-servers.md'
+url: https://docs.workato.com/en/managed-file-transfer/file-servers.md
 description: >-
   Set up Workato MFT file servers as managed SFTP and FTPS endpoints so external
   partners and systems can securely upload and download files.
@@ -14,6 +14,10 @@ File servers differ from SFTP and FTP connectors. Connectors let Workato act as 
 > **FILESTORAGE**
 > 
 > [Workato FileStorage](/en/features/filestorage/filestorage-connector) works with MFT file servers to manage the full file lifecycle. FileStorage automatically stores files for processing, archival, or distribution when they arrive at your SFTP or FTP(s) servers.
+
+> **FILESTORAGE IS MOVING TO PROJECT-SCOPED BUCKETS**
+> 
+> Access control for FileStorage is transitioning from the environment level to the project level using bucket assets. Refer to [FileStorage bucket assets](/en/features/workato-filestorage#filestorage-bucket-assets) for more information.
 
 > **FEATURE AVAILABILITY**
 > 
@@ -40,22 +44,20 @@ Workato SFTP server allows you to:
 
 Complete the following steps to enable SFTP server in your workspace:
 
-1. Go to **Platform > Managed File Transfer > File Services > SFTP server**.
+1. Go to **Platform > File management > File server**.
    
-2. Click **Enable SFTP server**.
+2. Click **Set up identifier**.
    
-   ![Enable SFTP server](/assets/sftp-server.DqNy2jfM.png)_Enable SFTP server_
-   
-3. Enter a unique workspace identifier in the **Set up identifier** dialog. This identifier must be unique within your Workato workspace and has a maximum length of 50 characters.
+3. Enter a unique workspace identifier in the **Identifier** field. This identifier must be unique within your Workato workspace and has a maximum length of 50 characters.
    
    Refer to [Change a workspace identifier](#change-a-workspace-identifier) to update the identifier later.
    
 4. Click **Set up** to confirm and save your identifier.
    
-   ![Enabled SFTP server](/assets/sftp-server-enabled.DeOwE7Bo.png)_Enabled SFTP server_
-   
 
 The server is enabled immediately, and the connection details, including hostname and port, display on the page. Share these details and the [host keys](#share-host-keys-with-partners) for your data center with partners.
+
+![Enabled SFTP server](/assets/sftp-server-enabled.BJGubBb6.png)_Enabled SFTP server_
 
 ### Create an SFTP account
 
@@ -63,9 +65,9 @@ You can create user accounts to grant external entities access to the SFTP serve
 
 Complete the following steps to create an SFTP account:
 
-1. Go to **Platform > Managed File Transfer > File Services > Accounts**.
+1. Go to **Platform > File management > File server > Accounts**.
    
-   ![The Accounts page](/assets/create-account.BKp2Cnlt.png)_The **Accounts** page_
+   ![The Accounts page](/assets/create-account.C4ozPvaO.png)_The **Accounts** page_
    
 2. Click **Create account**. The **Create an account** modal opens.
    
@@ -85,16 +87,20 @@ Complete the following steps to create an SFTP account:
    
 5. Use the **Root directory** drop-down to select a directory. Your selection becomes the user's home directory. Users can't navigate above this directory.
    
+   > **POST-TRANSITION STEPS**
+   > 
+   > Access control for FileStorage is transitioning from the environment level to the project level using bucket assets. After the transition, you must select a target bucket where you have the permissions necessary for this step. Refer to [Bucket selection](/en/features/workato-filestorage#bucket-selection) for more information.
+   
 6. Use the **Permissions** drop-down menu to select a permission level for the account.
    
    Permission levels
    
    Configure the operations the account can perform using the following permissions levels:
    
-   - **Read - Download and list files**: Users can view folders and download files.
-   - **Create - Upload new files and folders**: Users can upload files and create new directories.
-   - **Modify - Edit existing files**: Users can overwrite existing files or rename them.
-   - **Delete - Delete files**: Users can remove files and folders.
+   - **Read**: Users can view folders and download files.
+   - **Create**: Users can upload files and create new directories.
+   - **Modify**: Users can overwrite existing files or rename them.
+   - **Delete**: Users can remove files and folders.
    
 7. Optional. Use the **IP access list** to restrict access by IP or country. Click **\+ Add rule** to define access rules:
    
@@ -108,7 +114,7 @@ Complete the following steps to create an SFTP account:
 
 Complete the following steps to change a workspace identifier:
 
-1. Go to **Platform > Managed File Transfer > File Services > Accounts**.
+1. Go to **Platform > File management > File server**.
    
 2. Click the **Edit** icon next to an identifier. The **Edit identifier** modal displays.
    
@@ -326,5 +332,3 @@ Use the following filters to locate specific logs:
 - **Log type**: Select `File Servers` to view logs related to MFT file server activity.
   
 - **Log level**: Select `INFO` to view successful events or `ERROR` to investigate failures.
-
----

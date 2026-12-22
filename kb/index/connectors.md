@@ -1,6 +1,6 @@
 # Connectors
 
-3006 pages. Paths are relative to the repository root.
+3015 pages. Paths are relative to the repository root.
 
 
 ## Connectors
@@ -798,6 +798,7 @@
 - **Workato connectors - Marketo upsert object action** - `kb/docs/en/connectors/marketo/upsert-object-action.md` - The Upsert object action in the Marketo connector lets you create or update a lead, opportunity, opportunity role, or custom object.
 - **Workato connectors - Marketo upsert tokens action** - `kb/docs/en/connectors/marketo/upsert-tokens-action.md` - The Upsert tokens action in the Marketo connector lets you create or update tokens in a folder or program by name, type, and value.
 - **Message template by Workato** - `kb/docs/en/connectors/message-template-by-workato.md` - Message template by Workato is a utility connector that lets you create reusable Mustache templates to generate HTML, text, JSON, and XML messages in recipes.
+- **Message template by Workato - Create message action** - `kb/docs/en/connectors/message-template-by-workato/create-message-action.md` - Use the Create message action to generate a static document from a saved Message template, with values passed to the template variables.
 - **Workato connectors - Microsoft Dynamics 365 Close case action** - `kb/docs/en/connectors/microsoft-dynamics-365/close-case-action.md` - The Close case action in the Microsoft Dynamics 365 connector lets you close a case with a resolution type, details, and billable time.
 - **Workato connectors - Microsoft Dynamics 365 Create object batch action** - `kb/docs/en/connectors/microsoft-dynamics-365/create-object-action-batch.md` - The Create object batch action in the Microsoft Dynamics 365 connector lets you create multiple records for a specified object in a single batch.
 - **Workato connectors - Microsoft Dynamics 365 Create object action** - `kb/docs/en/connectors/microsoft-dynamics-365/create-object-action.md` - The Create object action in the Microsoft Dynamics 365 connector lets you create a new record for a standard or custom object.
@@ -1946,6 +1947,14 @@
 - **AssemblyAI - Search records action** - `kb/docs/en/connectors/assemblyai/search-records-action.md` - List transcripts in AssemblyAI, with filters for status, creation date, and pagination.
 - **AssemblyAI - Transcribe and wait action** - `kb/docs/en/connectors/assemblyai/transcribe-and-wait-action.md` - Submit an audio file for transcription and poll AssemblyAI until the transcript completes, in a single action.
 - **AssemblyAI - Upload audio file action** - `kb/docs/en/connectors/assemblyai/upload-audio-file-action.md` - Send raw audio bytes to AssemblyAI and get back a URL you can pass to a transcription request.
+- **Atera** - `kb/docs/en/connectors/atera.md` - Create, retrieve, search, update, and delete Atera tickets, alerts, contacts, and customers, and trigger recipes on new tickets and alerts.
+- **Atera - Add ticket comment action** - `kb/docs/en/connectors/atera/add-ticket-comment-action.md` - Add a technician reply, internal note, or end user comment to an existing Atera ticket.
+- **Atera - Create record action** - `kb/docs/en/connectors/atera/create-record-action.md` - Create an alert, contact, customer, or ticket in Atera from a Workato recipe.
+- **Atera - Delete record action** - `kb/docs/en/connectors/atera/delete-record-action.md` - Delete an alert, contact, customer, or ticket in Atera. Deleted tickets move to the Deleted status.
+- **Atera - Get record action** - `kb/docs/en/connectors/atera/get-record-action.md` - Retrieve an Atera agent, alert, contact, customer, or ticket by ID, including ticket work hours or billable duration.
+- **Atera - New record trigger** - `kb/docs/en/connectors/atera/new-record-trigger.md` - Start a recipe when a new ticket or alert is created in Atera. The trigger picks up records created after the start date you set.
+- **Atera - Search records action** - `kb/docs/en/connectors/atera/search-records-action.md` - Search Atera for agents, alerts, contacts, contracts, customers, knowledge base articles, tickets, or ticket comments.
+- **Atera - Update record action** - `kb/docs/en/connectors/atera/update-record-action.md` - Update an existing Atera contact, customer, or ticket with only the fields you provide.
 - **Workato connectors - AuthHub** - `kb/docs/en/connectors/authhub.md` - The AuthHub connector lets you automate access management: search records, get record details, and add or remove members from groups.
 - **AuthHub - Add member to a group action** - `kb/docs/en/connectors/authhub/add-member-to-a-group-action.md` - The Add member to a group action adds multiple members to a group in AuthHub.
 - **AuthHub - Get record details by ID action** - `kb/docs/en/connectors/authhub/get-record-details-by-id-action.md` - The Get record details by ID action retrieves a record from AuthHub.

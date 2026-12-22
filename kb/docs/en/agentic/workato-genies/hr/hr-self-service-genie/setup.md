@@ -1,6 +1,5 @@
 ---
-url: >-
-  https://docs.workato.com/en/agentic/workato-genies/hr/hr-self-service-genie/setup.md
+url: https://docs.workato.com/en/agentic/workato-genies/hr/hr-self-service-genie/setup.md
 description: >-
   Step-by-step instructions for setting up HR Self Service Genie, including
   package installation, Workday connections, project properties, and genie
@@ -344,7 +343,7 @@ Complete the following steps to let employees raise and track HR tickets in Jira
    
 2. Set the **JiraServiceDesk.hr.projects** project property to your HR project key.
    
-3. Go to **Tools > FileStorage** and upload `hr_service_desk_request_types.json` to the root directory. The file lists the HR request types and their fields. It must match your Jira project, including its service desk ID, request type IDs, and required fields. The **List Request Types & Fields** recipe reads the file from the root directory. Update the file reference in the recipe if you store the file elsewhere.
+3. Go to **Platform > File management** and upload `hr_service_desk_request_types.json` to the root directory. The file lists the HR request types and their fields. It must match your Jira project, including its service desk ID, request type IDs, and required fields. The **List Request Types & Fields** recipe reads the file from the root directory. Update the file reference in the recipe if you store the file elsewhere.
    
 4. Go to **Agentic | HR Self Service Genie > Extensions > Ticketing > Apps > Jira Service Desk** and start the ticketing recipes.
    

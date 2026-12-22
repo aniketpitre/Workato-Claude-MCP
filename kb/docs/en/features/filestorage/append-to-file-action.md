@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/features/filestorage/append-to-file-action.md'
+url: https://docs.workato.com/en/features/filestorage/append-to-file-action.md
 description: >-
   Reference for the Workato FileStorage Append to file action, including CSV
   schema, header, delimiter, and encoding input and output fields.
@@ -19,12 +19,15 @@ Like the [Create file](/en/features/filestorage/create-file-action) action, this
 
 > **FILE AND DIRECTORY ACCESS**
 > 
-> Currently, all users in a workspace can access all FileStorage files and directories in the workspace when they use the [FileStorage connector](/en/features/filestorage/filestorage-connector). Workato does not restrict access based on role unless the files are accessed from the [FileStorage UI](/en/features/filestorage/filestorage-console#rbac).
+> Access control for FileStorage is transitioning from the environment level to the project level using bucket assets. Before the transition, all users can access all FileStorage files and directories in the workspace when they use the [FileStorage connector](/en/features/filestorage/filestorage-connector). Workato doesn't restrict access based on environment role unless the files are accessed from the [FileStorage UI](/en/features/filestorage/filestorage-console#rbac).
+> 
+> After the transition, project roles control access to buckets, and FileStorage steps require you to select a target bucket where you have the permissions necessary for the step. Refer to [Bucket selection](/en/features/workato-filestorage#bucket-selection) for more information.
 
 ## Input
 
 | Input fields | Description |
 | --- | --- |
+| Bucket | Select the bucket that contains the file to append to, or the bucket to create the new file in if the file doesn't already exist. This field only appears for workspaces with [transitioned FileStorage RBAC](/en/features/workato-filestorage#filestorage-bucket-assets). |
 | Append CSV content | Select **Yes** if you are creating a CSV file with column schema or appending data to an existing CSV file that is stored with column schema in FileStorage. Defaults to **No** if not specified. |
 | Select file/File path | Choose a file or enter the full path of the file where the contents should be appended. If the file does not exist at the provided path at recipe run time, Workato creates a new file. If **Append CSV content** is set to **Yes**, the drop-down only displays existing CSV files stored with column schema. To append to an existing CSV file in FileStorage, you must have created it using the [Create file](/en/features/filestorage/create-file-action) action or a previous **Append to file** action. |
 | Content to append | Use a datapill from an upstream action, such as a download or bulk export action, to append data to the selected file. You can also directly paste the content to be appended. |
@@ -42,5 +45,3 @@ Like the [Create file](/en/features/filestorage/create-file-action) action, this
 | --- | --- |
 | File path | Complete path of the file that was appended to or created. |
 | Appended size | The size of the file that was appended to or created, in bytes. |
-
----

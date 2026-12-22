@@ -1,6 +1,5 @@
 ---
-url: >-
-  https://docs.workato.com/en/user-accounts-and-teams/role-based-access/new-model/privileges-reference.md
+url: https://docs.workato.com/en/user-accounts-and-teams/role-based-access/new-model/privileges-reference.md
 description: >-
   Reference for Workato environment-level and project-level privileges, covering
   what each controls and its dependencies for custom roles.
@@ -250,7 +249,7 @@ The following privileges control access to shared environment-level tools and re
 
 - File Storage
   
-- Controls access to the FileStorage feature.
+- Controls access to the FileStorage feature. [Filestorage bucket](#project-assets) project privileges apply instead after a workspace transitions to [FileStorage bucket assets](/en/features/workato-filestorage#access-control).
   
   - Full access
     
@@ -1001,6 +1000,35 @@ The following privileges control access to build and manage core project compone
   - Test/Start/Stop
     
   - Start, stop, and test Data Pipelines.
+    
+
+- Filestorage buckets
+  
+- Controls access to the files and directories inside buckets, including access through the FileStorage connector. This privilege only applies after a workspace transitions to [FileStorage bucket assets](/en/features/workato-filestorage#filestorage-bucket-assets).
+  
+  - Full access
+    
+  - Grants all FileStorage bucket permissions.
+    
+  - View
+    
+  - View files and directories in the project's buckets.
+    
+  - Edit
+    
+  - Append to, rename, and move files.
+    
+  - Create
+    
+  - Create files and directories.
+    
+  - Delete
+    
+  - Delete files and directories.
+    
+  - Manage buckets
+    
+  - Create, view, edit, and delete buckets.
     
 
 - Data tables

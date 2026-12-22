@@ -1,6 +1,5 @@
 ---
-url: >-
-  https://docs.workato.com/en/user-accounts-and-teams/role-based-access/new-model/system-environment-roles.md
+url: https://docs.workato.com/en/user-accounts-and-teams/role-based-access/new-model/system-environment-roles.md
 description: >-
   Reference for Workato environment roles, including Environment admin,
   Environment manager, and Member, and the privileges each role grants.
@@ -61,6 +60,8 @@ These privileges control whether a collaborator can create projects and manage a
 #### Tools
 
 These privileges control access to shared environment-level tools and resources used across recipes. They include configuration access for components such as OAuth profiles, lifecycle management, and event streams.
+
+The **File Storage** privilege doesn't appear after a workspace transitions to [project role access for FileStorage](/en/features/workato-filestorage#access-control).
 
 | Privilege | Full access | View | Edit | Create | Delete | View history | Manage access |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -241,6 +242,8 @@ These privileges control whether a collaborator can create projects and manage a
 
 These privileges control access to shared environment-level tools and resources used across recipes. They include configuration access for components such as OAuth profiles, lifecycle management, and event streams.
 
+The **File Storage** privilege doesn't appear after a workspace transitions to [project role access for FileStorage](/en/features/workato-filestorage#access-control).
+
 | Privilege | Full access | View | Edit | Create | Delete | View history | Manage access |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Common data models | ✔ | ✔ | ✔ | ✔ | ✔ |  |  |
@@ -418,6 +421,8 @@ These privileges control whether a collaborator can create projects and manage a
 #### Tools
 
 These privileges control access to shared environment-level tools and resources used across recipes. They include configuration access for components such as OAuth profiles, lifecycle management, and event streams.
+
+The **File Storage** privilege doesn't appear after a workspace transitions to [project role access for FileStorage](/en/features/workato-filestorage#access-control).
 
 | Privilege | Full access | View | Edit | Create | Delete | View history | Manage access |
 | --- | --- | --- | --- | --- | --- | --- | --- |

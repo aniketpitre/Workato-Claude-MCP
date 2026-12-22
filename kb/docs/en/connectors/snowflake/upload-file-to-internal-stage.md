@@ -1,6 +1,5 @@
 ---
-url: >-
-  https://docs.workato.com/en/connectors/snowflake/upload-file-to-internal-stage.md
+url: https://docs.workato.com/en/connectors/snowflake/upload-file-to-internal-stage.md
 description: >-
   The Upload file to internal stage action in the Snowflake connector lets you
   load a CSV or FileStorage file to an internal stage using PUT.
@@ -20,6 +19,10 @@ This action gives you the flexibility of using any type of internal stage. It is
 | Internal Stage | Specify the internal stage to load data into. The action provides you with a picklist of named stages. Otherwise specify the name of your stage. |
 | Overwrite | Specify whether to overwrite an existing file in the internal stage with the same name during upload. **Defaults to `No`.** |
 | Auto Compress | Specify whether Snowflake should use gzip to compress file(s) during upload. If left unspecified, auto compression will be applied. |
+
+> **FILESTORAGE IS MOVING TO PROJECT-SCOPED BUCKETS**
+> 
+> Access control for FileStorage is transitioning from the environment level to the project level using bucket assets. Refer to [FileStorage bucket assets](/en/features/workato-filestorage#filestorage-bucket-assets) for more information.
 
 ## Output
 

@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/oem/oem-api/role-migration.md'
+url: https://docs.workato.com/en/oem/oem-api/role-migration.md
 description: >-
   Reference for Embedded API endpoints to migrate legacy system and custom roles
   into environment and project roles in customer workspaces.
@@ -213,6 +213,10 @@ Config objects
           }
 ```
 
+> **FILESTORAGE TRANSITION**
+> 
+> The `file_storage` key disappears from the `config` object after your workspace transitions to [FileStorage bucket assets](/en/features/workato-filestorage#filestorage-bucket-assets). Project roles control FileStorage access after the transition.
+
 ## Migrate a customer workspace custom role
 
 Converts legacy custom roles into [environment and project roles](/en/user-accounts-and-teams/role-based-access/access-control-v2#key-roles) in an Embedded customer workspace. Alternatively, you can use the in-app migration wizard to [migrate custom roles](/en/user-accounts-and-teams/role-based-access/migrate-roles#migrate-custom-roles).
@@ -345,5 +349,3 @@ curl -X POST 'https://YOUR_DATA_CENTER/api/v2/managed_users/:managed_user_id/rol
   }
 }
 ```
-
----

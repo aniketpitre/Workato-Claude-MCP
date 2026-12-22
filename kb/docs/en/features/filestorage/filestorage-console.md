@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/features/filestorage/filestorage-console.md'
+url: https://docs.workato.com/en/features/filestorage/filestorage-console.md
 description: >-
   Use the Workato FileStorage UI to upload, download, rename, move, delete,
   search, and manage files and directories with virus scanning.
@@ -7,9 +7,11 @@ description: >-
 
 # Workato FileStorage UI
 
-Use the Workato FileStorage user interface (UI) to upload, delete, and manage files or directories stored in the [FileStorage](/en/features/workato-filestorage) system. Go to **Tools > FileStorage** to access the FileStorage UI.
+Use the Workato FileStorage user interface (UI) to upload, delete, and manage files or directories stored in the [FileStorage](/en/features/workato-filestorage) system. Go to **Platform > File management** to access the FileStorage UI.
 
-![Workato FileStorage UI](/assets/filestorage-ui-nav.CjsbBXg9.png)_Navigating to the FileStorage UI_
+> **FILESTORAGE IS MOVING TO PROJECT-SCOPED BUCKETS**
+> 
+> Access control for FileStorage is transitioning from the environment level to the project level using bucket assets. Refer to [FileStorage bucket assets](/en/features/workato-filestorage#filestorage-bucket-assets) for more information.
 
 > **FILE SECURITY BEST PRACTICES**
 > 
@@ -316,9 +318,17 @@ FileStorage marks files as **Malicious** when the scan detects threats. The File
 
 ## Role-based access control in the FileStorage UI
 
-Workato restricts access to the FileStorage UI using [role-based access control](/en/user-accounts-and-teams/role-based-access/). This is in contrast to the [FileStorage connector](/en/features/filestorage/filestorage-connector), where all users in a workspace can access all FileStorage files and directories in the workspace.
+Workato restricts access to the FileStorage UI using [role-based access control](/en/user-accounts-and-teams/role-based-access/). This is different from the [FileStorage connector](/en/features/filestorage/filestorage-connector), where all users in a workspace can access all FileStorage files and directories. Project roles control access to both features after a workspace migrates to [FileStorage bucket assets](/en/features/workato-filestorage#filestorage-bucket-assets).
 
-To view or edit the permissions for a role, navigate to **Workspace admin > Access control > Collaborator roles**. Select the desired role, and then select **Platform tools**.
+> **PERMISSION TRANSITION**
+> 
+> Access control for FileStorage is transitioning to the project level as FileStorage moves to project-scoped bucket assets. Workato migrates existing access automatically by creating a **FileStorage Bucket** project and granting every existing collaborator their current access. Refer to [FileStorage bucket assets](/en/features/workato-filestorage#filestorage-bucket-assets) for more information.
+
+Navigate to **Workspace admin > Roles > Environment roles** to view or edit role permissions. Select the desired role, and then go to **Tools > File Storage**.
+
+> **ACCESS CONTROL TRANSITION**
+> 
+> Go to **Workspace admin > Roles > Project role > Project assets > Filestorage buckets** instead to configure permissions if your workspace has transitioned to FileStorage bucket assets. Refer to [FileStorage access control](/en/features/workato-filestorage#access-control) for more information.
 
 The following permissions are available in the FileStorage UI:
 
@@ -364,5 +374,3 @@ System and custom roles have the following permissions:
 > - [Environment roles](/en/user-accounts-and-teams/role-based-access/new-model/system-environment-roles)
 > - [Project roles](/en/user-accounts-and-teams/role-based-access/new-model/system-project-roles)
 > - [Privileges reference](/en/user-accounts-and-teams/role-based-access/new-model/privileges-reference)
-
----

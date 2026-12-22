@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/features/filestorage/get-file-contents-action.md'
+url: https://docs.workato.com/en/features/filestorage/get-file-contents-action.md
 description: >-
   Reference for the Workato FileStorage Get file contents action, including the
   file path input field and contents, size, and timestamp outputs.
@@ -13,12 +13,15 @@ This action returns the contents of a file stored in [Workato FileStorage](/en/f
 
 > **FILE AND DIRECTORY ACCESS**
 > 
-> Currently, all users in a workspace can access all FileStorage files and directories in the workspace when they use the [FileStorage connector](/en/features/filestorage/filestorage-connector). Workato does not restrict access based on role unless the files are accessed from the [FileStorage UI](/en/features/filestorage/filestorage-console#rbac).
+> Access control for FileStorage is transitioning from the environment level to the project level using bucket assets. Before the transition, all users can access all FileStorage files and directories in the workspace when they use the [FileStorage connector](/en/features/filestorage/filestorage-connector). Workato doesn't restrict access based on environment role unless the files are accessed from the [FileStorage UI](/en/features/filestorage/filestorage-console#rbac).
+> 
+> After the transition, project roles control access to buckets, and FileStorage steps require you to select a target bucket where you have the permissions necessary for the step. Refer to [Bucket selection](/en/features/workato-filestorage#bucket-selection) for more information.
 
 ## Input
 
 | Field | Description |
 | --- | --- |
+| Bucket | Select the bucket that contains the file to fetch. This field only appears for workspaces with [transitioned FileStorage RBAC](/en/features/workato-filestorage#filestorage-bucket-assets). |
 | Enter file path/Select file | Choose a file or enter the full path of the file whose contents you plan to fetch (for example: `samplepath/filename.csv`). If the file does not exist at the provided path, Workato returns an error. |
 
 ## Output
@@ -31,5 +34,3 @@ This action returns the contents of a file stored in [Workato FileStorage](/en/f
 | File size (bytes) | The size of the file in bytes. |
 | File creation time | The timestamp when the file was created. |
 | Last modified time | The timestamp when the file was last modified. |
-
----

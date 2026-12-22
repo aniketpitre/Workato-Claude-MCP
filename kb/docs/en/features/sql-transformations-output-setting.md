@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/features/sql-transformations-output-setting.md'
+url: https://docs.workato.com/en/features/sql-transformations-output-setting.md
 description: >-
   Configure SQL Transformations output settings to stream results as a content
   stream or save them as a file in FileStorage, with format options.
@@ -95,6 +95,10 @@ In this section, configure the output type and additional features for the outpu
   - Enter the cell to start inserting data from. This option is available only when you choose **Excel** as the file type. For example, `C1`. This field defaults to `A1`.
     
 
+> **FILESTORAGE IS MOVING TO PROJECT-SCOPED BUCKETS**
+> 
+> Access control for FileStorage is transitioning from the environment level to the project level using bucket assets. Refer to [FileStorage bucket assets](/en/features/workato-filestorage#filestorage-bucket-assets) for more information.
+
 ### Example output setup: Store output in Workato FileStorage (CSV)
 
 In this example, the query output is stored in Workato FileStorage with the filename `Employee_Zipcode_SQL.csv` under a specific folder called `SQL`. Column names from the query are included as the header row in the file, and `,` (comma) is set as the column delimiter separating the data in the output CSV file.
@@ -122,5 +126,3 @@ In this example, the query output is stored in Workato FileStorage with the file
 > - [Change data capture](/en/features/sql-transformations-cdc)
 > - [Data validation and cleansing](/en/features/sql-transformations-data-validation-cleansing)
 > - [Data enrichment](/en/features/sql-transformations-data-enrichment)
-
----

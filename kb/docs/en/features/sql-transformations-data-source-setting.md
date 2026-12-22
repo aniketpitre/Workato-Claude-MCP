@@ -1,6 +1,5 @@
 ---
-url: >-
-  https://docs.workato.com/en/features/sql-transformations-data-source-setting.md
+url: https://docs.workato.com/en/features/sql-transformations-data-source-setting.md
 description: >-
   Set up data sources for the SQL Transformations Query data action, including
   content stream and file inputs in CSV, Excel, JSON, Avro, and Parquet.
@@ -36,6 +35,10 @@ Complete the following steps to set up your data sources:
    **FileStorage file**
    
    Choose **FileStorage file** to use a file within Workato FileStorage as your data source. You can use the file's path directly or use a datapill from upstream FileStorage actions, such as [Search files](/en/features/filestorage/search-files-action) or [Get file contents](/en/features/filestorage/get-file-contents-action).
+   
+   > **FILESTORAGE IS MOVING TO PROJECT-SCOPED BUCKETS**
+   > 
+   > Access control for FileStorage is transitioning from the environment level to the project level using bucket assets. Refer to [FileStorage bucket assets](/en/features/workato-filestorage#filestorage-bucket-assets) for more information.
    
    **Data table**
    

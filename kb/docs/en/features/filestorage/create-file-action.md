@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/features/filestorage/create-file-action.md'
+url: https://docs.workato.com/en/features/filestorage/create-file-action.md
 description: >-
   Reference for the Workato FileStorage Create file action, including file
   contents, CSV schema, and overwrite input and output fields.
@@ -13,12 +13,15 @@ This action creates a new file in [Workato FileStorage](/en/features/workato-fil
 
 > **FILE AND DIRECTORY ACCESS**
 > 
-> Currently, all users in a workspace can access all FileStorage files and directories in the workspace when they use the [FileStorage connector](/en/features/filestorage/filestorage-connector). Workato does not restrict access based on role unless the files are accessed from the [FileStorage UI](/en/features/filestorage/filestorage-console#rbac).
+> Access control for FileStorage is transitioning from the environment level to the project level using bucket assets. Before the transition, all users can access all FileStorage files and directories in the workspace when they use the [FileStorage connector](/en/features/filestorage/filestorage-connector). Workato doesn't restrict access based on environment role unless the files are accessed from the [FileStorage UI](/en/features/filestorage/filestorage-console#rbac).
+> 
+> After the transition, project roles control access to buckets, and FileStorage steps require you to select a target bucket where you have the permissions necessary for the step. Refer to [Bucket selection](/en/features/workato-filestorage#bucket-selection) for more information.
 
 ## Input
 
 | Input fields | Description |
 | --- | --- |
+| Bucket | Select the bucket to create the new file in. This field only appears for workspaces with [transitioned FileStorage RBAC](/en/features/workato-filestorage#filestorage-bucket-assets). |
 | File name | Enter the name of the file you plan to create. |
 | File path | Choose a directory or enter the directory path where you plan to create the file in FileStorage. If the path does not exist, Workato returns an error. |
 | File contents | Use a datapill from an upstream action, such as a download or bulk export action, to specify the new file's contents. You can also directly paste the contents. |
@@ -38,5 +41,3 @@ This action creates a new file in [Workato FileStorage](/en/features/workato-fil
 | File name | The name of the created file. |
 | File path | Complete path of the created file. |
 | File size (bytes) | The size of the created file in bytes. |
-
----

@@ -1,6 +1,5 @@
 ---
-url: >-
-  https://docs.workato.com/en/connectors/databricks/upload-file-to-internal-stage.md
+url: https://docs.workato.com/en/connectors/databricks/upload-file-to-internal-stage.md
 description: >-
   The Upload file to volume action uploads a file to a specified Databricks
   volume.
@@ -21,6 +20,10 @@ Use this action to stage large datasets in a Databricks volume before you load t
 | Workato FileStorage path | Enter the path to the file in Workato FileStorage. For example, `/folder/subfolder/filename.csv`. Use a datapill to reference a dynamic path from a previous step. This field appears when you select **Workato FileStorage path** as the **Source Type**. |
 | Volume | Select the Databricks Unity Catalog volume where the file is stored. |
 | Overwrite | Choose to overwrite the file if another file with the same name already exists in the target location. |
+
+> **FILESTORAGE IS MOVING TO PROJECT-SCOPED BUCKETS**
+> 
+> Access control for FileStorage is transitioning from the environment level to the project level using bucket assets. Refer to [FileStorage bucket assets](/en/features/workato-filestorage#filestorage-bucket-assets) for more information.
 
 ## Output
 
