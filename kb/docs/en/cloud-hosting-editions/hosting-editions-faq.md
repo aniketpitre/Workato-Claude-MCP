@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/cloud-hosting-editions/hosting-editions-faq.md'
+url: https://docs.workato.com/en/cloud-hosting-editions/hosting-editions-faq.md
 description: >-
   Find answers to common questions about Virtual Private Workato (VPW),
   including access, regional availability, pricing, and who should use it.
@@ -33,10 +33,14 @@ View answer
 
 [VPW](/en/cloud-hosting-editions/hosting-editions#virtual-private-workato) is intended for regulated industries like financial services, pharmaceutical, healthcare, and more. It is also suitable for organizations that provide critical “national” infrastructure services that require strict data residency and data privacy. VPW is fully managed by Workato and provides such customers with dedicated instances with a high level of security and data privacy. This eliminates the DevOps and operational overhead involved in managing infrastructure on their own.
 
+## Who patches and upgrades VPW?
+
+View answer
+
+Workato applies all platform patches and version upgrades for [VPW](/en/cloud-hosting-editions/hosting-editions#virtual-private-workato). Customers don't need to schedule or manage these updates.
+
 ## Does VPW impact or change the way Workato currently works?
 
 View answer
 
 [VPW](/en/cloud-hosting-editions/hosting-editions#virtual-private-workato) does not impact or change the way our platform works and offers the same range of features as our commercial cloud solution. However, it does offer additional unique aspects for customers, including customer-specific domains for Workato's sign-in and app pages (for example, `example-company.workato.com`), and unique IP addresses for the traffic to and from Workato that customers can add to allowlists.
-
----

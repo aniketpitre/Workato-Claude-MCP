@@ -1,6 +1,5 @@
 ---
-url: >-
-  https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-sftp.md
+url: https://docs.workato.com/en/data-orchestration/data-pipeline-recipe/configure-sftp.md
 description: >-
   Configure SFTP as a data pipeline source to extract and sync .csv, .parquet,
   and .avro files from a remote server into your destination.
@@ -376,7 +375,7 @@ Workato requires a host key fingerprint to create an SFTP connection. This diffe
 
 ### SSH-RSA is not supported for cloud connections
 
-Workato doesn't support the SSH-RSA algorithm for direct cloud connections, because it relies on SHA-1, which no longer meets modern security standards. Contact Workato support if your SFTP server requires SSH-RSA.
+SSH-RSA relies on SHA-1, which no longer meets modern security standards. Workato doesn't support SSH-RSA authentication for SFTP connector cloud connections. Use the [Workato OPA](/en/on-prem/agents) to create an on-prem connection if you need to authenticate using SSH-RSA, or contact your server administrator to enable a stronger host key algorithm.
 
 ### Some SFTP servers allow only one active session
 

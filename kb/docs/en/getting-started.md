@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/getting-started.md'
+url: https://docs.workato.com/en/getting-started.md
 description: >-
   Get started with Workato using documentation, the in-product Help panel,
   Workato Academy training, and resources for building your first integrations.
@@ -7,7 +7,7 @@ description: >-
 
 # Getting started
 
-This section provides essential resources and guidance for getting started with the Workato platform. Browse documentation on this site, access help and support through the in-product **Help** panel, complete hands-on training through Workato Academy, and explore additional resources to build your integrations.
+This documentation provides essential resources and guidance for getting started with the Workato platform. Browse documentation on this site, understand platform architecture and features, access help and support through the in-product **Help** panel, complete hands-on training through Workato Academy, and explore additional resources to build your integrations.
 
 [Video](https://www.youtube.com/embed/1WCIlfUQq-s)
 
@@ -43,5 +43,3 @@ The **How can we help you today?** section provides two ways to get answers:
 
 - **AIRO**: Get quick answers about your workspace.
 - **Live chat**: Chat directly with one of Workato's support experts.
-
----

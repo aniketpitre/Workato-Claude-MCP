@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/on-prem/agents/connection/profile.md'
+url: https://docs.workato.com/en/on-prem/agents/connection/profile.md
 description: >-
   Set up on-prem agent connection profiles in the config.yml file to identify
   and connect to each on-prem application.
@@ -408,7 +408,7 @@ Refer to the [SFTP connector documentation](/en/connectors/sftp) for more inform
 
 ### SSH-RSA support
 
-SSH-RSA relies on SHA-1, which no longer meets modern security standards. Workato doesn't support SSH-RSA authentication for cloud connections to SFTP. Use the [Workato OPA](/en/on-prem/agents) to create an on-prem connection if you need to authenticate using SSH-RSA, or contact your server administrator to enable a stronger host key algorithm.
+SSH-RSA relies on SHA-1, which no longer meets modern security standards. Workato doesn't support SSH-RSA authentication for SFTP connector cloud connections. Use the [Workato OPA](/en/on-prem/agents) to create an on-prem connection if you need to authenticate using SSH-RSA, or contact your server administrator to enable a stronger host key algorithm.
 
 * * *
 
@@ -1061,5 +1061,3 @@ server:
   classpath: lib_ext
   staging: staging
 ```
-
----

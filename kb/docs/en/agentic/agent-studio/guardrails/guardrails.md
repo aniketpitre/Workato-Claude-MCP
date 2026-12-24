@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/agentic/agent-studio/guardrails/guardrails.md'
+url: https://docs.workato.com/en/agentic/agent-studio/guardrails/guardrails.md
 description: >-
   Configure security and safety controls for your genies, including prompt
   attack detection, harmful content filtering, and PII handling.
@@ -17,9 +17,9 @@ You can configure content safety guardrails to low, medium, or high sensitivity.
 
 ![Block sensitivity levels](/assets/block-sensitivity.W4R3GDN0.png)_Block sensitivity levels_
 
-> **BETA FEATURE**
+> **FEATURE AVAILABILITY**
 > 
-> This feature is in beta. Workato may update its functionality or change its availability without notice during beta. Reach out to your account manager for more information about this feature.
+> Guardrails is available to select customers. Contact your Customer Success Representative to confirm whether it is available to you.
 
 ## Content safety
 
@@ -255,5 +255,3 @@ Complete the following steps to test your guardrails:
    ![Denied topic in Test mode](/assets/denied-topic-test.C9Sezwn6.png)_Denied topic in **Test** mode_
    
 4. Optional. Return to **Guardrails > Topic & word filters > Denied topics** to refine your sample phrases or add additional sample phrases to improve your genie's responses.
-
----

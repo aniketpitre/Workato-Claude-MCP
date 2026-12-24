@@ -1,19 +1,19 @@
 ---
 url: https://docs.workato.com/en/managed-file-transfer/file-servers.md
 description: >-
-  Set up Workato MFT file servers as managed SFTP and FTPS endpoints so external
-  partners and systems can securely upload and download files.
+  Set up the Workato MFT SFTP file server so external partners and systems can
+  securely upload and download files in FileStorage over the SFTP protocol.
 ---
 
 # File servers
 
 Workato MFT file servers are managed endpoints hosted by Workato. External partners and systems connect to these servers to upload and download files securely.
 
-File servers differ from SFTP and FTP connectors. Connectors let Workato act as a **client** and connect to external servers. File servers let external systems connect to Workato as a **host**.
+File servers differ from the [SFTP](/en/connectors/sftp) and [FTP/FTPS](/en/connectors/ftp) connectors. Connectors let Workato act as a **client** and connect to external servers. File servers let external systems connect to Workato as a **host**. Refer to [SFTP server](#sftp-server) to store files in FileStorage over the SFTP protocol.
 
 > **FILESTORAGE**
 > 
-> [Workato FileStorage](/en/features/filestorage/filestorage-connector) works with MFT file servers to manage the full file lifecycle. FileStorage automatically stores files for processing, archival, or distribution when they arrive at your SFTP or FTP(s) servers.
+> [Workato FileStorage](/en/features/filestorage/filestorage-connector) works with MFT file servers to manage the full file lifecycle. FileStorage automatically stores files for processing, archival, or distribution when they arrive at your SFTP server.
 
 > **FILESTORAGE IS MOVING TO PROJECT-SCOPED BUCKETS**
 > 
@@ -21,11 +21,11 @@ File servers differ from SFTP and FTP connectors. Connectors let Workato act as 
 
 > **FEATURE AVAILABILITY**
 > 
-> Workato MFT is available to customers on specific pricing plans and is off by default. Refer to your pricing plan and contract to learn more about MFT availability, or refer to [Enable MFT in your workspace](/en/managed-file-transfer#enable-mft-in-your-workspace) to set up MFT in a workspace where it's available.
+> Workato MFT is available to customers on specific pricing plans. Refer to your pricing plan and contract to learn more about MFT availability.
 
 ## SFTP server
 
-Workato's SFTP (SSH File Transfer Protocol) server supports secure, encrypted file transfer using the SSH protocol on port 22. SFTP encrypts all data in transit to protect both files and credentials from interception. This option is recommended for all external partner integrations and internet-facing file transfers.
+Workato's SFTP (SSH File Transfer Protocol) server supports secure, encrypted file transfer using the SSH protocol on port 22. SFTP encrypts all data in transit to protect both files and credentials from interception. Use it for external partner integrations and internet-facing file transfers.
 
 Workato SFTP server allows you to:
 
@@ -33,7 +33,7 @@ Workato SFTP server allows you to:
   
 - Authenticate users with SSH keys (recommended) or passwords.
   
-- Restrict access to specific IP addresses or ranges. Use this when your partner uses static IPs and you plan to block unauthorized attempts.
+- Allow or block access by IP address, CIDR range, or country. Use this when your partner uses static IPs and you plan to block unauthorized attempts.
   
 - Create isolated user accounts with folder-level access control.
   
@@ -106,7 +106,7 @@ Complete the following steps to create an SFTP account:
    
    - Set the **Action** field to **Allow** or **Block**
    - Use the **Filter by** field to choose **IP address** or **Country**.
-   - Enter a **Value** ,such as an IP address (192.168.1.1) or subnet (192.168.1.0/24) in CIDR (Classless Inter-Domain Routing) notation.
+   - Enter a **Value**, such as an IP address (192.168.1.1) or subnet (192.168.1.0/24) in CIDR (Classless Inter-Domain Routing) notation.
 8. Click **Create** to save the account.
    
 
@@ -304,14 +304,6 @@ sftp.trial.workato.com ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDOBYDo39q/j/nD0dPQk
 sftp.trial.workato.com ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBEdjS361Y8Iy1EFfmtbzEG4mJNQUKNAhQrKwAmXvhTuDrodxV1jzF9G5EI0Wxz7YlHSrO+XlwNpg3DwLtSicoaylFYA6xUo1Fmpcr8Q54rw70AVRSXJsyka+CrwiJTCbxw==
 ```
 
-## FTP(s) server
-
-Workato supports systems that require FTP-based file transfer:
-
-**FTPS (FTP Secure)**: Uses TLS and SSL to encrypt file transfer. FTPS provides security similar to HTTPS.
-
-**FTP (legacy)**: The Workato on-prem agent supports standard, unencrypted FTP protocol for internal network transfers.
-
 ## Server logs
 
 Workato's logging service captures detailed information for every server activity in **Tools > Logs**. Use these logs to view successful and failed connections, track file uploads and downloads, and troubleshoot errors across file transfers.
@@ -320,15 +312,80 @@ Workato's logging service captures detailed information for every server activit
 
 Workato logs the following event types:
 
-- **Authentication events**: Displays whether authentication succeeded or failed, the username, IP address, and reason of failure (if applicable).
-  
-- **File operations**: Record upload, download, and delete activity, including the username, file path, size, IP address, and failure reason (if applicable).
-  
+| Event type | Cause |
+| --- | --- |
+| `sftp.authentication.success` | A user signs in. |
+| `sftp.authentication.failed` | A sign-in attempt is rejected. |
+| `sftp.session.disconnected` | A session ends. |
+| `sftp.file.uploaded` | A client closes an uploaded file normally. |
+| `sftp.file.downloaded` | A client closes a downloaded file normally. |
+| `sftp.file.deleted` | A file is deleted. |
+| `sftp.file.operation_failed` | A session ends abruptly mid-transfer, or an operation fails because of access issues. |
+
+The contents of the **Data** JSON vary depending on the event. The following example defines commonly included fields:
+
+```json
+{
+  event_type: "sftp.file.downloaded",
+  timestamp: "2026-07-28T20:15:57.326396973Z",
+  user_id: 48141,
+  account_id: "53f60e7a-f29e-46fe-9f41-1c3bf66136ff",
+  account_username: "JadeLee+prod",
+  session_id: "019faa5e-a1c2-7a19-aefe-3bbf79a05dd4",
+  file_name: "bank_report_14362.txt",
+  file_path: "/incoming/bank_report_14362.txt",
+  byte_range_start: 0,
+  byte_range_end: 5172220,
+  download_duration_seconds: 0.81006177
+}
+```
+
+Which fields an event includes depends on its event type. The following table describes fields that can appear in SFTP events:
+
+| Field | Description |
+| --- | --- |
+| `event_type` | The type of event, such as `sftp.file.downloaded`, `sftp.authentication.success`, or `sftp.session.disconnected`. |
+| `timestamp` | The date and time when the event occurred. |
+| `user_id` | The ID of the user associated with the SFTP account. |
+| `account_id` | The ID of the SFTP account. |
+| `account_username` | The account username used to authenticate. |
+| `authentication_method` | The method used to sign in, such as `password` or `public_key`. |
+| `ip_address` | The IP address the connection originated from. This field only exists for events related to authentication and connection. |
+| `session_id` | The ID of the SFTP connection. |
+| `file_name` | The name of the file. |
+| `file_path` | The full path of the file on the SFTP server. |
+| `byte_range_start` | The starting byte offset of the file operation. |
+| `byte_range_end` | The ending byte offset of the file operation. |
+| `download_duration_seconds` | The duration of the download in seconds. This field only exists for `sftp.file.downloaded` events. |
+| `upload_duration_seconds` | The duration of the upload in seconds. This field only exists for `sftp.file.uploaded` events. |
+| `operation` | The file operation that failed, such as `upload` or `delete`. This field only exists for `sftp.file.operation_failed` events. |
+| `error_code` | A code that identifies the error. This field only exists for `sftp.authentication.failed` and `sftp.file.operation_failed` events. |
+| `reason_code` | The reason the event failed, such as `invalid_password`, `public_key_rejected`, or `file_not_found`. This field only exists for `sftp.authentication.failed` and `sftp.file.operation_failed` events. |
+| `failure_reason` | A description of why authentication failed. This field only exists for `sftp.authentication.failed` events. |
+| `error_message` | A description of why the file operation failed. This field only exists for `sftp.file.operation_failed` events. |
+| `operation_duration_seconds` | How long the failed operation ran before it failed, in seconds. This field only exists for `sftp.file.operation_failed` events. |
+| `session_duration_seconds` | The length of the session in seconds. This field only exists for `sftp.session.disconnected` events. |
+
+Configure [audit log streaming](/en/features/activity-audit-log-streaming) for **Workato log events** to stream these events to an external destination.
 
 Use the following filters to locate specific logs:
 
 - **Period**: Select a preset such as `Last 30 days` or define a custom date range.
   
-- **Log type**: Select `File Servers` to view logs related to MFT file server activity.
+- **Log type**: Select `SFTP server` to view logs related to MFT file server activity.
   
 - **Log level**: Select `INFO` to view successful events or `ERROR` to investigate failures.
+  
+
+## Activity audit log
+
+The [activity audit log](/en/features/activity-audit-log-view) records changes that users make to SFTP accounts and the workspace identifier. Select **File storage** in the **Asset** filter to show SFTP server events.
+
+| Event | Description |
+| --- | --- |
+| External user `<username>` was created, updated, or deleted | A user created, updated, or deleted an SFTP account. |
+| SFTP identifier `<identifier>` was created or updated | A user set up or changed the workspace identifier. |
+
+Each event includes the **Request IP address** and **Request User-Agent** of the user who made the change. Events for SFTP accounts also include the **External user ID** and **Username**.
+
+Configure [audit log streaming](/en/features/activity-audit-log-streaming) for **User activity** to stream these events to an external destination.

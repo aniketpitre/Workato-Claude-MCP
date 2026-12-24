@@ -1,13 +1,12 @@
 # MCP
 
-27 pages. Paths are relative to the repository root.
+25 pages. Paths are relative to the repository root.
 
 
 ## MCP
 
 - **MCP** - `kb/docs/en/mcp.md` - Learn how Model Context Protocol (MCP) connects AI agents to business tools and data, and how to build and use Workato MCP servers in AI Hub.
 - **Workato Developer and Embedded API MCP server** - `kb/docs/en/mcp/developer-api-mcp.md` - Expose Workato Developer and Embedded APIs as a remote MCP server so AI tools like Claude Desktop and Cursor can manage assets and projects.
-- **Enterprise Context MCP** - `kb/docs/en/mcp/enterprise-context-mcp.md` - Give AI clients like Claude, Cursor, and ChatGPT governed, real-time access to your connected data sources and knowledge bases through a native MCP server.
 - **MCP - FAQs** - `kb/docs/en/mcp/faqs.md` - Answers to common questions about Model Context Protocol (MCP), including setup, authentication, Verified User Access, and troubleshooting.
 - **MCP Gateway** - `kb/docs/en/mcp/mcp-gateway.md` - The MCP Gateway governs MCP servers across your organization, enforcing authorization, traffic limits, audit data, and governance policies.
 - **MCP local servers** - `kb/docs/en/mcp/mcp-local-servers.md` - Learn how an MCP local server runs on your machine to connect AI models to local files, databases, and Workato API collections and Developer APIs.
@@ -15,10 +14,6 @@
 - **MCP Runtime** - `kb/docs/en/mcp/mcp-runtime.md` - The MCP Runtime is the Workato-hosted layer that operates your MCP servers, handles client traffic, and runs each tool with the user's own identity.
 - **Remote MCP servers** - `kb/docs/en/mcp/remote-mcp-servers.md` - Learn how remote MCP servers are hosted externally to serve multiple users and AI platforms, and install one with a URL or Workato Identity.
 - **MCP - Troubleshoot errors** - `kb/docs/en/mcp/troubleshooting.md` - Troubleshoot common MCP errors, including Workato Identity access, end-user group setup, user access tracking, and SSL inspection.
-
-## Enterprise Context MCP
-
-- **Knowledge Graph** - `kb/docs/en/mcp/knowledge-graph.md` - Resolve entities and relationships across your connected systems and traverse them through Enterprise Context MCP.
 
 ## MCP Gateway
 

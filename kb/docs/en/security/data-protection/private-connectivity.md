@@ -1,8 +1,8 @@
 ---
-url: 'https://docs.workato.com/en/security/data-protection/private-connectivity.md'
+url: https://docs.workato.com/en/security/data-protection/private-connectivity.md
 description: >-
   Learn about Workato private connectivity options, including AWS PrivateLink,
-  Azure Private Link, the on-prem agent, and Virtual Private Workato.
+  Azure Private Link, the on-prem agent, and private deployments.
 ---
 
 # Private connectivity
@@ -12,7 +12,7 @@ Workato offers the following private connectivity options for an enhanced level 
 - [AWS PrivateLink](#aws-privatelink)
 - [Azure Private Link](#azure-private-link)
 - [On-prem agent](#opa)
-- [Virtual Private Workato](#virtual-private-workato)
+- [Private deployments](#private-deployments)
 
 ## AWS PrivateLink
 
@@ -32,10 +32,24 @@ The Workato on-prem agent (OPA) supports secure data transfer to Workato without
 
 Refer to the [Accessing on-prem](/en/on-prem) section for more information about OPA, including setup instructions.
 
-## Virtual Private Workato
+## Private deployments
 
-Virtual Private Workato (VPW) offers a dedicated private Workato instance separate from Workato’s commercial cloud environment. VPW is hosted in its own AWS Virtual Private Cloud (VPC) and connected through VPC peering and transit gateway to customer external networks. VPW is ideal for customers with strict compliance, data residency, or security requirements.
+Workato offers Virtual Private Workato (VPW) and Private Workato as private deployments for customers with strict compliance, data residency, or security requirements.
 
-Refer to the [VPW](/en/cloud-hosting-editions/hosting-editions) page for more information about Virtual Private Workato.
+Virtual Private Workato (VPW) is a dedicated Workato instance that Workato hosts and manages in its own AWS Virtual Private Cloud (VPC), separate from Workato’s commercial cloud environment. VPW connects to customer external networks through VPC peering and transit gateway.
 
----
+Private Workato is a Workato instance that runs in your own AWS private cloud. Workato fully manages it.
+
+Refer to the [VPW](/en/cloud-hosting-editions/hosting-editions) and [Private Workato](/en/cloud-hosting-editions/private-workato) pages for more information about each private deployment.
+
+### Compare deployment options
+
+Workato offers the following deployment options:
+
+| Deployment option | Where it runs |
+| --- | --- |
+| Regional [Workato cloud](/en/datacenter/datacenter-overview) | Workato's multi-tenant cloud, in the [data center region](/en/datacenter/datacenter-overview#data-center-locations) you choose |
+| [Virtual Private Workato (VPW)](/en/cloud-hosting-editions/hosting-editions) | A dedicated environment that Workato hosts in its own AWS Virtual Private Cloud (VPC), separate from other customers |
+| [Private Workato](/en/cloud-hosting-editions/private-workato) | Your own AWS private cloud |
+
+Workato can combine multiple deployment options to best meet your organization's needs. For example, you can run general workloads in a regional Workato cloud and regulated workloads in a private deployment. You can also start in a regional Workato cloud and move to VPW or Private Workato later.

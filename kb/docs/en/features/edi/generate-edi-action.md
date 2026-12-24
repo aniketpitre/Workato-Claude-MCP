@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/features/edi/generate-edi-action.md'
+url: https://docs.workato.com/en/features/edi/generate-edi-action.md
 description: >-
   Use the Generate EDI action in EDI tools by Workato to create EDI documents
   from a transaction type or a sample document.
@@ -18,7 +18,7 @@ To use this action, you must provide the necessary data for the EDI document. Th
 
 > **DOCUMENT SIZE**
 > 
-> Workato may fail to generate very large documents, such as an invoice with tens of thousands of line items or an interchange with thousands of transactions. Split large batches across multiple interchanges, or contact your Customer Success Manager to learn about a Workato EDI solution for high-volume workflows.
+> Workato may fail to generate very large documents, such as an invoice with tens of thousands of line items or an interchange with thousands of transactions. Split large batches across multiple interchanges, or contact your Customer Success Manager to learn about [Workato EDI, powered by Orderful](/en/connectors/workato-edi), for high-volume workflows.
 > 
 > Refer to [EDI tools by Workato quotas](/en/features/edi/edi-by-workato#limits) for more information.
 
@@ -58,5 +58,3 @@ To use this method, you must provide a sample EDI document that is transformed i
 3. Wait until the **JSON** field is populated.
    
 4. Alter the JSON using datapills.
-
----

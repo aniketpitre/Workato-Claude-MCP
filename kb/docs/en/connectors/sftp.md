@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/connectors/sftp.md'
+url: https://docs.workato.com/en/connectors/sftp.md
 description: >-
   The SFTP connector enables you to automate secure file transfer workflows,
   reading, writing, and managing files on your SFTP server.
@@ -15,6 +15,10 @@ Use this connector for bi-directional SFTP integrations. This connector allows y
 
 With the SFTP connector, you use the triggers to monitor your SFTP server for events (for example, [New/updated CSV file in directory](/en/connectors/sftp/updated-csv-trigger)). You can also integrate recipe actions like [Upload file](/en/connectors/sftp/upload-file-action), [Rename file](/en/connectors/sftp/rename-file-action), and [Download file](/en/connectors/sftp/download-file-action).
 
+> **MANAGED FILE TRANSFER**
+> 
+> The SFTP connector connects Workato to an SFTP server as a client in recipes. Refer to [Managed File Transfer (MFT) file servers](/en/managed-file-transfer/file-servers#sftp-server) to let partners connect to Workato over SFTP, or refer to [MFT file transfers](/en/managed-file-transfer/transfer-flows) to schedule file movement between FileStorage and an SFTP server.
+
 ## Use cases
 
 Integrate the SFTP connector with your business applications to securely transfer and manage files. You can automate data imports, synchronize records, and ensure seamless file exchanges between systems. Automated workflows can eliminate manual file handling and improve data accuracy across your applications. Explore our [use cases](/en/getting-started/workato-use-cases) to discover how you can optimize SFTP file transfers:
@@ -28,7 +32,7 @@ Because SFTP is built on top of the Secure Shell Protocol (SSH), you can include
 
 > **ON-PREM SSH-RSA SUPPORT**
 > 
-> SSH-RSA relies on SHA-1, which no longer meets modern security standards. Workato doesn't support SSH-RSA for cloud connections to SFTP. Use the [Workato on-prem agent (OPA)](/en/on-prem/agents) to create an on-prem connection if you need to authenticate using SSH-RSA, or contact your server administrator to enable a stronger host key algorithm.
+> SSH-RSA relies on SHA-1, which no longer meets modern security standards. Workato doesn't support SSH-RSA for SFTP connector cloud connections. Use the [Workato on-prem agent (OPA)](/en/on-prem/agents) to create an on-prem connection if you need to authenticate using SSH-RSA, or contact your server administrator to enable a stronger host key algorithm.
 > 
 > Refer to the [SFTP connection profile](/en/on-prem/agents/connection/profile#on-prem-sftp-profile) to configure the OPA for SSH-RSA.
 
@@ -101,5 +105,3 @@ The SFTP connector documentation contains the following resources:
 - [Rename/move file](/en/connectors/sftp/rename-file-action)
 - [Search files/folders](/en/connectors/sftp/search-files-action)
 - [Upload file](/en/connectors/sftp/upload-file-action)
-
----

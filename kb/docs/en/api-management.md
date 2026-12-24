@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/api-management.md'
+url: https://docs.workato.com/en/api-management.md
 description: >-
   The Workato API Platform lets you build, secure, publish, and monitor APIs
   with an API gateway, proxies, recipes, collections, and governance.
@@ -7,7 +7,7 @@ description: >-
 
 # API Platform
 
-Workato's [API Platform](https://www.workato.com/platform/api-management?utm_source=docs&utm_medium=referral&utm_campaign=api-management) features enterprise-grade capabilities, encompassing key API management functionalities including our API gateway, governance, design, security and monitoring features.
+Workato's [API Platform](https://www.workato.com/platform/api-management?utm_source=docs&utm_medium=referral&utm_campaign=api-management) features enterprise-grade capabilities, encompassing key API management functionalities including our API gateway, governance, policy management, administration, design, security and monitoring features.
 
 The API Platform enables you to create API proxies, which securely forward traffic to your internal APIs.
 
@@ -15,7 +15,7 @@ The API Platform also enables you to create [API recipes](/en/api-mgmt/api-recip
 
 You can create [API collections](/en/api-mgmt/api-collections) from groups of endpoints, whether the endpoints are recipe-based or proxy-based.
 
-API publishers can control access to endpoints, monitor requests, and set quotas on usage.
+API publishers can control access to endpoints, monitor requests, and set quotas on usage. Clients discover and consume published APIs through the [API developer portal](/en/api-mgmt/api-developer-portal).
 
 > **FEATURE AVAILABILITY**
 > 
@@ -31,11 +31,19 @@ The API gateway offers robust capabilities for managing your APIs, integrating a
 
 ### API governance
 
-Effective governance ensures that your APIs are secure, compliant, and managed according to best practices. This includes activity auditing, versioning, and lifecycle management. Implement granular access control and policies to manage usage and access. API access policies allow you to enforce rate limiting and quota management. These policies prevent overuse by a single client and ensure efficient and secure use of your APIs. [Learn more](/en/api-mgmt/api-governance).
+Effective governance ensures that your APIs are secure, compliant, and managed according to best practices. Governance controls apply to API recipes and to API proxies that front your existing internal or third-party APIs. This includes policy management, administrator access control, activity auditing, versioning, and lifecycle management. API access policies allow you to enforce rate limiting and quota management. These policies prevent overuse by a single client and ensure efficient and secure use of your APIs. [Learn more](/en/api-mgmt/api-governance).
+
+### API administration
+
+Administrators manage API collections, clients, access policies, and workspace-level settings such as custom domains, concurrency, and the developer portal from a single area of the workspace. Role-based privileges control who can administer each part of the API platform. [Learn more](/en/api-mgmt/api-platform-administration).
 
 ### API design
 
 Workato accelerates API development with intuitive features that simplify the creation, deployment, and management of APIs. With recipe and proxy endpoints, you can build your own APIs on Workato using a low-code/no-code approach, or securely expose your existing APIs. Define the endpoints, methods, and data structures for your APIs with Workato's native tools for API design and documentation. [Learn more](/en/api-mgmt/api-design).
+
+### API developer portal
+
+Publish API documentation to a branded portal where clients browse assigned API collections, generate credentials, test endpoints, and request access to new collections. [Learn more](/en/api-mgmt/api-developer-portal).
 
 ### API monitoring
 
@@ -71,7 +79,7 @@ A client can generate one or more API keys to authenticate requests, access assi
 
 ### API proxy
 
-An API proxy is a gateway that separates a client-facing API from internal APIs. You can securely expose internal APIs as endpoints while making use of management features provided by the API Platform. [Learn more](/en/api-mgmt/api-collections).
+An API proxy is a gateway that separates a client-facing API from internal APIs. You can securely expose internal APIs as endpoints while making use of management features provided by the API Platform. [Learn more](/en/api-mgmt/api-proxy-endpoints).
 
 ### API recipes
 
@@ -96,6 +104,10 @@ The concurrency quota is the maximum number of requests your workspace can proce
 ### Dashboard
 
 A customizable tool to visualize real-time data on API collections and endpoints. [Learn more](/en/api-mgmt/dashboard).
+
+### Developer portal
+
+A portal where clients browse the API collections they can access, manage API keys, and test endpoints. [Learn more](/en/api-mgmt/api-developer-portal).
 
 ### Endpoints
 
@@ -124,5 +136,3 @@ The queue size represents the maximum number of requests that can be held in a q
 ### Recipe-level concurrency
 
 Recipe-level concurrency is a feature that allows you to set specific concurrency quotas for individual API recipes. This enables you to prioritize selected endpoints or moderate high-traffic endpoints.
-
----

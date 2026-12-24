@@ -1,16 +1,17 @@
 # Security and governance
 
-41 pages. Paths are relative to the repository root.
+42 pages. Paths are relative to the repository root.
 
 
 ## Security and governance
 
 - **Virtual Private Workato** - `kb/docs/en/cloud-hosting-editions/hosting-editions.md` - Virtual Private Workato (VPW) is a dedicated, isolated AWS environment offering the highest level of security and data protection for regulated industries.
+- **Private Workato** - `kb/docs/en/cloud-hosting-editions/private-workato.md` - Private Workato runs the full Workato platform in your own AWS private cloud, for organizations with strict hosting requirements for their systems and data.
 - **Data center overview** - `kb/docs/en/datacenter/datacenter-overview.md` - Choose the cloud region where Workato stores and processes your automation data to meet legal and regulatory compliance needs.
 - **Security** - `kb/docs/en/security.md` - Explore Workato security features for access and authentication, data protection, and best practices that give you control over key security controls.
 - **Data retention policies** - `kb/docs/en/security/data-protection/data-retention.md` - Learn how Workato data retention policies set the lifespan of job histories, trigger events, and reports, and how to customize them.
 - **Encryption key management** - `kb/docs/en/security/data-protection/encryption-key-management.md` - Learn how Workato encrypts data at rest and in transit using a multi-level key hierarchy with encryption keys unique to each workspace.
-- **Private connectivity** - `kb/docs/en/security/data-protection/private-connectivity.md` - Learn about Workato private connectivity options, including AWS PrivateLink, Azure Private Link, the on-prem agent, and Virtual Private Workato.
+- **Private connectivity** - `kb/docs/en/security/data-protection/private-connectivity.md` - Learn about Workato private connectivity options, including AWS PrivateLink, Azure Private Link, the on-prem agent, and private deployments.
 - **Secrets Management For Connection Credentials** - `kb/docs/en/security/data-protection/secrets-management/secrets-management.md` - Learn how external secrets management lets Workato store and retrieve connection credentials like passwords and API tokens from a secrets manager.
 - **IP allowlists FAQs** - `kb/docs/en/security/ip-allowlist-faqs.md` - Answers to common questions about adding Workato IP addresses to allowlists for databases, firewalls, and on-premise gateways.
 - **IP allowlists** - `kb/docs/en/security/ip-allowlists.md` - Add Workato IP addresses to your allowlist to secure traffic, with the IP ranges for each data center and example configurations.

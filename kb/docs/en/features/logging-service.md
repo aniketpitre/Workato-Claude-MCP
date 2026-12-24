@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/features/logging-service.md'
+url: https://docs.workato.com/en/features/logging-service.md
 description: >-
   Workato Logging Service provides centralized storage to collect, search, and
   filter recipe log entries using the Logger by Workato connector.
@@ -110,7 +110,7 @@ Each log entry contains fields with metadata about when and how the log was crea
 | Log column | Description |
 | --- | --- |
 | Time | The time this log entry was created, according to the workspace's timezone. |
-| Log type | The source of the log entry, such as the `Job`, `Polling error` or `OPA`. |
+| Log type | The source of the log entry, such as the `Job`, `Polling error`, `File transfer`, `SFTP server`, or `OPA`. |
 | Log level | Possible log levels are `DEBUG` (OPA logs only), `INFO`, `WARN`, `ERROR`. OPA `TRACE` logs are not currently supported in Logging Service. |
 | Data | The [log message](#logger-by-workato) from Logger by Workato. |
 | Recipe ID | The recipe ID. |
@@ -299,5 +299,3 @@ The data column for each log entry has a maximum quota of 10 KB. Once the quota 
 ### Character encoding
 
 UTF-8 character encoding is used in log entries and international characters are supported (e.g. "こんにちは世界!").
-
----

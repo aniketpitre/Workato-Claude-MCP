@@ -1,17 +1,17 @@
 ---
-url: 'https://docs.workato.com/en/managed-file-transfer/alerts-and-monitoring.md'
+url: https://docs.workato.com/en/managed-file-transfer/alerts-and-monitoring.md
 description: >-
   Monitor Managed File Transfer with run history, logs, performance analytics,
-  and configurable notifications for visibility into transfers.
+  and MFTOps recipe triggers for visibility into transfers.
 ---
 
 # Alerts and monitoring
 
-Workato provides detailed logs, run and attempt history, and configurable notifications to enhance visibility into file transfer operations.
+Workato provides detailed logs, run and attempt history, and MFTOps recipe triggers to enhance visibility into file transfer operations.
 
 > **FEATURE AVAILABILITY**
 > 
-> Workato MFT is available to customers on specific pricing plans and is off by default. Refer to your pricing plan and contract to learn more about MFT availability, or refer to [Enable MFT in your workspace](/en/managed-file-transfer#enable-mft-in-your-workspace) to set up MFT in a workspace where it's available.
+> Workato MFT is available to customers on specific pricing plans. Refer to your pricing plan and contract to learn more about MFT availability.
 
 ## Run history and analytics
 
@@ -69,7 +69,7 @@ You can select a row in the **Runs** tab to view the following information for t
 
 ## Workato Logs
 
-File orchestration activity displays in Workato Logs as **File transfer** and **SFTP server** events. Go to **Tools > Logs** to view events across all file transfers in one place, filter by run, and correlate file orchestration events with other platform activity.
+File orchestration activity displays in Workato Logs as **File transfer** events. Go to **Tools > Logs** to view events across all file transfers in one place, filter by run, and correlate file orchestration events with other platform activity. Refer to [Server logs](/en/managed-file-transfer/file-servers#server-logs) for information about SFTP server events.
 
 Logs include the following columns for file orchestration entries:
 
@@ -82,11 +82,7 @@ Logs include the following columns for file orchestration entries:
 | **Recipe ID** | The ID of the recipe that triggered the transfer, if applicable. |
 | **Step number** | The number of the recipe step that triggered the transfer, if applicable. |
 
-The contents of the **Data** JSON vary depending on the event. The following examples define commonly included fields:
-
-**File transfer**
-
-File transfers record automatic retries in the `attempts` array alongside the original attempt, instead of creating separate log events. Manual retries create a new event, with an `original_run_id` field identifying the run it retried and a new `run_id` identifying the manual retry.
+The contents of the **Data** JSON vary depending on the event. The following example defines commonly included fields:
 
 ```json
 {
@@ -176,38 +172,13 @@ File transfers record automatic retries in the `attempts` array alongside the or
 | `targets` | The destinations the file was sent to. |
 | `attempts` | Details about attempts made during the run, including error details for failed attempts. |
 
-**SFTP server**
+File transfers record automatic retries in the `attempts` array alongside the original attempt, instead of creating separate log events. Manual retries create a new event, with an `original_run_id` field identifying the run it retried and a new `run_id` identifying the manual retry.
 
-```json
-{
-  event_type: "sftp.file.downloaded",
-  timestamp: "2026-07-28T20:15:57.326396973Z",
-  user_id: 48141,
-  account_id: "53f60e7a-f29e-46fe-9f41-1c3bf66136ff",
-  account_username: "JadeLee+prod",
-  session_id: "019faa5e-a1c2-7a19-aefe-3bbf79a05dd4",
-  file_name: "bank_report_14362.txt",
-  file_path: "/incoming/bank_report_14362.txt",
-  byte_range_start: 0,
-  byte_range_end: 5172220,
-  download_duration_seconds: 0.81006177
-}
-```
+## Activity audit log
 
-| Field | Description |
-| --- | --- |
-| `event_type` | The type of event, such as `sftp.file.downloaded`, `sftp.authentication.success`, or `sftp.session.disconnected`. |
-| `timestamp` | The date and time when the event occurred. |
-| `user_id` | The ID of the user associated with the SFTP account. |
-| `account_id` | The ID of the SFTP account. |
-| `account_username` | The account username used to authenticate. |
-| `ip_address` | The IP address the connection originated from. This field only exists for events related to authentication and connection. |
-| `session_id` | The ID of the SFTP connection. |
-| `file_name` | The name of the file. |
-| `file_path` | The full path of the file on the SFTP server. |
-| `byte_range_start` | The starting byte offset of the file operation. |
-| `byte_range_end` | The ending byte offset of the file operation. |
-| `download_duration_seconds` | The duration of the download in seconds. |
+The [activity audit log](/en/features/activity-audit-log-view) records changes that users make to file transfers. Select **File transfers** in the **Asset** filter to show only file transfer events. Each event includes the **Request IP address** and **Request User-Agent** of the user who made the change.
+
+Refer to [File server activity audit log](/en/managed-file-transfer/file-servers#sftp-activity-audit-log) for logs that record changes to SFTP accounts, or refer to [Workato Logs](#workato-logs) for file transfer run events.
 
 ## Triggers
 
@@ -218,4 +189,4 @@ Use **MFTOps** to build recipes that react to file transfer events, such as send
 - [Transfer run succeeded](/en/connectors/mftops/triggers/successful-transfer-run)
 - [Transfer stopped](/en/connectors/mftops/triggers/transfer-stopped)
 
----
+Refer to [MFTOps](/en/connectors/mftops) for more information about the connector, including example use cases and actions that start, stop, search, and rerun transfers.

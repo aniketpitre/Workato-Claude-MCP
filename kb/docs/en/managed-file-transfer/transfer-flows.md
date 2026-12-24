@@ -18,7 +18,7 @@ File transfers automate the movement of files between systems. Each transfer man
 
 > **FEATURE AVAILABILITY**
 > 
-> Workato MFT is available to customers on specific pricing plans and is off by default. Refer to your pricing plan and contract to learn more about MFT availability, or refer to [Enable MFT in your workspace](/en/managed-file-transfer#enable-mft-in-your-workspace) to set up MFT in a workspace where it's available.
+> Workato MFT is available to customers on specific pricing plans. Refer to your pricing plan and contract to learn more about MFT availability.
 
 ## Supported endpoint types
 
@@ -40,9 +40,24 @@ Refer to the [Add a source](#add-a-source) and [Add a target](#add-a-target) sec
 > 
 > Access control for FileStorage is transitioning from the environment level to the project level using bucket assets. Refer to [FileStorage bucket assets](/en/features/workato-filestorage#filestorage-bucket-assets) for more information.
 
-> **ON-PREMISES ENDPOINTS**
+> **ON-PREM SFTP SERVERS**
 > 
-> Use the Workato OPA for dedicated MFT use cases such as transferring files directly between two on-premises SFTP servers without routing file payloads through the Workato Cloud.
+> Use the [SFTP connector](/en/connectors/sftp) with an [on-prem agent (OPA)](/en/on-prem/agents) to move files between on-prem SFTP servers.
+
+### SFTP algorithms
+
+File transfers support the following algorithms, authentication methods, and key types for external SFTP server connections:
+
+Supported SSH settings
+
+| Category | Supported values |
+| --- | --- |
+| Ciphers | `chacha20-poly1305@openssh.com`, `aes256-gcm@openssh.com`, `aes256-ctr`, `aes192-ctr`, `aes128-ctr` |
+| MACs | `hmac-sha2-512-etm@openssh.com`, `hmac-sha2-256-etm@openssh.com`, `hmac-sha2-512`, `hmac-sha2-256` GCM and ChaCha20-Poly1305 don't require a separate MAC. |
+| Key exchange | `mlkem768x25519-sha256`, `curve25519-sha256`, `curve25519-sha256@libssh.org`, `diffie-hellman-group-exchange-sha256`, `diffie-hellman-group18-sha512`, `diffie-hellman-group17-sha512`, `diffie-hellman-group16-sha512`, `diffie-hellman-group15-sha512`, `diffie-hellman-group14-sha256` |
+| Server host keys | `ssh-ed25519`, `ecdsa-sha2-nistp256`, `ecdsa-sha2-nistp384`, `ecdsa-sha2-nistp521`, `rsa-sha2-512`, `rsa-sha2-256`, `ssh-rsa` (legacy) |
+| User authentication methods | Password; SSH key; SSH key first, then password if needed |
+| User key types | Ed25519; ECDSA; RSA, which signs with `ssh-rsa` (SHA-1) |
 
 ## Configure a file transfer
 
@@ -52,7 +67,7 @@ Each file transfer supports one source and one target. Complete the following st
    
    ![The Create a file transfer modal](/assets/create-file-transfer.DHizzDBT.png)_The **Create a file transfer** modal_
    
-2. Enter a descriptive **Transfer name**. For example: `Partner Orders Import` or `Daily Report to S3`. Names must be unique within a project.
+2. Enter a descriptive **Transfer name**. For example: `Partner Orders Import` or `Daily Report to SFTP`. Names must be unique within a project.
    
 3. Optional. Enter a **Description** of what the transfer does. This field has a maximum of 350 characters.
    

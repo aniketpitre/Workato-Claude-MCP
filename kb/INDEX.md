@@ -7,24 +7,23 @@ Search: `python3 kb/search.py "<query>"`. Read a page: open its path below.
 | Section | Pages | Index |
 | --- | ---: | --- |
 | Connectors | 3015 | [index/connectors.md](index/connectors.md) |
-| Recipe design | 206 | [index/recipe-design.md](index/recipe-design.md) |
+| Recipe design | 203 | [index/recipe-design.md](index/recipe-design.md) |
 | Other | 123 | [index/other.md](index/other.md) |
 | Data orchestration | 121 | [index/data-orchestration.md](index/data-orchestration.md) |
 | Prebuilt MCP servers | 94 | [index/prebuilt-mcp-servers.md](index/prebuilt-mcp-servers.md) |
 | Connector SDK | 93 | [index/connector-sdk.md](index/connector-sdk.md) |
 | Agent Studio | 79 | [index/agent-studio.md](index/agent-studio.md) |
 | Workflow apps | 76 | [index/workflow-apps.md](index/workflow-apps.md) |
-| API platform | 68 | [index/api-platform.md](index/api-platform.md) |
+| API platform | 69 | [index/api-platform.md](index/api-platform.md) |
 | Organization & workspaces | 54 | [index/organization-workspaces.md](index/organization-workspaces.md) |
 | Workbot | 43 | [index/workbot.md](index/workbot.md) |
 | Developer API | 43 | [index/developer-api.md](index/developer-api.md) |
+| Security and governance | 42 | [index/security-and-governance.md](index/security-and-governance.md) |
 | Embedded API | 42 | [index/embedded-api.md](index/embedded-api.md) |
 | On-prem | 42 | [index/on-prem.md](index/on-prem.md) |
-| Security and governance | 41 | [index/security-and-governance.md](index/security-and-governance.md) |
 | Accelerators | 38 | [index/accelerators.md](index/accelerators.md) |
 | AgentX Support | 36 | [index/agentx-support.md](index/agentx-support.md) |
 | Use cases | 34 | [index/use-cases.md](index/use-cases.md) |
-| MCP | 27 | [index/mcp.md](index/mcp.md) |
 | Embedded | 27 | [index/embedded.md](index/embedded.md) |
 | Troubleshooting | 27 | [index/troubleshooting.md](index/troubleshooting.md) |
 | Workato Genies | 26 | [index/workato-genies.md](index/workato-genies.md) |
@@ -32,15 +31,16 @@ Search: `python3 kb/search.py "<query>"`. Read a page: open its path below.
 | CI/CD and operations | 26 | [index/ci-cd-and-operations.md](index/ci-cd-and-operations.md) |
 | Insights | 26 | [index/insights.md](index/insights.md) |
 | Workato Expression Language | 26 | [index/workato-expression-language.md](index/workato-expression-language.md) |
+| MCP | 25 | [index/mcp.md](index/mcp.md) |
 | Workato GO | 19 | [index/workato-go.md](index/workato-go.md) |
 | Billing and usage | 19 | [index/billing-and-usage.md](index/billing-and-usage.md) |
 | Event streams | 18 | [index/event-streams.md](index/event-streams.md) |
 | MFT | 15 | [index/mft.md](index/mft.md) |
 | User / Agent Identity | 15 | [index/user-agent-identity.md](index/user-agent-identity.md) |
+| EDI | 13 | [index/edi.md](index/edi.md) |
 | Control plane | 13 | [index/control-plane.md](index/control-plane.md) |
 | Model Gateway | 12 | [index/model-gateway.md](index/model-gateway.md) |
 | Copilots | 9 | [index/copilots.md](index/copilots.md) |
-| EDI | 9 | [index/edi.md](index/edi.md) |
 | Getting started | 8 | [index/getting-started.md](index/getting-started.md) |
 | Community library | 7 | [index/community-library.md](index/community-library.md) |
 | Agent Studio data and security | 6 | [index/agent-studio-data-and-security.md](index/agent-studio-data-and-security.md) |

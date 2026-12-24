@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/datacenter/datacenter-overview.md'
+url: https://docs.workato.com/en/datacenter/datacenter-overview.md
 description: >-
   Choose the cloud region where Workato stores and processes your automation
   data to meet legal and regulatory compliance needs.
@@ -8,6 +8,8 @@ description: >-
 # Supported cloud regions
 
 Workato enterprise customers can choose the region where Workato stores and processes your organization’s automation data. This includes recipes, connections, shared assets like lookup tables, and the job history. This data remains isolated in that specific region and can't be transferred to other regions.
+
+Multiple data centers support data residency requirements. Private deployments keep data in the selected region.
 
 > **SELF-SERVICE (WORKATO FREE, WORKATO PRO, OR DEVELOPER SANDBOX)**
 > 
@@ -33,9 +35,9 @@ You can host your Workato data in the following regions.
 
 <dl><dt>Self-service</dt><dd>These users sit in one of Workato's US data centers and have access to our cloud-based environment for exploring Workato and building enterprise-grade automations, integrations, and AI-powered workflows that connect your applications, data, and teams.<br><a href="https://app.trial.workato.com/users/sign_in_trial">Sign in to Workato</a>.</dd></dl>
 
-> **VIRTUAL PRIVATE WORKATO (VPW) CUSTOMERS**
+> **PRIVATE DEPLOYMENTS**
 > 
-> This page provides general guidance for all Workato users. If you're a Virtual Private Workato (VPW) customer, refer to your private documentation for detailed configuration guidance specific to your instances.
+> This page provides general guidance for all Workato users. Refer to your private documentation for detailed configuration guidance specific to your instances if you're a Virtual Private Workato (VPW) or Private Workato customer.
 
 > **WORKATO ACROSS REGIONS**
 > 
@@ -75,5 +77,3 @@ The following cross-region interactions are not supported:
 - **Cross-region custom connector sharing using a private link**
   
 - Similar to recipe sharing, users can [generate private sharing URLs](/en/ahq-shared-connector-share) that grant access to their custom connectors. Recipe sharing URLs are specific to a workspace's data center and are only accessible by other users with a workspace in the same region.
-
----

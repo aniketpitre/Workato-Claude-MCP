@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/wel/quickstart.md'
+url: https://docs.workato.com/en/wel/quickstart.md
 description: >-
   Get started with WEL three ways - in the Transform Data action, with an
   external AI client, or with the wel command-line binary for fast local
@@ -171,7 +171,7 @@ The WEL kit fixes that by providing the AI client a language reference and platf
 > 
 > Distribution for the WEL kit and the `wel` binary isn't published here. Contact your Customer Success Representative for the current build or location for your platform.
 
-An AI client with the WEL kit can create a transformation from your plain language description. Include the sample payload and what the destination needs. Ask it to verify the expression against the engine and return the sample output and formula that you can paste directly into the action.
+An AI client used with the WEL kit can create a transformation from your plain language description. Include the sample payload and destination requirements. Ask the AI agent to verify the expression against the engine and return the sample output and formula. You can paste the formula directly into the recipe action or transformation map [formula node](/en/features/transformation-maps/create-map#formula-transformations).
 
 > **VERIFY AI CODE**
 > 
@@ -257,5 +257,3 @@ The `wel` binary has other flags and subcommands beyond these two, but they targ
 - [Data types](/en/wel/language/data-types): Why `Decimal` and `PlainDate` were the right choices in the preceding example.
 - [Cookbook](/en/wel/cookbook): Examples of common integration problems.
 - [Error codes](/en/wel/errors): Troubleshoot job failures.
-
----

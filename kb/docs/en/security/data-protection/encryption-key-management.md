@@ -1,6 +1,5 @@
 ---
-url: >-
-  https://docs.workato.com/en/security/data-protection/encryption-key-management.md
+url: https://docs.workato.com/en/security/data-protection/encryption-key-management.md
 description: >-
   Learn how Workato encrypts data at rest and in transit using a multi-level key
   hierarchy with encryption keys unique to each workspace.
@@ -44,7 +43,7 @@ At the top of the hierarchy is the [Customer Main Key (CMK)](/en/security/data-p
 
 The CMK can be one of the following:
 
-- [Workato-managed](/en/security/data-protection/encryption-key-management/glossary#workato-managed-key), meaning Workato creates, owns, and manages the key on your behalf. Your workspace will use a Workato-managed key unless you [bring your own key](/en/security/data-protection/encryption-key-management/glossary#bring-your-own-key).
+- [Workato-managed](/en/security/data-protection/encryption-key-management/glossary#workato-managed-key), meaning Workato creates, owns, and manages the key on your behalf. Workato stores Workato-managed keys in a distributed, RAFT-backed key vault. Your workspace will use a Workato-managed key unless you [bring your own key](/en/security/data-protection/encryption-key-management/glossary#bring-your-own-key).
   
 - [Customer-managed](/en/security/data-protection/encryption-key-management/glossary#customer-managed-key), meaning that you own and manage the key. You provide the key reference or material to Workato.
   

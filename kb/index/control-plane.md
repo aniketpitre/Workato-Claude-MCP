@@ -23,4 +23,4 @@
 
 ## Manage end users
 
-- **Control plane - Add an end user** - `kb/docs/en/control-plane/add-end-users.md` - Add end users to Control plane and configure environment access and group memberships.
+- **Control plane - Add an end user** - `kb/docs/en/control-plane/add-end-users.md` - Add end users to Control plane and assign them to end-user groups.

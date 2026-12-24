@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/control-plane/authentication.md'
+url: https://docs.workato.com/en/control-plane/authentication.md
 description: >-
   Configure how collaborators sign in to Control plane, including SAML-based SSO
   authentication through your identity provider.
@@ -33,19 +33,21 @@ Complete the following steps to set up a SAML-SSO provider:
    
    ![Click + Set up identity provider](/assets/setup-identity-provider.DWZkbpZh.png)_Click **\+ Set up identity provider**_
    
-8. Go to the **Enforce SAML authentication for** section and select either **All domains** or **Selected domains**. You must enter multiple domains separated by commas in the **Specify domains** field if you choose **Selected domains**.
+8. Enter a name to identify the IdP in the **Identity provider (IdP) name** field.
    
-9. Go to the **SP Entity ID** field and click **Copy**. You must add this value to your IdP to configure SAML SSO.
+9. Go to the **Enforce SAML authentication for** section and select either **All domains** or **Selected domains**. You must enter multiple domains separated by commas in the **Specify domains** field if you choose **Selected domains**.
    
-10. Go to the **ACS (Reply) URL** field and click **Copy**. You must add this value to your IdP to configure SAML SSO.
+10. Go to the **SP Entity ID** field and click **Copy**. You must add this value to your IdP to configure SAML SSO.
     
-11. Go to the **Do you have your identity provider metadata URL?** section and select the option that applies to you.
+11. Go to the **ACS (Reply) URL** field and click **Copy**. You must add this value to your IdP to configure SAML SSO.
+    
+12. Go to the **Do you have your identity provider metadata URL?** section and select the option that applies to you.
     
     **Yes: You have your identity provider metadata URL**
     
     1. Select **Yes**.
        
-    2. Paste your metadata URL into the **Metadata URL** field. Workato uses this URL to automatically import your SAML configuration.
+    2. Paste your metadata URL into the **IdP metadata URL** field. Workato uses this URL to automatically import your SAML configuration.
        
        You can find this URL in your IdP's SAML setup:
        
@@ -75,7 +77,7 @@ Complete the following steps to set up a SAML-SSO provider:
        - **Okta**: Go to your Okta app's **Sign On** tab and scroll to **SAML Signing Certificates**. Click **Actions** next to the active certificate and click **Download certificate**. Open the downloaded `.cer` or `.pem` file in your text editor to copy the certificate.
        - **OneLogin**: Go to the **SSO** section and click **More Actions**. Right-click **SAML Metadata** and select **Copy link address**.
     
-12. Click **Setup**.
+13. Click **Setup**.
     
 
 ## Configure IdP user access
@@ -113,5 +115,3 @@ Map the following group names in your IdP to Control plane roles:
 ## More resources
 
 - [Troubleshoot Microsoft Entra ID errors](/en/workato-identity/saml-sso#group-claims.md)
-
----

@@ -1,6 +1,6 @@
 # Recipe design
 
-206 pages. Paths are relative to the repository root.
+203 pages. Paths are relative to the repository root.
 
 
 ## Recipe design
@@ -110,9 +110,6 @@
 - **SQL Collection by Workato** - `kb/docs/en/features/collection.md` - SQL Collection by Workato is a native app that manipulates table data, letting you run SQL queries to sync and transform data across systems.
 - **Common data model** - `kb/docs/en/features/common-data-model.md` - Learn how the common data model defines a standard schema in Workato so integrations build on a canonical structure instead of individual apps.
 - **File tools by Workato - Compress files action** - `kb/docs/en/features/compress-files.md` - Use the Compress files action in File tools by Workato to combine multiple files from any app into a single zip or gzip archive.
-- **EDI tools by Workato** - `kb/docs/en/features/edi/edi-by-workato.md` - EDI tools by Workato let you generate and parse EDI documents in recipes, with support for the EDIFACT, HL7, and X12 standards.
-- **Generate EDI action** - `kb/docs/en/features/edi/generate-edi-action.md` - Use the Generate EDI action in EDI tools by Workato to create EDI documents from a transaction type or a sample document.
-- **Parse EDI action** - `kb/docs/en/features/edi/parse-edi-action.md` - Use the Parse EDI action in EDI tools by Workato to convert EDIFACT, HL7, or X12 documents into datapills for downstream recipe steps.
 - **Data orchestration - ETL/ELT** - `kb/docs/en/features/etl-elt-guide.md` - Learn how to build ETL and ELT recipes in Workato to extract, transform, and load data from sources into a data warehouse or data lake.
 - **Workato connectors - File streaming** - `kb/docs/en/features/file-streaming.md` - Learn how Workato file streaming transfers large files in chunks between apps, staying within source and destination memory quotas.
 - **File tools by Workato** - `kb/docs/en/features/file-tools-by-workato.md` - Use the File tools by Workato connector to facilitate the handling and movement of files within your recipes.

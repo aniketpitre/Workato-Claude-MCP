@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/on-prem.md'
+url: https://docs.workato.com/en/on-prem.md
 description: >-
   Learn how the Workato on-prem agent creates a secure tunnel from your private
   network to Workato cloud to access databases, files, and apps behind
@@ -50,6 +50,8 @@ Workato operates this PKI privately rather than relying on publicly trusted CAs.
 - Fraudulent certificates issued by a compromised public CA.
 - TLS interception or man-in-the-middle (MITM) attacks by intermediate network devices.
 - Unauthorized agents that attempt to connect to Workato's gateway infrastructure.
+
+The OPA follows zero-trust connectivity principles.
 
 ## Network requirements
 
@@ -121,5 +123,3 @@ You can configure access to on-prem features using Workato [role-based access co
   - [Proxy server](/en/on-prem/agents/proxy)
   - [Logging](/en/on-prem/agents/logging)
   - [Extensions](/en/on-prem/agents/extension)
-
----

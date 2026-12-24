@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/process-automation.md'
+url: https://docs.workato.com/en/process-automation.md
 description: >-
   Workato process automation lets organizations design, run, and manage no-code
   workflows that connect apps and data across cloud and on-premises systems.
@@ -165,7 +165,7 @@ Security and compliance are foundational elements of Workato's platform, ensurin
   
 - Audit and compliance
   
-- Workato maintains the following compliance frameworks: PCI-DSS v4.0.1 − Level 1, ISO 27001, ISO 27701, ISO 42001, SOC 1 Type II, SOC 2 Type II, SOC 3, HIPAA, IRAP, and NIST 800-171A r2.
+- Workato maintains the following compliance frameworks: PCI-DSS v4.0.1 − Level 1, ISO 27001, ISO 27701, ISO 42001, SOC 1 Type II, SOC 2 Type II, SOC 3, GDPR, CCPA, HIPAA, GxP, IRAP, and NIST 800-171A r2. Refer to the [Workato Public Trust Center](https://trust.workato.com/) documentation for a complete list of compliance certifications, attestations, and security certifications.
   
   In addition, Workato provides an [activity audit log](/en/features/activity-audit-log#activity-audit-log) to track user actions, supporting external analysis and data retention.
   
@@ -338,5 +338,3 @@ Version control and deployment are integral features that enhance the platform's
 - Automated deployment
   
 - Workato supports the ability to automate the deployment process with our [Recipe lifecycle management APIs](/en/workato-api/recipe-lifecycle-management#quick-reference) and features that streamline the deployment process. This includes the ability to quickly move or replicate recipes across environments or workspaces.
-
----

@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/features/transformation-maps.md'
+url: https://docs.workato.com/en/features/transformation-maps.md
 description: >-
   Use transformation maps to visually map input fields to an output schema and
   transform values with formulas.
@@ -13,10 +13,6 @@ Use [Workato Expression Language (WEL)](/en/wel) [formula nodes](/en/features/tr
 
 ![Transformation map overview](/assets/map-overview.CSrDKuVI.png)_Transformation map overview_
 
-> **FEATURE AVAILABILITY**
-> 
-> The Transformation maps feature is available to customers on specific pricing plans. Refer to your pricing plan and contract to learn more.
-
 ## Use a transformation map in a recipe
 
 Use the [Mapper by Workato](/en/connectors/mapper) connector to apply a saved transformation map in a recipe. Use the connector's **Map using** input field to select one of the following options to determine where the schema comes from:
@@ -25,6 +21,10 @@ Use the [Mapper by Workato](/en/connectors/mapper) connector to apply a saved tr
 - **Transformation map > Transformation map**: Select a saved [transformation map](/en/features/transformation-maps).
 
 Workato generates additional input fields based on your selected schema. Use these fields to populate the schema with data.
+
+## Generate mappings with AI
+
+AI clients can write WEL formulas to map payloads anywhere WEL runs, such as formula nodes, CLIs, and the [Transform data](/en/wel/workato-expression-language-connector) action. Refer to the [Start with an external AI client](/en/wel/quickstart#start-with-ai) WEL guide for more information.
 
 ## Limitations
 
@@ -40,5 +40,3 @@ Transformation maps also enforce the following quotas per map:
 | Maximum number of input schema fields | 500 |
 | Maximum number of output schema fields | 500 |
 | Maximum number of formula node outputs | 200 |
-
----

@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/security.md'
+url: https://docs.workato.com/en/security.md
 description: >-
   Explore Workato security features for access and authentication, data
   protection, and best practices that give you control over key security
@@ -62,6 +62,10 @@ For more information, see [IP Allowlists](/en/security/ip-allowlists).
 
 ### TLS and HTTP standards
 
+All data in transit is encrypted using TLS 1.2 or later across APIs, connectors, and runtimes. Workato supports [mutual TLS (mTLS)](/en/api-mgmt/mtls) and certificate-based authentication.
+
+Workato supports customer-managed certificates through the [Truststore](/en/api-mgmt/truststore), mutual TLS, key-based authentication, and signed [JWT](/en/api-mgmt/jwt-token) assertion flows, with centralized certificate management.
+
 Workato's [API Platform](/en/api-management) feature supports the following TLS and HTTP standards:
 
 - API Platform [endpoints](/en/api-mgmt/api-endpoints) support **TLS 1.2** and **1.3** with a minimum of **HTTP 1.0** or higher.
@@ -93,6 +97,8 @@ To minimize the risk of data exposure, Workato follows the principle of least pr
 
 Workspace admins use [role-based access control (RBAC)](/en/user-accounts-and-teams/role-based-access/) to manage collaborator access to projects, folders, and assets.
 
+RBAC provides granular, least-privilege permissions across workspaces, folders, and asset types. It integrates with [SCIM](/en/scim), [SAML 2.0 SSO](/en/user-accounts-and-teams/single-sign-on), [multi-factor authentication](/en/security/two-factor-authentication), and automated user provisioning.
+
 In the [new permissions model](/en/user-accounts-and-teams/role-based-access/access-control-v2#manage-collaborator-details), RBAC uses [environment roles](/en/user-accounts-and-teams/role-based-access/new-model/system-environment-roles) and [project roles](/en/user-accounts-and-teams/role-based-access/new-model/system-project-roles) to define permissions:
 
 - **Environment roles** control access to projects, tools, and administrative settings within an environment.
@@ -110,9 +116,13 @@ For more information, see [Creating custom roles](/en/user-accounts-and-teams/ro
 
 ## Connecting to external systems
 
+Workato provides encrypted connections to AWS, Azure, and GCP services with secure connectors, [AWS PrivateLink](/en/security/data-protection/private-link-aws), [Azure Private Link](/en/security/data-protection/private-link-azure), [IP allowlists](/en/security/ip-allowlists), and [credential vaulting](/en/security/data-protection/secrets-management/secrets-management).
+
 ### OAuth 2.0
 
 When Workato recipes connect to remote systems using user-supplied credentials, where possible, this is done using OAuth 2.0. In those cases, no credentials need to be stored in the Workato system. However, if a remote system requires credentials to be stored, they are encrypted using a 256-bit key.
+
+Workato supports OAuth 2.0, JWT, token vaulting, and secure token storage.
 
 ### Custom OAuth
 
@@ -126,7 +136,7 @@ For more information, see [Custom OAuth profiles](/en/custom-oauth-profiles).
 
 ### Data encryption
 
-All data stored in Workato is encrypted in transit and at rest using a strong encryption algorithm (AES-256). This data includes recipes, connections, lookup tables, user profiles, job history, and audit logs.
+All data stored in Workato is encrypted in transit using TLS 1.2 or later and at rest using a strong encryption algorithm (AES-256). This data includes customer data, metadata, credentials, and secrets, as well as recipes, connections, lookup tables, user profiles, job history, and audit logs.
 
 Job history data is double-encrypted using a global key managed by our cloud providers and a tenant-specific key.
 
@@ -139,6 +149,8 @@ Workato stores transaction-related data for a limited period of time to provide 
 ### Data masking
 
 You can [enable data masking](/en/features/data-masking#enable-data-masking) when configuring recipe steps that contain sensitive data. When data masking is enabled, the data does not display in the Workato UI and is not included in the job history database or audit log streaming.
+
+Built-in data masking prevents exposure of sensitive fields such as PII, credentials, and tokens in logs, job history, and debugging for the steps where you enable it.
 
 For more information, see [Data masking](/en/features/data-masking).
 
@@ -177,5 +189,3 @@ Explore these guides for security best practices tailored to the Workato platfor
 
 - [Security best practices for recipes](/en/recipes/recipe-security)
 - [Security best practices for APIs](/en/api-mgmt/api-security)
-
----

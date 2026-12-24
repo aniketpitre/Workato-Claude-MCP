@@ -1,6 +1,6 @@
 # API platform
 
-68 pages. Paths are relative to the repository root.
+69 pages. Paths are relative to the repository root.
 
 
 ## API platform
@@ -12,9 +12,10 @@
 - **API edge gateway** - `kb/docs/en/api-mgmt/api-edge-gateway.md` - API Edge Gateway routes API traffic from on-premise environments to the Workato API platform with centralized management, observability, and policy control.
 - **API Endpoint Management** - `kb/docs/en/api-mgmt/api-endpoints.md` - Manage and expose recipe-based and proxy-based API endpoints with the Workato API platform, and organize them into API collections for consistent access.
 - **API Gateway** - `kb/docs/en/api-mgmt/api-gateway.md` - The Workato API gateway gives you a single entry point to secure, route, and optimize APIs with authentication, traffic management, and data mediation.
-- **API Governance** - `kb/docs/en/api-mgmt/api-governance.md` - Govern your APIs in Workato with access policies, RecipeOps monitoring triggers, and recipe version management for rate limits and quota control.
+- **API Governance** - `kb/docs/en/api-mgmt/api-governance.md` - Govern API recipes and API proxies in Workato with access policies, administrator privileges, activity audit logs, monitoring, and lifecycle management.
 - **API Library** - `kb/docs/en/api-mgmt/api-library.md` - The API library is a centralized catalog where users in your workspace discover, document, and test shared API collections with auto-generated OpenAPI specs.
 - **API monitoring and analytics** - `kb/docs/en/api-mgmt/api-monitoring-analytics.md` - Track API usage and performance in Workato with dashboard metrics and logs covering response times, error messages, and traffic patterns across endpoints.
+- **API platform administration** - `kb/docs/en/api-mgmt/api-platform-administration.md` - Administer the Workato API platform. Manage collections, clients, policies, settings, the developer portal, and administrator privileges.
 - **Security Best Practices for APIs** - `kb/docs/en/api-mgmt/api-security.md` - Learn security best practices for Workato APIs, including protecting API tokens, refreshing tokens, and using IP allowlists.
 - **Calling APIs** - `kb/docs/en/api-mgmt/calling-apis.md` - Learn how to call API platform endpoints from other recipes or external tools using Auth token, OAuth 2.0, or JWT authorization headers.
 - **API platform quotas** - `kb/docs/en/api-mgmt/limits.md` - Reference for Workato API platform quotas, including the default thresholds and notes that apply to API platform usage.
@@ -86,7 +87,7 @@
 - **API platform - OAuth2.0** - `kb/docs/en/api-mgmt/oauth2.md` - Set up OAuth 2.0 client credentials authentication for API platform clients to call Workato endpoints using access tokens instead of static tokens.
 - **OpenID Connect** - `kb/docs/en/api-mgmt/oidc.md` - Configure OpenID Connect authentication so the API platform verifies JWTs issued by your identity provider for cross-domain access.
 
-## Settings
+## Administration & settings
 
 - **API concurrency** - `kb/docs/en/api-mgmt/api-concurrency.md` - Configure API concurrency in Workato to set how your workspace queues or rejects requests when the simultaneous request quota is reached.
 - **Dynamic client registration** - `kb/docs/en/api-mgmt/api-dynamic-client.md` - Set up dynamic client registration so Workato can register API clients with your IdP like Okta and issue OAuth 2.0 credentials automatically.

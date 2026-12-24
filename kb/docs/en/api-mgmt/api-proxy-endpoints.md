@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/api-mgmt/api-proxy-endpoints.md'
+url: https://docs.workato.com/en/api-mgmt/api-proxy-endpoints.md
 description: >-
   Create API proxy endpoints in the Workato API platform to securely forward
   requests to external APIs with managed security, transformation, and access.
@@ -23,4 +23,6 @@ Proxy transformation enables you to modify API requests and responses to align w
 
 Refer to the [API proxy transformation](/en/api-mgmt/api-proxy-transformation) guide for detailed steps on configuring transformations.
 
----
+## Govern API proxy endpoints
+
+Proxy-based endpoints support the API platform governance controls, including authentication, access policies, monitoring, and activity auditing. Refer to [Govern API proxies](/en/api-mgmt/api-governance#govern-api-proxies) for more information.

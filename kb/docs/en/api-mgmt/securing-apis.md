@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/api-mgmt/securing-apis.md'
+url: https://docs.workato.com/en/api-mgmt/securing-apis.md
 description: >-
   Learn how Workato API management secures your APIs with clients, applications,
   authentication methods, and mutual TLS enforcement.
@@ -9,7 +9,23 @@ description: >-
 
 APIs are critical interfaces to your business systems, managing data flow and enabling essential functionalities. Securing APIs is crucial to prevent unauthorized access and potential data breaches that compromise sensitive information.
 
-Workato's API management capabilities provide robust tools to secure your API ecosystem:
+Workato's API management capabilities provide robust tools to secure your API ecosystem.
+
+## Supported security standards
+
+The API platform supports the following security standards:
+
+| Standard | Applies to | Description |
+| --- | --- | --- |
+| [OAuth 2.0](/en/api-mgmt/oauth2) | API requests | Clients use the client credentials grant to obtain access tokens that expire after one hour. |
+| [OAuth 2.0 token introspection](/en/api-mgmt/oauth2-token-introspection) | API requests | Workato validates access tokens issued by your authorization server ([RFC 7662](https://datatracker.ietf.org/doc/html/rfc7662)). |
+| [OpenID Connect](/en/api-mgmt/oidc) | API requests | Workato validates JWTs issued by your OpenID Connect identity provider and picks up signing key rotations from its discovery URL. |
+| [JSON Web Token (JWT)](/en/api-mgmt/jwt-token) | API requests | Clients sign tokens with their own RSA private key and register the public key with Workato. HMAC signing is deprecated. |
+| [Auth token](/en/api-mgmt/auth-token) | API requests | Clients send a static token in a request header. |
+| [Basic authentication](/en/api-mgmt/auth-token#basic-authentication) | API requests | Clients send `api-token` as the username and the auth token as the password ([RFC 7617](https://datatracker.ietf.org/doc/html/rfc7617)). |
+| [Mutual TLS (mTLS)](/en/api-mgmt/mtls) | API requests | Clients present a certificate that Workato validates against your [Truststore](/en/api-mgmt/truststore), in addition to an access token. Requires an active custom domain. |
+| [HTTPS/TLS](/en/api-mgmt/custom-domain) | Transport | Workato serves API endpoints over HTTPS. Custom domains use a Let's Encrypt or self-managed certificate. |
+| [SAML](/en/workato-identity/saml-sso) | Developer portal sign-in | Portal users sign in through your identity provider with SAML SSO in [Workato Identity](/en/workato-identity). |
 
 ## API clients and applications
 
@@ -23,13 +39,7 @@ You can also configure an API proxy collection on a custom domain to accept unau
 
 ## Authentication methods
 
-Workato supports several [authentication methods](/en/api-mgmt/access-tokens) to safeguard your API interactions:
-
-- [Auth tokens](/en/api-mgmt/auth-token) for straightforward, token-based authentication.
-- [OAuth 2.0](/en/api-mgmt/oauth2) for a robust authorization framework that allows granular permissions.
-- [JSON Web Tokens (JWT)](/en/api-mgmt/jwt-token) for stateless, secure information exchange.
-- [OpenID Connect](/en/api-mgmt/oidc) for identity verification based on the OAuth 2.0 protocol.
-- [OAuth 2.0 (Token Introspection)](/en/api-mgmt/oauth2-token-introspection) to validate external tokens issued by Identity Providers.
+Workato supports several [authentication methods](/en/api-mgmt/access-tokens) to safeguard your API interactions. Refer to [Supported security standards](#supported-security-standards) for the full list.
 
 You can configure each authentication method at the client level, applying it to all applications created for that client. This ensures that API clients are authenticated and authorized according to your security policies.
 
@@ -45,6 +55,4 @@ Use mTLS to enforce certificate-based trust with your configured authentication 
 
 ## Custom authorization
 
-Custom authorization enforces additional claims on individual endpoints after a request is authenticated. Use it for role-based access control, locale restrictions, or custom business logic. Refer to [Custom authorization](/en/api-mgmt/custom-authorization) for more information.
-
----
+Custom authorization enforces additional claims on individual endpoints after a request is authenticated. Use it for role-based access control, locale restrictions, or custom business logic. Custom authorization is available to select customers. Refer to [Custom authorization](/en/api-mgmt/custom-authorization) for more information.

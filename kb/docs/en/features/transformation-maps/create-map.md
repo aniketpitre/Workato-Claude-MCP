@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/features/transformation-maps/create-map.md'
+url: https://docs.workato.com/en/features/transformation-maps/create-map.md
 description: >-
   Define transformation map input and output schemas, map and transform fields
   with formulas, and test a map before you use it in a recipe.
@@ -79,10 +79,19 @@ Select one of the following methods in the editor to define the input and output
 You can map schema values in the transformation map editor in the following ways:
 
 - Connect an input field directly to an output field to pass the value without transformation.
+- Click **Auto-map fields** to connect input fields to output fields of the same name. Refer to [Auto-map fields](#auto-map-fields) for more information.
 - Click **Add formula** on a connection or an input field to transform a field's value using a formula. Workato stores formula nodes in the transformation area between the input and output schemas. Refer to [Formula transformations](#formula-transformations) for configuration steps.
-- Click **Set value** on an output field to configure its value using a static expression that doesn't dependent on other fields. Refer to [Set a static value](#set-a-static-value) for configuration steps.
+- Click **Set value** on an output field to configure its value using a static expression that doesn't depend on other fields. Refer to [Set a static value](#set-a-static-value) for configuration steps.
 
 ![Map fields](/assets/mapping-fields.C1hPNnsU.gif)_Map fields_
+
+### Auto-map fields
+
+**Auto-map fields** connects input fields to output fields of the same name. Review and [test](#test-the-map) the connections before you use the map.
+
+The **Auto-map fields** button displays when the canvas doesn't have mappings, or when you hover over a connection between two object or array fields. You can connect an object to another object to auto-map matching field names.
+
+Fields with [incompatible types](#ports-and-validation) don't connect. Names must match exactly, including capitalization and separators.
 
 ### Mapping patterns
 
@@ -96,10 +105,10 @@ Most maps combine the following patterns:
 
 Hover over a formula node or connection to open its toolbar.
 
-- **Connection toolbar**: Includes **Add formula** and an option to delete the connection. You must delete each connection in a [chain](#chain-formulas) individually.
+- **Connection toolbar**: Includes **Add formula**, **Auto-map** on a connection between object or array fields, and an option to delete the connection. You must delete each connection in a [chain](#chain-formulas) individually.
 - **Node toolbar**: Includes **Edit formula** (pencil icon) and an option to delete the node.
 
-![The connection toolbar](/assets/connection-toolbar.DE1TS3bf.png)_The connection toolbar_
+![The connection toolbar](/assets/connection-toolbar.ogvABrho.png)_The connection toolbar_
 
 ### Formula transformations
 
@@ -251,5 +260,3 @@ Complete the following steps to test the transformation map:
    ![Test tab](/assets/map-editor.b_qOEmFh.png)_Test tab_
    
 3. Review the results in the **Output** panel. The panel displays the output values or an error message if the mapping fails.
-
----

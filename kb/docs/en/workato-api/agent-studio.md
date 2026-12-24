@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/workato-api/agent-studio.md'
+url: https://docs.workato.com/en/workato-api/agent-studio.md
 description: >-
   Reference for the Agent Studio API to create and manage genies, knowledge
   bases, skills, and guardrail policies programmatically.
@@ -2024,9 +2024,9 @@ curl -X GET "https://YOUR_DATA_CENTER/api/agentic/genies/gin-AaDdXzLX-dAFvWn-B6/
 
 [Guardrails](/en/agentic/agent-studio/guardrails/guardrails) let you attach content safety policies to a genie. Every chat turn is evaluated against its policies before the model responds when a guardrail is present. Each guardrail has two default policies when first attached: `prompt_attack` and `harmful_content`.
 
-> **BETA FEATURE**
+> **FEATURE AVAILABILITY**
 > 
-> Guardrails API endpoints are in beta. Contact your customer manager for more information.
+> Guardrails API endpoints are available to select customers. Contact your Customer Success Representative to confirm whether these endpoints are available to you.
 
 ### Disable or remove a policy
 
@@ -2917,5 +2917,3 @@ curl -X GET https://YOUR_DATA_CENTER/api/agentic/skills/:id \
   "project_id": "4567"
 }
 ```
-
----

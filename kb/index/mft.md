@@ -6,8 +6,8 @@
 ## MFT
 
 - **MFTOps** - `kb/docs/en/connectors/mftops.md` - Use MFTOps to build recipes that react to file transfer events and start, stop, search, and rerun transfers.
-- **Managed File Transfer** - `kb/docs/en/managed-file-transfer.md` - Workato Managed File Transfer (MFT) provides secure, automated, scalable file transfers with encryption, scheduling, monitoring, and SFTP and FTP(s) servers.
-- **Managed File Transfer - File servers** - `kb/docs/en/managed-file-transfer/file-servers.md` - Set up Workato MFT file servers as managed SFTP and FTPS endpoints so external partners and systems can securely upload and download files.
+- **Managed File Transfer** - `kb/docs/en/managed-file-transfer.md` - Workato Managed File Transfer (MFT) provides secure, automated, scalable file transfers with encryption, scheduling, monitoring, and an SFTP server.
+- **Managed File Transfer - File servers** - `kb/docs/en/managed-file-transfer/file-servers.md` - Set up the Workato MFT SFTP file server so external partners and systems can securely upload and download files in FileStorage over the SFTP protocol.
 - **Managed File Transfer - Transfer orchestration** - `kb/docs/en/managed-file-transfer/transfer-flows.md` - Configure file transfers to automate file movement between systems, including detection, validation, transformation, and delivery.
 
 ## MFTOps
@@ -24,5 +24,5 @@
 
 ## Transfer orchestration
 
-- **Managed File Transfer - Alerts and monitoring** - `kb/docs/en/managed-file-transfer/alerts-and-monitoring.md` - Monitor Managed File Transfer with run history, logs, performance analytics, and configurable notifications for visibility into transfers.
+- **Managed File Transfer - Alerts and monitoring** - `kb/docs/en/managed-file-transfer/alerts-and-monitoring.md` - Monitor Managed File Transfer with run history, logs, performance analytics, and MFTOps recipe triggers for visibility into transfers.
 - **Managed File Transfer - Error handling and retries** - `kb/docs/en/managed-file-transfer/error-handling-and-retries.md` - Configure automatic retry and error handling for file transfers to recover from transient failures and ensure reliable delivery.

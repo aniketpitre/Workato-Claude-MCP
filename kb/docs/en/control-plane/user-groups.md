@@ -1,21 +1,19 @@
 ---
-url: 'https://docs.workato.com/en/control-plane/user-groups.md'
+url: https://docs.workato.com/en/control-plane/user-groups.md
 description: >-
-  Create and manage end-user groups in Control plane, assign environment access,
-  and scope user access more securely.
+  Create and manage end-user groups in Control plane and scope user access more
+  securely.
 ---
 
 # End-user group management
 
-Control plane enables you to create and manage end-user groups. You can store end-users and end-user groups with customized environment access and assign access to specific groups. This lets you scope user access more securely.
+Control plane enables you to create and manage end-user groups. You can organize end users into groups and assign access to specific groups. This lets you scope user access more securely. Group changes sync to all linked workspaces.
 
-End-user groups are created within specific environments. You must [add end-users](/en/control-plane/add-end-users) before you can assign them to a user group. Each end-user group must have at least one end user assigned to it.
+You must [add end-users](/en/control-plane/add-end-users) before you can assign them to a user group.
 
 ## Create an end-user group
 
-End-user groups are specific to each environment. You must select the environment before you can create a group.
-
-Complete the following steps to create an end-user group in an environment:
+Complete the following steps to create an end-user group:
 
 1. Sign in to Workato.
    
@@ -25,24 +23,22 @@ Complete the following steps to create an end-user group in an environment:
    
 4. Sign in using your Control plane credentials or SSO.
    
-5. Go to **End user access > Authentication & groups**.
+5. Go to **End user access > End-user groups**.
    
-6. Select the environment where you plan to add the user group.
+6. Click **\+ Create end-user group**.
    
-7. Click **\+ Create end-user group**.
+   ![Click Create end-user group](/assets/end-user-group.CMMX9YLv.png)_Click **\+ Create end-user group**_
    
-   ![Click Create end-user group](/assets/end-user-group.BeU3jlRM.png)_Click **\+ Create end-user group**_
+7. Provide a name for the group in the **Name** field.
    
-8. Provide a name for the group in the **Name** field.
-   
-9. Click **Create**.
+8. Click **Create**.
    
 
 ## User group authentication
 
-End users sign in with their email address and password by default. You can define how end users authenticate across all linked workspaces in Control plane by environment by configuring SAML identity providers for end user groups. Identity providers are shared with linked workspaces. Workspace admins can choose whether to use the IdP.
+End users sign in with their email address and password by default. You can configure SAML identity providers for end-user groups to define how end users authenticate. Identity providers are shared with linked workspaces. Workspace admins can choose whether to use the IdP.
 
-Complete the following steps to define user group authentication settings for a Control plane environment:
+Complete the following steps to define user group authentication settings:
 
 1. Go to **End user access > SAML-based SSO authentication**.
    
@@ -64,7 +60,7 @@ Complete the following steps to define user group authentication settings for a 
    
    1. Select **Yes**.
       
-   2. Paste your metadata URL into the **Metadata URL** field. Workato uses this URL to automatically import your SAML configuration.
+   2. Paste your metadata URL into the **IdP metadata URL** field. Workato uses this URL to automatically import your SAML configuration.
       
       You can find this URL in your IdP's SAML setup:
       
@@ -95,5 +91,3 @@ Complete the following steps to define user group authentication settings for a 
       - **OneLogin**: Go to the **SSO** section and click **More Actions**. Right-click **SAML Metadata** and select **Copy link address**.
    
 9. Click **Setup**.
-
----

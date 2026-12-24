@@ -1,5 +1,5 @@
 ---
-url: 'https://docs.workato.com/en/features/activity-audit-log-view.md'
+url: https://docs.workato.com/en/features/activity-audit-log-view.md
 description: >-
   View and filter the Workato activity audit log by period, collaborators,
   clients, and asset type from the Operations hub.
@@ -59,6 +59,8 @@ Filter the activity audit log by asset type.
 - Custom connectors
 - Data tables
 - Environment properties
+- File storage
+- File transfers
 - Lookup tables
 - Message templates
 - On-prem agent
@@ -81,5 +83,3 @@ To ensure logs are retained according to your needs, we recommend using the **Ac
 When configured, this feature streams audit log data to the destination of your choice. Refer to the [Audit log streaming guide](/en/features/activity-audit-log-streaming) for more information.
 
 * * *
-
----

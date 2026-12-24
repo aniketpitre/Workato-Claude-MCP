@@ -1,6 +1,5 @@
 ---
-url: >-
-  https://docs.workato.com/en/managed-file-transfer/error-handling-and-retries.md
+url: https://docs.workato.com/en/managed-file-transfer/error-handling-and-retries.md
 description: >-
   Configure automatic retry and error handling for file transfers to recover
   from transient failures and ensure reliable delivery.
@@ -14,7 +13,7 @@ File transfers include built-in error handling to ensure reliable file delivery.
 
 > **FEATURE AVAILABILITY**
 > 
-> Workato MFT is available to customers on specific pricing plans and is off by default. Refer to your pricing plan and contract to learn more about MFT availability, or refer to [Enable MFT in your workspace](/en/managed-file-transfer#enable-mft-in-your-workspace) to set up MFT in a workspace where it's available.
+> Workato MFT is available to customers on specific pricing plans. Refer to your pricing plan and contract to learn more about MFT availability.
 
 ## Automatic retry
 
@@ -48,7 +47,9 @@ Complete the following steps to configure automatic retry settings:
 
 ## Manual retry
 
-Complete the following steps to manually retry a transfer run. Manual retries don't count toward the transfer's [consecutive run error threshold](#transfer-auto-stop).
+A manual retry creates a new run instead of replacing the original. Manual retries don't count toward the transfer's [consecutive run error threshold](#transfer-auto-stop).
+
+Complete the following steps to manually retry a transfer run:
 
 1. Select the **File transfer** asset that you plan to retry.
    
@@ -61,7 +62,7 @@ Complete the following steps to manually retry a transfer run. Manual retries do
 
 ## Retry runs from a recipe
 
-The MFTOps [Rerun specified runs](/en/connectors/mftops/actions/rerun-specified-runs) action retries runs programmatically from a recipe. These retries don't count toward the transfer's [consecutive run error threshold](#transfer-auto-stop).
+The MFTOps [Rerun specified runs](/en/connectors/mftops/actions/rerun-specified-runs) action retries runs programmatically from a recipe. Each retry creates a new run instead of replacing the original. These retries don't count toward the transfer's [consecutive run error threshold](#transfer-auto-stop).
 
 ## Transfer auto-stop
 
